@@ -1,0 +1,50 @@
+# temperOS Glossary
+
+| Term | Meaning in this package |
+|---|---|
+| A/B image | Two copies of the core image. Updates write the inactive copy and switch to it; a failed health check switches back. |
+| Acquisition mode | How a driver obtained a value: poll, subscription or report-by-exception. Part of temporal fidelity. |
+| As-of query | A query that returns data as the system knew it at a given record time. |
+| Bitemporal | Storing two times per record: valid time (when it happened) and record time (when the system learned it). |
+| Boundary clock | A PTP clock that receives time from upstream and serves it downstream. Line servers play this role. |
+| Boundary contract | The FxTS contract every external integration profile must pass. |
+| Break-glass | A signed, time-limited, recorded override of a governance refusal. |
+| CIP | Common Industrial Protocol, carried by EtherNet/IP. |
+| CMMC | Cybersecurity Maturity Model Certification, the US Department of Defense program built on NIST SP 800-171. |
+| Commit acknowledgement | Confirmation from the upstream store that a value is committed. The only signal that releases a value from an edge log. |
+| Conformance suite | Automated tests that any implementation of an FxTS contract must pass. |
+| Core agents | The four agents in every core image: time authority, data plane agent, governance agent, identity and trust. |
+| CRA | The EU Cyber Resilience Act. |
+| CUI | Controlled unclassified information, as defined by the US government. |
+| Data class | A spec-defined classification that sets retention, handling and enclave rules for data. |
+| dm-verity | Linux kernel feature that verifies a read-only filesystem against a hash tree. |
+| FIPS 140-3 | US standard for validated cryptographic modules. |
+| FmsTS, FpsTS | Forge's FxTS frameworks for machine state and process state (working names). |
+| FxTS | Forge's spec-first framework for contracts, specs and conformance tests. |
+| gPTP (IEEE 802.1AS) | The PTP profile used by TSN. |
+| Grandmaster | The reference clock of a PTP domain. In temperOS it is locked to GNSS. |
+| Holdover | A clock running on its own oscillator after losing its reference. |
+| IEC 62443 | The international series of standards for industrial automation and control system security. 4-1 covers product development; 4-2 covers component requirements. |
+| ISA-88 | Standard for batch control: recipes, procedures, unit procedures, operations, phases. |
+| ISA-95 | Standard for enterprise and control system integration, including the equipment hierarchy. |
+| JetStream | The persistence layer of NATS. |
+| Last-known-good | The most recent state of a node that passed governance. Refused changes leave the node here. |
+| Leaf node | A NATS server that connects to a larger NATS system and can serve local clients. |
+| MTConnect | Standard for reading data from machine tools and CNCs. |
+| OPC UA | Industrial interoperability standard with information models, status codes and source timestamps. |
+| PackML | ISA-TR88.00.02, a standard state model for machines. |
+| PREEMPT_RT | The Linux real-time preemption model, now in the mainline kernel. |
+| PTP (IEEE 1588) | Precision Time Protocol. |
+| Qbv (IEEE 802.1Qbv) | TSN scheduled traffic: time-aware gates on network queues. |
+| Record time | When the store committed a record (`t_record`). |
+| Role layer | A signed systemd-sysext image that gives a node its role or adds a platform service. |
+| SBOM | Software bill of materials. |
+| Signal class | A spec-defined type of signal, including its data type, unit, quality rules and timestamp authority. |
+| Spec registry | The signed, Git-backed store of FxTS specs. |
+| sysext | systemd-sysext, which overlays extension images onto `/usr` and `/opt`. |
+| TAI | International Atomic Time. Continuous, with no leap seconds. temperOS stores all timestamps in TAI. |
+| TSN | Time-Sensitive Networking, a set of IEEE 802.1 standards for time sync and deterministic traffic. |
+| UCUM | Unified Code for Units of Measure. |
+| UKI | Unified kernel image: kernel, initrd and command line in one signed EFI binary. |
+| Valid time | When the event a record describes happened (`t_valid`). |
+| `value_id` | The deterministic identity of a value, used as its idempotency key at every hop. |

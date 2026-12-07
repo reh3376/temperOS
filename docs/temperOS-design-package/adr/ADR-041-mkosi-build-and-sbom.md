@@ -2,7 +2,7 @@
 
 | Field | Value |
 |---|---|
-| Status | Accepted |
+| Status | Accepted; amended by [ADR-065](ADR-065-update-rollback-and-data-formats.md) |
 | Date | 2026-12-07 |
 | Decider | Roger Henley |
 | Area | Build |

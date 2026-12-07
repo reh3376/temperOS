@@ -2,7 +2,7 @@
 
 | Field | Value |
 |---|---|
-| Status | Accepted |
+| Status | Accepted; amended by [ADR-051](ADR-051-fsmts-and-forge-as-it-stands.md) |
 | Date | 2026-12-07 |
 | Decider | Roger Henley |
 | Area | Platform |

@@ -2,7 +2,7 @@
 
 | Field | Value |
 |---|---|
-| Status | Accepted |
+| Status | Accepted; amended by [ADR-058](ADR-058-edge-durable-log-contract.md), [ADR-059](ADR-059-scope-of-the-zero-loss-claim.md) |
 | Date | 2026-12-07 |
 | Decider | Roger Henley |
 | Area | Time and data |

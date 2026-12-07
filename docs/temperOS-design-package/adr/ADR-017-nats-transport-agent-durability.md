@@ -2,7 +2,7 @@
 
 | Field | Value |
 |---|---|
-| Status | Accepted |
+| Status | Accepted; amended by [ADR-055](ADR-055-value-identity-and-conflicts.md), [ADR-056](ADR-056-confirmed-commit-durability-level.md), [ADR-059](ADR-059-scope-of-the-zero-loss-claim.md) |
 | Date | 2026-12-07 |
 | Decider | Roger Henley |
 | Area | Transport and integration |

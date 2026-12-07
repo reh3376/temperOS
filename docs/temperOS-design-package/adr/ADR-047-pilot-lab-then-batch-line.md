@@ -2,7 +2,7 @@
 
 | Field | Value |
 |---|---|
-| Status | Accepted |
+| Status | Accepted; amended by [ADR-063](ADR-063-lab-bench-first.md) |
 | Date | 2026-12-07 |
 | Decider | Roger Henley |
 | Area | Delivery |

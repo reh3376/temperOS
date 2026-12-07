@@ -2,7 +2,10 @@
 
 temperOS is a Linux distribution for manufacturing, built on Ubuntu 26.04 LTS around the Forge framework. It puts the collection, governance, storage, curation and service of reliable, temporally correct data at the user's fingertips, on every tier of a plant, and lets new technology in without disturbing the base system.
 
-This package is the design baseline (version 0.1, 2026-12-07). It records 47 decisions made in the design interview, the specifications that follow from them, a phased roadmap and a risk register.
+This package is the design baseline (version 0.2, 2026-12-07). It records 65 decisions, the specifications that follow from them, a phased roadmap and a risk register.
+
+- Version 0.1 holds the 47 decisions of the design interview. It is frozen at commit `822eaf4`.
+- Version 0.2 adds 18 decisions that followed a plan review of the same day. It corrects the specifications, the roadmap and the risk register ([ADR-064](adr/ADR-064-baseline-versions-merges-and-rules.md)).
 
 ## How to read it
 
@@ -10,7 +13,7 @@ This package is the design baseline (version 0.1, 2026-12-07). It records 47 dec
 |---|---|
 | The conclusions in five minutes | [00-executive-summary.md](00-executive-summary.md) |
 | How the pieces fit | [01-architecture-overview.md](01-architecture-overview.md) |
-| Why each choice was made | [adr/README.md](adr/README.md) (47 decision records) |
+| Why each choice was made | [adr/README.md](adr/README.md) (65 decision records) |
 | Timestamps, clocks, bitemporal storage, quality, retention | [specs/10-time-and-data.md](specs/10-time-and-data.md) |
 | NATS, durability, commands, boundary profiles, drivers, TSN | [specs/20-transport-and-integration.md](specs/20-transport-and-integration.md) |
 | FxTS contracts, enforcement, spec lifecycle | [specs/30-governance-and-fxts-contracts.md](specs/30-governance-and-fxts-contracts.md) |
@@ -29,7 +32,7 @@ temperOS-design-package/
   README.md
   00-executive-summary.md
   01-architecture-overview.md
-  adr/            47 architecture decision records and an index
+  adr/            65 architecture decision records and an index
   specs/          six subsystem specifications
   90-roadmap.md
   91-risks-and-actions.md
@@ -41,10 +44,11 @@ temperOS-design-package/
 
 - Every document states its conclusions first, then explains them.
 - Diagrams are Mermaid and render on GitHub and most Markdown viewers.
-- Decisions are never edited in place once accepted. A change is a new ADR that supersedes the old one.
+- Decisions are never edited in place once accepted. A change is a new ADR that amends or supersedes the old one, and only the old record's status line changes.
+- Specifications, the roadmap and the risk register carry a version and end with a list of what changed.
 - "Spec" means an FxTS specification. "Contract" means an FxTS contract with a conformance suite.
 - All times in the design are TAI unless a document says otherwise.
 
 ## Status
 
-All design questions from the interview are closed except one (the emergency remote-access fallback, in [91-risks-and-actions.md](91-risks-and-actions.md#3-open-design-decision)). The name temperOS is pending trademark clearance; temperos.dev and temper-os.com are registered.
+A plan review on 2026-12-07 found the design sound in direction and not ready to execute. Version 0.2 records the decisions that followed. No release is promised yet, and Phase 0, Part A of the roadmap is the current work. Seven decisions are open and are listed in [91-risks-and-actions.md](91-risks-and-actions.md#3-open-decisions). The name temperOS is pending trademark clearance; temperos.dev and temper-os.com are registered.

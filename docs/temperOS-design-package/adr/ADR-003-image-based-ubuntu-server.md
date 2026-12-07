@@ -2,7 +2,7 @@
 
 | Field | Value |
 |---|---|
-| Status | Accepted |
+| Status | Accepted; amended by [ADR-052](ADR-052-ubuntu-now-debian-fallback.md), [ADR-053](ADR-053-secure-boot-own-keys.md), [ADR-065](ADR-065-update-rollback-and-data-formats.md) |
 | Date | 2026-12-07 |
 | Decider | Roger Henley |
 | Area | Platform |

@@ -2,13 +2,13 @@
 
 | | |
 |---|---|
-| Version | 0.1 (design baseline) |
+| Version | 0.2 |
 | Date | 2026-12-07 |
-| Decisions | [ADR-027](../adr/ADR-027-security-baseline.md), [ADR-028](../adr/ADR-028-human-identity.md), [ADR-029](../adr/ADR-029-brokered-jit-remote-access.md), [ADR-030](../adr/ADR-030-cui-enclave.md), [ADR-031](../adr/ADR-031-immutable-backup-and-rebuild.md), [ADR-041](../adr/ADR-041-mkosi-build-and-sbom.md) |
+| Decisions | [ADR-027](../adr/ADR-027-security-baseline.md), [ADR-028](../adr/ADR-028-human-identity.md), [ADR-029](../adr/ADR-029-brokered-jit-remote-access.md), [ADR-030](../adr/ADR-030-cui-enclave.md), [ADR-031](../adr/ADR-031-immutable-backup-and-rebuild.md), [ADR-041](../adr/ADR-041-mkosi-build-and-sbom.md), [ADR-053](../adr/ADR-053-secure-boot-own-keys.md), [ADR-060](../adr/ADR-060-cui-on-generic-kernel-fips-when-validated.md), [ADR-062](../adr/ADR-062-commercial-decisions-held-open.md) |
 
 ## Summary
 
-temperOS is built to IEC 62443-4-1 and 4-2 at Security Level 2, with a path to SL3, and provides the controls customers need for CMMC assessments. Every node, layer, container and person has a verifiable identity. Traffic inside the site is authenticated and encrypted by default, except hard real-time cell traffic, which is protected by segmentation. Remote access enters through one brokered, just-in-time, recorded gateway. Controlled unclassified information stays in a labelled enclave. Backups are immutable and restores are drilled.
+temperOS is built to IEC 62443-4-1 and 4-2 at Security Level 2, with a path to SL3, and provides the controls customers need for CMMC assessments. Every node, layer, container and person has a verifiable identity. Traffic inside the site is authenticated and encrypted by default, except hard real-time cell traffic, which is protected by segmentation. Remote access enters through one brokered, just-in-time, recorded gateway. Controlled unclassified information stays in a labelled enclave of generic-kernel nodes. Backups are immutable and restores are drilled.
 
 ## 1. Frameworks and what each means for temperOS
 
@@ -17,11 +17,13 @@ temperOS is built to IEC 62443-4-1 and 4-2 at Security Level 2, with a path to S
 | IEC 62443-4-1 | Secure development lifecycle for the product | Threat modelling, secure coding, third-party component management, vulnerability handling, patch management, security documentation |
 | IEC 62443-4-2 | Component security capabilities | SL2 capabilities now across all seven foundational requirements, with a documented path to SL3 |
 | NIST SP 800-171 / CMMC | Customer's obligations for CUI | Controls that make a customer's assessment straightforward: access control, audit, MFA, encryption, managed remote access, FIPS-validated cryptography where CUI is protected |
-| FIPS 140-3 | Validated cryptography | Optional site profile, delivered through Ubuntu Pro |
+| FIPS 140-3 | Validated cryptography | A site profile on generic-kernel nodes, promised only once validated modules exist for the base. temperOS's own Rust and Go code uses validated modules from the first scaffold ([ADR-060](../adr/ADR-060-cui-on-generic-kernel-fips-when-validated.md)) |
 | NIST SP 800-82 | OT security guidance | Architecture reference for zones, monitoring and incident response |
-| EU Cyber Resilience Act | Market access in the EU | Vulnerability and incident reporting from 11 September 2026; full requirements, including SBOMs and secure-by-default, from 11 December 2027 |
+| EU Cyber Resilience Act | Market access in the EU | Vulnerability and incident reporting from 11 September 2026; full requirements, including SBOMs and secure-by-default, from 11 December 2027. An operating system is an important product in Class I, and the conformity route is an open decision ([ADR-062](../adr/ADR-062-commercial-decisions-held-open.md)) |
 
 CMMC certifies organizations, not products. temperOS does not claim CMMC certification; it makes its customers' assessments easier.
+
+CMMC Phase 2 was suspended on 13 July 2026. Phase 1, DFARS 252.204-7012 and NIST SP 800-171 remain in force, so a customer with CUI still needs the controls above ([ADR-060](../adr/ADR-060-cui-on-generic-kernel-fips-when-validated.md)).
 
 ## 2. Zones and conduits
 
@@ -33,7 +35,7 @@ CMMC certifies organizations, not products. temperOS does not claim CMMC certifi
 | Line | Line servers, engineering stations for that line | Transport to plant and edges |
 | Cell | Edge gateways and devices | Device protocols to devices; transport to line |
 | Station | Operator kiosks | forge-display connections to line and plant |
-| CUI enclave | Named nodes that hold CUI, FIPS profile on | No CUI conduit leaves the enclave |
+| CUI enclave | Named nodes that hold CUI, on the generic kernel only. FIPS profile on once validated modules exist | No CUI conduit leaves the enclave |
 
 Tier boundaries are zone boundaries. The transport is the conduit, and its permissions are generated from specs.
 
@@ -46,10 +48,11 @@ Tier boundaries are zone boundaries. The transport is the conduit, and its permi
 
 | Control | Mechanism |
 |---|---|
-| Verified boot | Signed unified kernel images, Secure Boot |
+| Verified boot | Secure Boot with temperOS's own keys, enrolled in the firmware at commissioning. systemd-boot loads unified kernel images signed with those keys. No shim ([ADR-053](../adr/ADR-053-secure-boot-own-keys.md)) |
 | Immutable base | Read-only `/usr` protected by dm-verity; A/B images |
 | Measured boot and attestation | TPM 2.0 measurements, checked by the identity agent |
-| Signed extensions | Signed sysext layers and container images, admitted by the governance agent |
+| Signed extensions | Signed sysext layers and container images, admitted by the governance agent. The node's own image policy also refuses an unsigned or altered layer |
+| Disk encryption | `/var` is unlocked by the TPM against a signed measurement policy, so an update or a key rotation does not strand a node ([ADR-053](../adr/ADR-053-secure-boot-own-keys.md)) |
 | Least privilege | Every service runs under its own systemd unit with minimal capabilities and a confinement profile |
 | Minimal surface | Only the services a role declares are present on a node |
 | Local API control | Callers of core agents identified by peer credentials and authorized per spec ([ADR-007](../adr/ADR-007-local-grpc-boundary.md)) |
@@ -101,12 +104,18 @@ Rules:
 7. Every hop is logged with the parent session's ID. Session recordings are treated as potential CUI.
 8. Remote access is behind an FxTS contract. The reference implementation can use browser-based sessions (for example Apache Guacamole) and short-lived OpenSSH certificates. A commercial product may replace it if it passes the contract.
 
-**Open item:** the emergency fallback when the relay or broker is down (on-site only, or a pre-staged out-of-band path that is disabled until physically enabled) is still to be decided ([91-risks-and-actions.md](../91-risks-and-actions.md)).
+**Open items:** three things are still to be decided, all before the Phase 2 pilot ([ADR-062](../adr/ADR-062-commercial-decisions-held-open.md), [91-risks-and-actions.md](../91-risks-and-actions.md)).
+
+1. Who operates the relay.
+2. Where session recordings are stored.
+3. The emergency fallback when the relay or broker is down: on-site only, or a pre-staged out-of-band path that is disabled until physically enabled.
 
 ## 7. CUI enclave
 
 - Data classes are labelled in specs. CUI is one or more labelled classes.
-- CUI is stored and processed only on named enclave nodes, which run the FIPS profile.
+- CUI is stored and processed only on named enclave nodes. Every enclave node runs the generic kernel, an edge gateway included ([ADR-060](../adr/ADR-060-cui-on-generic-kernel-fips-when-validated.md)).
+- A node on the real-time kernel never holds CUI. The governance agent refuses a CUI label on a signal that a real-time node collects.
+- Enclave nodes run the FIPS profile once validated modules exist for the base. Until then temperOS makes no claim that a node is fit to hold CUI.
 - The transport and the AI services refuse to move CUI outside the enclave. The boundary contract enforces the same rule for outside systems.
 - Remote-session recordings are treated as potential CUI.
 - The enterprise tier sees CUI only if an enterprise node is itself inside an enclave.
@@ -126,11 +135,12 @@ The goal is the smallest possible CMMC assessment boundary for the customer.
 | Practice | temperOS approach |
 |---|---|
 | Threat modelling | One threat model per FxTS contract and per role |
-| Secure coding | Rust for core agents; static analysis and fuzzing in CI for parsers and drivers |
-| Third-party components | SBOM per image and layer; tracked components include NATS, TimescaleDB, wrapped driver libraries and Velocitty |
+| Secure coding | Rust for core agents; validated cryptographic modules in temperOS's own code (Go's cryptographic module, AWS-LC through rustls); static analysis and fuzzing in CI for parsers and drivers |
+| Third-party components | SBOM per image and layer; tracked components include NATS, TimescaleDB, wrapped driver libraries and Velocitty. A component that temperOS packages itself is outside Ubuntu Pro, and its fixes are temperOS's to ship |
 | Vulnerability handling | Public security policy and coordinated disclosure process on temperos.dev; triage and fix timelines by severity |
 | Patch management | Signed update bundles; state-gated activation; break-glass for urgent fixes |
-| Regulatory reporting | EU CRA reporting process ready before any EU sale: an early warning within 24 hours of becoming aware of an actively exploited vulnerability or severe incident, and a fuller notification within 72 hours |
+| Regulatory reporting | EU CRA reporting process ready before any EU sale: an early warning within 24 hours of becoming aware of an actively exploited vulnerability or severe incident, and a fuller notification within 72 hours. The conformity route is decided with counsel first ([ADR-062](../adr/ADR-062-commercial-decisions-held-open.md)) |
+| Evidence | Threat models, reviews and SBOMs are recorded from the first commit of code, so Phase 3 does not have to recreate them |
 | Security documentation | Hardening guide, zone and conduit guide, and SL capability statement per release |
 
 ## 10. IEC 62443-4-2 foundational requirements map
@@ -140,7 +150,7 @@ The goal is the smallest possible CMMC assessment boundary for the customer.
 | FR1 Identification and authentication control | TPM-backed node identity, federated human identity, MFA, peer-credential local auth |
 | FR2 Use control | Role-scoped permissions from specs, state-gated writes, break-glass with re-authentication |
 | FR3 System integrity | Verified boot, dm-verity, signed layers and containers, governance agent |
-| FR4 Data confidentiality | mTLS everywhere except segmented real-time traffic, CUI enclave, FIPS profile |
+| FR4 Data confidentiality | mTLS everywhere except segmented real-time traffic, CUI enclave, validated cryptographic modules in temperOS's own code, FIPS profile once validated modules exist for the base |
 | FR5 Restricted data flow | Zones per tier, spec-generated transport permissions, outbound-only remote access |
 | FR6 Timely response to events | Platform health as governed data, OpenTelemetry export to SIEM and OT monitoring |
 | FR7 Resource availability | Plant cluster, edge ride-through, A/B rollback, immutable backups |
@@ -149,8 +159,18 @@ An SL3 gap analysis is a Phase 3 deliverable.
 
 ## 11. Details to specify
 
-- Emergency remote-access fallback (open decision).
+- Emergency remote-access fallback, the relay operator and where session recordings are stored (open decisions).
+- Who owns the platform key at a site, and how a recovery key is obtained when the plant is cut off ([ADR-053](../adr/ADR-053-secure-boot-own-keys.md)).
+- Which operating environments each validated module's certificate covers.
 - PKI design and signing-key protection in hardware.
 - Confinement profile approach per service.
 - Vulnerability triage timelines.
 - SL3 gap analysis.
+
+## Changes in version 0.2
+
+- CUI lives only on generic-kernel nodes. FIPS is promised only once validated modules exist. temperOS's own code uses validated modules ([ADR-060](../adr/ADR-060-cui-on-generic-kernel-fips-when-validated.md)).
+- The suspension of CMMC Phase 2 on 13 July 2026 is recorded ([ADR-060](../adr/ADR-060-cui-on-generic-kernel-fips-when-validated.md)).
+- The Secure Boot trust model is stated: temperOS's own keys, no shim ([ADR-053](../adr/ADR-053-secure-boot-own-keys.md)).
+- The Cyber Resilience Act class is stated, and the conformity route is an open decision ([ADR-062](../adr/ADR-062-commercial-decisions-held-open.md)).
+- The relay operator and the storage of session recordings join the open items ([ADR-062](../adr/ADR-062-commercial-decisions-held-open.md)).

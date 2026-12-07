@@ -2,7 +2,7 @@
 
 | | |
 |---|---|
-| Version | 0.1 (design baseline) |
+| Version | 0.2 |
 | Date | 2026-12-07 |
 | Related | [00-executive-summary.md](00-executive-summary.md), [adr/README.md](adr/README.md) |
 
@@ -79,6 +79,7 @@ flowchart TB
 |---|---|
 | Enterprise link | Everything on site. Enterprise copies resume when the link returns. |
 | Plant cluster (all three nodes) | Lines, edges and operator HMIs. Edges keep buffering, and operator kiosks talk to their line server directly. Site-wide services (MES, updates, remote access) are unavailable until recovery. Station sign-in falls back to credentials cached on the station for recently authorized users (detail to be set in the identity contract). |
+| Two of the three plant nodes | The remaining node serves reads. The plant stops confirming commits, and lines and edges buffer until a second node returns ([ADR-056](adr/ADR-056-confirmed-commit-durability-level.md)). |
 | Line server | Edges buffer for up to 7 days at rated load. Operator kiosks on that line lose live data from the line store. |
 | GNSS reference | The grandmaster runs on holdover and every value records the degraded clock quality. |
 | Remote access relay | Remote access only. Local operation is unaffected. |
@@ -111,8 +112,10 @@ flowchart TB
 ```
 
 - The core image is identical on every tier apart from the kernel variant. It is built once per release in two variants with identical userspace ([ADR-005](adr/ADR-005-ubuntu-2604-and-kernel-variants.md)).
-- Role layers are signed systemd-sysext images. A node's role is declared in a spec and the governance agent refuses unsigned or non-conformant layers ([ADR-002](adr/ADR-002-core-plus-role-layers.md)).
-- Services above the core are written in Go, wrapped C, vendor code or anything else that can call the contract-generated local gRPC APIs ([ADR-007](adr/ADR-007-local-grpc-boundary.md)).
+- Role layers are signed systemd-sysext images. A node's role is declared in a spec and the governance agent refuses unsigned or non-conformant layers ([ADR-002](adr/ADR-002-core-plus-role-layers.md)). The approach is on proof in Phase 0: one stateful service must pass as a layer before anything else is built on it ([ADR-054](adr/ADR-054-role-layers-on-proof.md)).
+- Services above the core are written in Go, wrapped C, vendor code or anything else that can call the local gRPC APIs that the contracts define ([ADR-007](adr/ADR-007-local-grpc-boundary.md)). No generator exists yet, so bindings come from standard protobuf tools ([ADR-050](adr/ADR-050-fxts-work-pulled-forward.md)).
+- A node boots with temperOS's own Secure Boot keys, enrolled in its firmware at commissioning ([ADR-053](adr/ADR-053-secure-boot-own-keys.md)).
+- A node that holds CUI runs the generic kernel, whatever its tier ([ADR-060](adr/ADR-060-cui-on-generic-kernel-fips-when-validated.md)).
 
 ## 4. The data path
 
@@ -133,14 +136,14 @@ sequenceDiagram
     Bus->>Lsv: Deliver (at least once)
     Lsv->>Sto: Idempotent bitemporal insert
     Sto-->>Lsv: Commit confirmed
-    Lsv-->>Agt: End-to-end commit ack
+    Lsv-->>Agt: End-to-end commit ack (states the durability level)
     Agt->>Log: Mark released (eligible for retention)
 ```
 
 Key properties:
 
-- **A value is never lost once the edge agent has fsync'd it.** It stays in the edge log until the upstream store confirms the commit, for up to 7 days at rated load ([ADR-016](adr/ADR-016-edge-ride-through.md), [ADR-017](adr/ADR-017-nats-transport-agent-durability.md)).
-- **Duplicates are harmless.** Each value has a deterministic identity (signal, event time, version), and every store write is idempotent.
+- **An acknowledged value survives power cuts, partitions and the loss of one plant node.** It stays in the edge log until the upstream store confirms the commit at the level its tier requires, for up to 7 days at rated load ([ADR-016](adr/ADR-016-edge-ride-through.md), [ADR-017](adr/ADR-017-nats-transport-agent-durability.md), [ADR-056](adr/ADR-056-confirmed-commit-durability-level.md)). A dead disk on an edge gateway or a line server can still lose values that the tier above has not confirmed ([ADR-059](adr/ADR-059-scope-of-the-zero-loss-claim.md)).
+- **Duplicates are harmless.** Each value has a deterministic identity (signal, event time, version), and every store write is idempotent. A second, different payload under the same identity is stored as a recorded conflict and is never dropped ([ADR-055](adr/ADR-055-value-identity-and-conflicts.md)).
 - **Order comes from timestamps, not arrival.** The transport does not need to preserve global order ([ADR-008](adr/ADR-008-dual-timestamps.md)).
 - The same pattern repeats from line to plant and from plant to enterprise.
 
@@ -166,7 +169,7 @@ flowchart LR
     BG --> OBS
 ```
 
-Details are in [specs/30-governance-and-fxts-contracts.md](specs/30-governance-and-fxts-contracts.md).
+Details are in [specs/30-governance-and-fxts-contracts.md](specs/30-governance-and-fxts-contracts.md). The signing and the registry depend on FxTS work that is built in Forge in Phase 0 ([ADR-050](adr/ADR-050-fxts-work-pulled-forward.md)).
 
 ## 7. Where to read next
 
@@ -180,3 +183,11 @@ Details are in [specs/30-governance-and-fxts-contracts.md](specs/30-governance-a
 | AI services, MDEMG, stations, observability, HA, enterprise tier | [specs/60-platform-services.md](specs/60-platform-services.md) |
 | Phased plan | [90-roadmap.md](90-roadmap.md) |
 | Risks and follow-up actions | [91-risks-and-actions.md](91-risks-and-actions.md) |
+
+## 8. Changes in version 0.2
+
+- The durability claim is stated with its scope ([ADR-056](adr/ADR-056-confirmed-commit-durability-level.md), [ADR-059](adr/ADR-059-scope-of-the-zero-loss-claim.md)).
+- A second payload under one identity is a recorded conflict ([ADR-055](adr/ADR-055-value-identity-and-conflicts.md)).
+- The layer approach is on proof ([ADR-054](adr/ADR-054-role-layers-on-proof.md)).
+- Nodes boot with temperOS's own keys ([ADR-053](adr/ADR-053-secure-boot-own-keys.md)), and a node that holds CUI runs the generic kernel ([ADR-060](adr/ADR-060-cui-on-generic-kernel-fips-when-validated.md)).
+- The local APIs are defined by contracts, and no generator exists yet ([ADR-050](adr/ADR-050-fxts-work-pulled-forward.md)).

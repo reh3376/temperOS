@@ -2,7 +2,7 @@
 
 | Field | Value |
 |---|---|
-| Status | Accepted |
+| Status | Accepted; amended by [ADR-052](ADR-052-ubuntu-now-debian-fallback.md), [ADR-062](ADR-062-commercial-decisions-held-open.md) |
 | Date | 2026-12-07 |
 | Decider | Roger Henley |
 | Area | Business |

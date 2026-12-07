@@ -1,6 +1,6 @@
 # temperOS References
 
-Sources consulted during the design interview on 2026-12-07. Web sources were read on that date.
+Sources consulted during the design interview on 2026-12-07. Web sources were read on that date. Sources added in version 0.2 are in their own section. They were read during the plan review of the same day.
 
 ## Transport
 
@@ -41,6 +41,40 @@ Sources consulted during the design interview on 2026-12-07. Web sources were re
 - TEMPERED NETWORKS registrations: https://trademark.justia.com/864/37/tempered-86437666.html and https://trademark.justia.com/864/37/tempered-86437661.html
 - Portuguese meaning of "temperos": https://www.dicio.com.br/temperos/
 - temperos.com registration record: https://rdap.verisign.com/com/v1/domain/temperos.com
+
+## Added in version 0.2
+
+### Base, image and boot
+
+- Canonical, intellectual property rights policy: https://canonical.com/legal/intellectual-property-policy
+- Canonical, Ubuntu Pro service description: https://canonical.com/legal/ubuntu-pro-description
+- Ubuntu release cycle, including FIPS status per release: https://ubuntu.com/about/release-cycle
+- Ubuntu Pro for Devices pricing: https://ubuntu.com/pricing/devices
+- Ubuntu Pro client, compatibility matrix: https://documentation.ubuntu.com/pro-client/en/latest/references/compatibility_matrix/
+- systemd-sysext(8) as shipped in Ubuntu 26.04: https://manpages.ubuntu.com/manpages/resolute/en/man8/systemd-sysext.8.html
+- systemd, Automatic Boot Assessment: https://systemd.io/AUTOMATIC_BOOT_ASSESSMENT/
+- shim-review, the review process for a Microsoft-signed shim: https://github.com/rhboot/shim-review
+- IncusOS announcement (7 November 2025): https://stgraber.org/2025/11/07/introducing-incusos/
+- IncusOS security reference: https://linuxcontainers.org/incus-os/docs/main/reference/security/
+- Ubuntu snapshot service: https://snapshot.ubuntu.com/
+
+### Data and durability
+
+- PostgreSQL 18 documentation, log-shipping standby servers: https://www.postgresql.org/docs/18/warm-standby.html
+- Patroni, replication modes: https://patroni.readthedocs.io/en/latest/replication_modes.html
+- Zheng and others, "Understanding the Robustness of SSDs under Power Fault", USENIX FAST '13: https://www.usenix.org/conference/fast13/technical-sessions/presentation/zheng
+- TimescaleDB 2.25.1 copyright file in Ubuntu's archive: https://changelogs.ubuntu.com/changelogs/pool/universe/t/timescaledb/timescaledb_2.25.1+dfsg-1/copyright
+- TimescaleDB editions: https://www.tigerdata.com/docs/about/latest/timescaledb-editions
+- Timescale License text: https://github.com/timescale/timescaledb/blob/main/tsl/LICENSE-TIMESCALE
+- NATS server in Ubuntu 26.04's archive: https://launchpad.net/ubuntu/resolute/+source/nats-server
+- nats-server releases: https://github.com/nats-io/nats-server/releases
+- nats-server issue 7549, one of the four that Jepsen left open: https://github.com/nats-io/nats-server/issues/7549
+
+### Security, regulation and delivery
+
+- Holland & Knight, suspension of CMMC Phase 2 (July 2026): https://hklaw.com/en/insights/publications/2026/07/dow-suspends-cmmc-phase-ii-requirements
+- Implementing Regulation (EU) 2025/2392, product classes under the Cyber Resilience Act: https://eur-lex.europa.eu/eli/reg_impl/2025/2392/oj/eng
+- Civil Infrastructure Platform, IEC 62443-4-1 assessment result: https://cip-documents.readthedocs.io/en/latest/iec-62443-assessment/iec-62443-4-1/iec-62443-4-1-assessment-result.html
 
 ## Standards referenced
 

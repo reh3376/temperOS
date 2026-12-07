@@ -2,7 +2,7 @@
 
 | Field | Value |
 |---|---|
-| Status | Accepted |
+| Status | Accepted; amended by [ADR-056](ADR-056-confirmed-commit-durability-level.md) |
 | Date | 2026-12-07 |
 | Decider | Roger Henley |
 | Area | Platform services |

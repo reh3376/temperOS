@@ -2,17 +2,18 @@
 
 | | |
 |---|---|
-| Version | 0.1 (design baseline) |
+| Version | 0.2 |
 | Date | 2026-12-07 |
-| Decisions | [ADR-046](adr/ADR-046-first-milestone-vertical-slice.md), [ADR-047](adr/ADR-047-pilot-lab-then-batch-line.md) |
+| Decisions | [ADR-046](adr/ADR-046-first-milestone-vertical-slice.md), [ADR-047](adr/ADR-047-pilot-lab-then-batch-line.md), [ADR-048](adr/ADR-048-delivery-solo-no-release-promised.md), [ADR-049](adr/ADR-049-phase-0-in-two-parts.md), [ADR-063](adr/ADR-063-lab-bench-first.md) |
 
 ## Summary
 
-The roadmap proves the hardest properties first and widens scope only after they hold. Phase 0 lays foundations (name, Canonical agreement, contracts, a signed image). Phase 1 builds the vertical slice on a lab rig and tries to break it. Phase 2 runs it on a real batch line, first in shadow mode. Phase 3 hardens it for IEC 62443 and CMMC-ready customers. Phases 4 and 5 add breadth, then scale and AI. Each phase ends on exit criteria, not dates. Durations get set once team size and funding are known.
+The roadmap proves the hardest properties first and widens scope only after they hold. No release is promised yet ([ADR-048](adr/ADR-048-delivery-solo-no-release-promised.md)). Phase 0 has two parts. Part A decides, corrects the record and asks Canonical. Part B proves the boot chain and the layer approach on a bench, builds the missing FxTS work in Forge, and then writes the first contracts. Phase 1 builds the vertical slice on a lab rig and tries to break it. Phase 2 runs it on a real batch line, first in shadow mode. Phase 3 hardens it for IEC 62443 and CMMC-ready customers. Phases 4 and 5 add breadth, then scale and AI. Each phase ends on exit criteria that a run can pass or fail. The team is one person plus coding agents, so phases carry no dates.
 
 ```mermaid
 flowchart LR
-    P0["Phase 0: Foundations"] --> P1["Phase 1: Lab rig vertical slice"]
+    P0A["Phase 0, Part A: Decide, correct, ask"] --> P0B["Phase 0, Part B: Prove, then contracts"]
+    P0B --> P1["Phase 1: Lab rig vertical slice"]
     P1 --> P2["Phase 2: Batch line pilot"]
     P2 --> P3["Phase 3: Hardening and compliance"]
     P2 --> P4["Phase 4: Breadth"]
@@ -20,26 +21,47 @@ flowchart LR
     P4 --> P5
 ```
 
-## Phase 0: Foundations
+## Phase 0, Part A: Decide, correct and ask
 
-**Goal:** everything the vertical slice depends on exists and is signed.
+**Goal:** the record is right, and the long-lead questions are out.
 
 | Workstream | Deliverables |
 |---|---|
+| Record | Version 0.2 of this design package: 18 new decision records, corrected specifications, this roadmap and the risk register |
+| Canonical | Written questions sent ([ADR-052](adr/ADR-052-ubuntu-now-debian-fallback.md)): redistribution of a rebranded image, free and paid; what must be removed from inside it; packages from Pro repositories inside images; devices that never attach; hardware Canonical has not certified; a dated FIPS roadmap for 26.04, including the real-time kernel; what the device fee covers |
+| FxTS hash | A Rust program and a Go program that each reproduce the hash of an approved FxTS spec ([ADR-050](adr/ADR-050-fxts-work-pulled-forward.md)) |
 | Name and brand | Trademark clearance for temperOS in Classes 9 and 42 (US, EU, and Brazil if targeted); intent-to-use filing if the attorney advises it. Domains temperos.dev and temper-os.com are registered (done 2026-12-07). |
-| Canonical | First conversation on an embedding or partner agreement and Ubuntu Pro for Devices pricing |
-| Repository and process | temperOS repository structure, contribution rules, security policy, IEC 62443-4-1 process skeleton (threat model template, SBOM pipeline, vulnerability handling) |
-| Contracts | First FxTS contracts: core local APIs, time authority, canonical value envelope, storage, transport, command, driver, hardware profile, role layer manifest |
-| Build | mkosi build of the core image in `rt` and `generic` variants (x86-64 first), UKIs, dm-verity, one sysext layer, A/B update and rollback, SBOM, signing with hardware-protected keys |
-| Core agents | Rust scaffolds for the four agents with their gRPC APIs on Unix sockets |
-| Lab | Lab rig bill of materials ordered: real PLCs (Logix and an OPC UA-capable controller), GNSS PTP grandmaster, TSN switch, edge, line and three plant nodes, power-cut controller |
 
 **Exit criteria**
 
-1. A signed core image boots on reference hardware in both kernel variants.
-2. An A/B update applies, a deliberately failed update rolls back, and both are recorded.
-3. Every image and layer has an SBOM.
-4. The first contracts are reviewed and signed in the spec registry.
+1. Version 0.2 is merged.
+2. The questions to Canonical are sent, and the date is recorded.
+3. The Rust program and the Go program each produce the same hash as Forge's own tooling for the same approved spec, byte for byte.
+
+## Phase 0, Part B: Prove, then write contracts
+
+**Goal:** the boot chain, the update path and the layer approach are proven on a bench, and the first contracts are signed by a mechanism that exists.
+
+| Workstream | Deliverables |
+|---|---|
+| Bench | Two or three x86-64 machines with TPM 2.0, Intel i226 network cards and candidate drives with power-loss protection, plus a power-cut controller ([ADR-063](adr/ADR-063-lab-bench-first.md)) |
+| Build | mkosi build of the core image in `rt` and `generic` variants for x86-64, pinned to an upstream mkosi commit and to an archive snapshot the project mirrors; UKIs; dm-verity; temperOS's own os-release identity; an SBOM for every image and layer |
+| Trust | Key ceremony and custody; temperOS keys enrolled in firmware; signing with hardware-protected keys ([ADR-053](adr/ADR-053-secure-boot-own-keys.md)) |
+| Proofs | Boot with temperOS keys; one stateful service as a signed layer ([ADR-054](adr/ADR-054-role-layers-on-proof.md)); an A/B update with both rollback cases ([ADR-065](adr/ADR-065-update-rollback-and-data-formats.md)); disk unlock across an update and a key rotation |
+| FxTS, in Forge | Signed approvals, a working register, a conformance driver for separate processes, and the frameworks for the first contracts ([ADR-050](adr/ADR-050-fxts-work-pulled-forward.md)) |
+| Contracts | First FxTS contracts: core local APIs, time authority, canonical value envelope, storage, edge durable log, transport, command, driver, hardware profile, role layer manifest |
+| Core agents | Rust scaffolds for the four agents with their gRPC APIs on Unix sockets, on validated cryptographic modules from the start ([ADR-060](adr/ADR-060-cui-on-generic-kernel-fips-when-validated.md)) |
+| Repository and process | Contribution rules, security policy, and IEC 62443-4-1 evidence recorded from the first commit of code (threat model template, SBOM pipeline, vulnerability handling) |
+
+**Exit criteria**
+
+1. A core image signed with temperOS keys boots on the bench machines in both kernel variants, with Secure Boot enforcing and the firmware out of Setup Mode. An image with a wrong signature is refused.
+2. Ubuntu's kernel, booted this way, loads an out-of-tree driver signed with the enrolled key and refuses an unsigned one.
+3. An A/B update applies. Two failures are tested and recorded: a boot that never completes reverts through boot counting, and a health check that fails after boot reverts through a minimal form of the node's own agent.
+4. The data partition unlocks unattended after an update and after a signing-key rotation.
+5. The layer proof of [ADR-054](adr/ADR-054-role-layers-on-proof.md) passes all four steps, or a new record narrows ADR-002.
+6. Every image and layer has an SBOM.
+7. The first contracts are approved and signed by FxTS's own mechanism. No contract counts as signed before that mechanism exists.
 
 ## Phase 1: Lab rig vertical slice
 
@@ -47,33 +69,41 @@ flowchart LR
 
 | Workstream | Deliverables |
 |---|---|
-| Time | Time authority agent on linuxptp; clock quality recording; TAI storage and leap-second table |
-| Data plane | Edge agent with fsync'd log, deterministic `value_id`, end-to-end commit acks; line and plant stores on TimescaleDB with bitemporal schema |
-| Transport | NATS topology (edge leaf, line, three-node plant cluster) and the commit-ack protocol |
+| Lab rig | Ordered after Part B, with the bill of materials reviewed against the bench results: real PLCs (Logix and an OPC UA-capable controller), GNSS PTP grandmaster with a stated holdover figure, TSN switch, edge, line and three plant nodes |
+| Time | Time authority agent on linuxptp; clock quality recording; TAI storage and leap-second table; the agent sets and checks the kernel's TAI offset before it stamps anything |
+| Data plane | Edge agent with the durable log ([ADR-058](adr/ADR-058-edge-durable-log-contract.md)); value identity with a payload digest and recorded conflicts ([ADR-055](adr/ADR-055-value-identity-and-conflicts.md)); commit acknowledgements that state the durability level ([ADR-056](adr/ADR-056-confirmed-commit-durability-level.md)); line and plant stores on PostgreSQL 18 with the archive's TimescaleDB ([ADR-061](adr/ADR-061-store-edition-for-the-lab-slice.md)); a bitemporal schema with record time per tier ([ADR-057](adr/ADR-057-record-time-per-tier.md)) |
+| Transport | NATS topology (edge leaf, line, three-node plant cluster) on a current NATS packaged by temperOS, and the commit-ack protocol |
 | Drivers | OPC UA and EtherNet/IP drivers passing the driver conformance suite |
-| Governance | Governance agent enforcing layer, spec and configuration checks; break-glass |
-| Identity | Node enrollment with TPM; mTLS on all node connections |
-| Test harness | Automated power-cut (single node, correlated rack, repeated) and network partition tests |
+| Governance | Governance agent enforcing layer, spec and configuration checks; break-glass; the node's update agent ([ADR-065](adr/ADR-065-update-rollback-and-data-formats.md)) |
+| Identity | Node enrollment with TPM; mTLS on all node connections; a minimal human identity for break-glass; recovery keys and ownership of the platform key decided ([ADR-053](adr/ADR-053-secure-boot-own-keys.md)) |
+| Health | First health data: recorded conflicts, clock quality, refusals ([ADR-037](adr/ADR-037-health-as-governed-data.md)) |
+| Test harness | Automated power-cut (single node, correlated rack, repeated) and network partition tests; drive qualification |
 
 **Exit criteria**
 
-1. **Zero loss of acknowledged values** across repeated single-node and correlated power cuts and network partitions, verified by reconciling every `value_id`.
+1. **Zero loss of acknowledged values**, within the scope of [ADR-059](adr/ADR-059-scope-of-the-zero-loss-claim.md), across repeated single-node and correlated power cuts, network partitions and the loss of one plant node. It is verified by reconciling every `value_id` and every payload digest, and every recorded conflict is explained.
 2. Timestamp accuracy measured against the grandmaster and recorded per tier; device and gateway skew detection demonstrated.
 3. Seven-day ride-through demonstrated at rated load, or by an accelerated equivalent agreed in advance.
-4. The governance agent refuses a non-conformant layer and a loosening spec; a break-glass override activates, expires and is recorded.
-5. The status of Jepsen's NATS findings is re-checked against the current release line, and plant JetStream settings are chosen from measured results.
-6. Edge hardware profile values (latency budget, storage size, rated load) are set from measurements.
+4. A seven-day backlog drains while live data keeps flowing, and the time it takes is recorded.
+5. The governance agent refuses a non-conformant layer and a loosening spec; a break-glass override activates, expires and is recorded.
+6. The status of Jepsen's NATS findings is re-checked against the current release line, and plant JetStream settings are chosen from measured results.
+7. Edge hardware profile values (latency budget, storage size, rated load, the list of qualified drives) are set from measurements.
+8. The remedy for a dead disk on an edge gateway or a line server is chosen ([ADR-059](adr/ADR-059-scope-of-the-zero-loss-claim.md)).
 
 ## Phase 2: Batch line pilot
 
 **Goal:** the slice runs on a production batch line without disturbing it.
 
+**Entry conditions:** FSMTS and forge-display exist in Forge ([ADR-051](adr/ADR-051-fsmts-and-forge-as-it-stands.md)). The relay operator and the emergency fallback are decided ([ADR-062](adr/ADR-062-commercial-decisions-held-open.md)).
+
 | Workstream | Deliverables |
 |---|---|
 | Install | Edge and line nodes on the pilot line; plant cluster on site |
 | Shadow mode | Read-only collection alongside the existing historian; no commands |
-| Model | ISA-88 batch context binding; FmsTS and FpsTS state integration |
+| Model | ISA-88 batch context binding; FSMTS state integration |
 | Lifecycle | Plant update server with staged rollout; state-gated activation |
+| Identity | Plant identity service for people ([ADR-028](adr/ADR-028-human-identity.md)) |
+| Containers | Container admission ([ADR-032](adr/ADR-032-extension-runtime.md)) |
 | Stations | Read-only operator kiosk on forge-display |
 | Remote access | Access gateway with brokered JIT sessions and onward hops |
 
@@ -91,13 +121,13 @@ flowchart LR
 
 | Workstream | Deliverables |
 |---|---|
-| IEC 62443-4-1 | Process evidence across the secure development lifecycle |
-| IEC 62443-4-2 | SL2 capability statement; SL3 gap analysis |
+| IEC 62443-4-1 | Process evidence across the secure development lifecycle, collected since Phase 0 |
+| IEC 62443-4-2 | SL2 capability statement; SL3 gap analysis; the product and hardware to be assessed are named |
 | CMMC readiness | Control mapping to NIST SP 800-171 for customers' assessments |
-| FIPS | FIPS profile through Ubuntu Pro |
-| CUI | Data-class labelling and enclave enforcement |
+| FIPS | FIPS profile once validated modules exist for the base ([ADR-060](adr/ADR-060-cui-on-generic-kernel-fips-when-validated.md)) |
+| CUI | Data-class labelling and enclave enforcement on generic-kernel nodes |
 | Backup and recovery | Immutable backups on separate hardware and credentials; full-site rebuild drill |
-| EU CRA | Reporting process ready before any EU sale |
+| EU CRA | The conformity route decided with counsel, and the reporting process ready, before any EU sale ([ADR-062](adr/ADR-062-commercial-decisions-held-open.md)) |
 | Testing | External penetration test |
 
 **Exit criteria**
@@ -112,12 +142,12 @@ flowchart LR
 |---|---|
 | Drivers | Modbus TCP/RTU and MTConnect |
 | TSN | 802.1Qbv schedule generation and enforcement on edge and line |
-| Boundary | Forge MQTT 5 profile and Sparkplug B profile passing the boundary suite |
+| Boundary | Forge MQTT 5 profile and Sparkplug B profile passing the boundary suite; the temperOS OPC UA server ([ADR-020](adr/ADR-020-first-release-drivers.md)) |
 | Stations | forge-display designer on engineering stations; Velocitty with role tabs; operator kiosk compositor chosen |
 | Hardware | ARM64 reference hardware; public hardware conformance suite |
 | Retention | Archive tier and legal holds |
 
-**Exit criteria:** every first-release contract has a default implementation passing its suite, on both architectures.
+**Exit criteria:** every contract planned through Phase 4 has a default implementation passing its suite, on both architectures.
 
 ## Phase 5: Scale and intelligence
 
@@ -126,8 +156,8 @@ flowchart LR
 | Enterprise | Enterprise role: spec floors, fleet view, update staging, cross-site analytics |
 | AI services | Governed AI data access, model registry with promotion, local inference |
 | MDEMG | Optional MDEMG role on the AI services |
-| Second pilot | Aerospace machining cell with MTConnect and CUI enclave |
-| Commercial | Certified long-life builds with Ubuntu Pro for Devices; compliance packs |
+| Second pilot | Aerospace machining cell with MTConnect and a CUI enclave, once validated modules exist ([ADR-060](adr/ADR-060-cui-on-generic-kernel-fips-when-validated.md)) |
+| Commercial | Certified long-life builds and compliance packs, on the terms decided under [ADR-062](adr/ADR-062-commercial-decisions-held-open.md) |
 
 **Exit criteria:** two sites running under one enterprise role, and one AI model promoted to supervised level through the governed path.
 
@@ -136,6 +166,18 @@ flowchart LR
 | Dependency | Affects | Fallback |
 |---|---|---|
 | Trademark clearance | Public launch | Metallurgy as the fallback name |
-| Canonical agreement | Redistribution, long-life support | Customers supply their own Ubuntu Pro while terms are settled |
+| Canonical's answers | Redistribution, long-life support | Debian as the base ([ADR-052](adr/ADR-052-ubuntu-now-debian-fallback.md)) |
+| The FxTS work in Forge | Phase 0, Part B contracts | None in place: ADR-050 is reopened at its own gate |
+| FSMTS and forge-display in Forge | Phase 2 | Extend lab testing; shadow mode itself needs neither |
+| Validated FIPS modules for Ubuntu 26.04 | Phase 3 FIPS profile, the Phase 5 aerospace pilot | None: no claim is made until they exist |
 | Lab rig hardware lead times | Phase 1 | Start with software-only partition tests; add power cuts when hardware arrives |
 | Pilot line access | Phase 2 | Extend lab testing with recorded production data |
+
+## Changes in version 0.2
+
+- Phase 0 is split into Part A and Part B, and every Phase 0 exit criterion is rewritten so that a run can pass or fail it ([ADR-049](adr/ADR-049-phase-0-in-two-parts.md)).
+- The lab starts as a bench; the full rig is ordered after Part B ([ADR-063](adr/ADR-063-lab-bench-first.md)).
+- Phase 1 gains exit criteria 4 and 8, and criterion 1 states the scope of the claim.
+- Four services that sat in no phase are placed: a minimal human identity and first health data in Phase 1, the plant identity service and container admission in Phase 2, the OPC UA server in Phase 4. These placements were chosen while writing version 0.2.
+- FmsTS and FpsTS are replaced by FSMTS, and Phase 2 has entry conditions ([ADR-051](adr/ADR-051-fsmts-and-forge-as-it-stands.md)).
+- The fallback for the Canonical dependency is Debian, not customers supplying their own Ubuntu Pro ([ADR-052](adr/ADR-052-ubuntu-now-debian-fallback.md)).

@@ -2,13 +2,13 @@
 
 | | |
 |---|---|
-| Version | 0.1 (design baseline) |
+| Version | 0.2 |
 | Date | 2026-12-07 |
-| Decisions | [ADR-017](../adr/ADR-017-nats-transport-agent-durability.md), [ADR-018](../adr/ADR-018-boundary-contract-two-profiles.md), [ADR-019](../adr/ADR-019-driver-contract.md), [ADR-020](../adr/ADR-020-first-release-drivers.md), [ADR-021](../adr/ADR-021-tsn-scope.md), [ADR-007](../adr/ADR-007-local-grpc-boundary.md) |
+| Decisions | [ADR-017](../adr/ADR-017-nats-transport-agent-durability.md), [ADR-018](../adr/ADR-018-boundary-contract-two-profiles.md), [ADR-019](../adr/ADR-019-driver-contract.md), [ADR-020](../adr/ADR-020-first-release-drivers.md), [ADR-021](../adr/ADR-021-tsn-scope.md), [ADR-007](../adr/ADR-007-local-grpc-boundary.md), [ADR-048](../adr/ADR-048-delivery-solo-no-release-promised.md), [ADR-051](../adr/ADR-051-fsmts-and-forge-as-it-stands.md), [ADR-055](../adr/ADR-055-value-identity-and-conflicts.md), [ADR-056](../adr/ADR-056-confirmed-commit-durability-level.md), [ADR-059](../adr/ADR-059-scope-of-the-zero-loss-claim.md) |
 
 ## Summary
 
-NATS JetStream is the internal carrier between tiers, but it is not the system of record. The data plane agent's fsync'd log and end-to-end commit acknowledgements make data durable. Commands travel a separate, non-persistent path with validity windows, state preconditions and controller-side acknowledgements. Outside systems connect through one boundary contract with two profiles, Forge MQTT 5 and Sparkplug B. Devices connect through drivers that implement a common contract. TSN provides time sync and scheduled traffic on edge and line tiers.
+NATS JetStream is the internal carrier between tiers, but it is not the system of record. The data plane agent's fsync'd log and end-to-end commit acknowledgements make data durable. Commands travel a separate, non-persistent path with validity windows, state preconditions and controller-side acknowledgements. Outside systems connect through one boundary contract with two profiles, Forge MQTT 5 and Sparkplug B. Devices connect through drivers that implement a common contract. TSN provides time sync, and scheduled traffic on edge and line tiers follows in Phase 4.
 
 ## 1. Internal transport
 
@@ -22,6 +22,8 @@ NATS JetStream is the internal carrier between tiers, but it is not the system o
 | Enterprise | Separate domain joined to sites | Sites stay autonomous when the link is down. |
 
 The exact use of leaf nodes, JetStream domains and stream placement is fixed in Phase 1 against measured load.
+
+temperOS packages a current NATS release itself. Ubuntu 26.04's archive carries NATS 2.10.27, from a line whose last upstream release was in May 2025. A NATS that temperOS packages sits outside Ubuntu Pro ([ADR-062](../adr/ADR-062-commercial-decisions-held-open.md)).
 
 ### 1.2 Subjects
 
@@ -44,25 +46,30 @@ sequenceDiagram
     participant N as NATS
     participant U as Upstream agent + store
     A->>L: append(value) and fsync
-    A->>N: publish(value, msg-id = value_id)
+    A->>N: publish(value, msg-id = value_id + payload digest)
     N->>U: deliver (at least once)
-    U->>U: idempotent insert by value_id, commit
-    U-->>A: commit-ack(value_id range)
+    U->>U: idempotent insert by value_id and digest, commit at the required level
+    U-->>A: commit-ack(log sequence, durability level)
     A->>L: mark released
-    Note over A,U: No commit-ack within the retry interval: republish from the log with the same value_id
+    Note over A,U: No commit-ack within the retry interval: republish from the log with the same message ID
 ```
 
 Rules:
 
 1. A value is **acknowledged to its producer** only after the edge agent's fsync.
-2. A value is **released** from the edge log only after the upstream store confirms commit. Broker acknowledgements do not release anything.
-3. Republishing uses the same `value_id`, so duplicates are absorbed by the JetStream dedup window and by the store's idempotent insert.
-4. Commit acknowledgements are batched by `value_id` ranges to keep overhead low.
-5. The same protocol repeats line to plant and plant to enterprise.
+2. A value is **released** from the edge log only after the upstream store confirms commit at the level its tier requires. Broker acknowledgements do not release anything.
+3. A commit acknowledgement states how many nodes hold the value durably. A governing spec states how many each tier requires: one at a line server, two of three at the plant ([ADR-056](../adr/ADR-056-confirmed-commit-durability-level.md)).
+4. An acknowledgement comes only from a commit that returned at the required level. It is never produced by reading a value back.
+5. The plant store never lowers its level on its own. With one plant node up, the plant stops confirming and the tiers below buffer. Lowering the level is a governed, recorded act by a person.
+6. Republishing uses the same message ID, which is `value_id` plus the payload digest. Duplicates are absorbed by the JetStream dedup window and by the store's idempotent insert. A different payload under the same `value_id` has a different message ID, reaches the store and is recorded as a conflict ([ADR-055](../adr/ADR-055-value-identity-and-conflicts.md)).
+7. Commit acknowledgements are batched by each producer's log sequence to keep overhead low.
+8. The same protocol repeats line to plant and plant to enterprise.
+
+What this protocol protects against, and what it does not, is stated in [ADR-059](../adr/ADR-059-scope-of-the-zero-loss-claim.md). Between the edge's acknowledgement and the plant's confirmation, a value is on one disk at a time.
 
 ### 1.4 Why the broker is not trusted with durability
 
-Jepsen's December 2025 analysis of NATS 2.12.1 found that JetStream acknowledges writes immediately but, by default, flushes to disk only about every two minutes; that simulated power failures lost about 30 seconds of acknowledged writes; and that some file-corruption and split-brain issues were still open at the time of the report. A plant loses power to whole racks at once, and an edge gateway has no replica. The design therefore keeps NATS for what it does well (routing, fan-out, replay, request/reply) and keeps durability in temperOS. Before Phase 1 exit, the status of the Jepsen findings is re-checked against the current NATS release line, and JetStream sync settings at the plant are chosen from measured results.
+Jepsen's December 2025 analysis of NATS 2.12.1 found that JetStream acknowledges writes immediately but, by default, flushes to disk only about every two minutes; that simulated power failures lost about 30 seconds of acknowledged writes; and that some file-corruption and split-brain issues were still open at the time of the report. A plant loses power to whole racks at once, and an edge gateway has no replica. The design therefore keeps NATS for what it does well (routing, fan-out, replay, request/reply) and keeps durability in temperOS. At the plan review of 2026-12-07, the four issues Jepsen left open were all still open. Before Phase 1 exit, the status of the Jepsen findings is re-checked against the current NATS release line, and JetStream sync settings at the plant are chosen from measured results.
 
 ### 1.5 Security
 
@@ -82,7 +89,7 @@ Telemetry and commands have opposite needs. Telemetry must never be lost; a comm
 | `target` | Equipment or signal in the ISA-95 model |
 | `payload` | Setpoint, mode change or action, typed by the target's spec |
 | `not_before`, `not_after` | Validity window (TAI ns) |
-| `required_state` | Machine or process state that must hold at execution (FmsTS/FpsTS) |
+| `required_state` | Machine or process state that must hold at execution (FSMTS) |
 | `issuer` | Person, service or model identity |
 | `authority` | Signature or session reference proving the issuer may send it |
 | `promotion_level` | For AI-originated commands: the model's promotion level ([ADR-033](../adr/ADR-033-platform-ai-services.md)) |
@@ -140,6 +147,8 @@ Wrapped libraries and vendor gateways are tracked third-party components under I
 
 ### 4.2 First-release drivers
 
+No release is promised yet, so "first release" here means the first release once one is scoped ([ADR-048](../adr/ADR-048-delivery-solo-no-release-promised.md)). The roadmap sets the order: OPC UA and EtherNet/IP in Phase 1; Modbus, MTConnect and the OPC UA server in Phase 4.
+
 | Protocol | Scope | Notes |
 |---|---|---|
 | OPC UA | Client; plus a temperOS OPC UA server exposing the ISA-95 model | Source timestamps and status codes carried through |
@@ -151,15 +160,19 @@ Later through the same contract: Siemens S7, PROFINET, BACnet, DNP3, serial inst
 
 ## 5. TSN
 
-| Capability | First release | Notes |
+| Capability | When | Notes |
 |---|---|---|
-| IEEE 802.1AS time sync | Yes | Coexists with the IEEE 1588 hierarchy; the time authority contract defines how |
-| IEEE 802.1Qbv scheduled traffic | Yes, edge and line | Schedules generated from FxTS specs and applied through the kernel's time-aware scheduling queue discipline |
-| Real-time kernel | Yes, edge and line | [ADR-005](../adr/ADR-005-ubuntu-2604-and-kernel-variants.md) |
+| IEEE 802.1AS time sync | Phase 1 | Coexists with the IEEE 1588 hierarchy; the time authority contract defines how |
+| IEEE 802.1Qbv scheduled traffic | Phase 4, edge and line | Schedules generated from FxTS specs and applied through the kernel's time-aware scheduling queue discipline |
+| Real-time kernel | From Phase 0, edge and line | [ADR-005](../adr/ADR-005-ubuntu-2604-and-kernel-variants.md) |
 | OPC UA FX controller-to-controller | Deferred | Needs certified hardware |
 | Frame preemption, redundancy (802.1CB) | Deferred | Revisit with the first customer that needs them |
 
 Hard real-time cell traffic is exempt from in-site encryption and protected by segmentation of the cell zone ([ADR-027](../adr/ADR-027-security-baseline.md)).
+
+Scheduled traffic needs a network card with hardware offload. The Intel i210 has none in Linux 7.0, while the i225 and i226 do, so the bench uses the i226 ([ADR-063](../adr/ADR-063-lab-bench-first.md)).
+
+A node on the real-time kernel never holds CUI ([ADR-060](../adr/ADR-060-cui-on-generic-kernel-fips-when-validated.md)).
 
 ## 6. Details to specify in Phase 0 and Phase 1
 
@@ -169,3 +182,14 @@ Hard real-time cell traffic is exempt from in-site encryption and protected by s
 - Forge MQTT 5 payload schema and property names.
 - Controller-side execution acknowledgement patterns per controller family.
 - Qbv schedule generation inputs and validation.
+
+## Changes in version 0.2
+
+- A commit acknowledgement states a durability level, and the plant requires two of its three nodes ([ADR-056](../adr/ADR-056-confirmed-commit-durability-level.md)).
+- The message ID is `value_id` plus the payload digest, so a conflicting payload reaches the store ([ADR-055](../adr/ADR-055-value-identity-and-conflicts.md)).
+- Acknowledgements are batched by log sequence. Version 0.1 said "by `value_id` ranges", and a hash has no order.
+- The scope of the zero-loss claim is stated ([ADR-059](../adr/ADR-059-scope-of-the-zero-loss-claim.md)).
+- Scheduled traffic is Phase 4 in the TSN table, as in the roadmap ([ADR-048](../adr/ADR-048-delivery-solo-no-release-promised.md)).
+- FmsTS and FpsTS are replaced by FSMTS ([ADR-051](../adr/ADR-051-fsmts-and-forge-as-it-stands.md)).
+- temperOS packages its own NATS ([ADR-062](../adr/ADR-062-commercial-decisions-held-open.md)).
+- Left as it was, and not verified by the plan review: the statement in section 3.2 that the NATS maintainers do not plan to add MQTT 5.

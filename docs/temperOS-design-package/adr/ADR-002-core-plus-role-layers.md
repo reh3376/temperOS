@@ -2,7 +2,7 @@
 
 | Field | Value |
 |---|---|
-| Status | Accepted |
+| Status | Accepted; amended by [ADR-054](ADR-054-role-layers-on-proof.md) |
 | Date | 2026-12-07 |
 | Decider | Roger Henley |
 | Area | Platform |

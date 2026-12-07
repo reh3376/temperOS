@@ -3,10 +3,10 @@
 | | |
 |---|---|
 | Document | temperOS design package, executive summary |
-| Version | 0.1 (design baseline) |
+| Version | 0.2 |
 | Date | 2026-12-07 |
 | Owner | Roger Henley |
-| Status | Baseline. All design questions from the 2026-12-07 interview are closed except the emergency remote-access fallback. Name pending trademark clearance. |
+| Status | Baseline version 0.2. A plan review on 2026-12-07 found the design sound in direction and not ready to execute. Version 0.2 records the 18 decisions that followed. No release is promised yet. Open decisions are listed in [91-risks-and-actions.md](91-risks-and-actions.md#3-open-decisions). Name pending trademark clearance. |
 
 ## Conclusions first
 
@@ -16,15 +16,17 @@
 
 3. **Temporal correctness is designed in, not bolted on.** A GNSS-locked PTP hierarchy, TAI as the stored time scale, two timestamps on every value, bitemporal append-only history, and a deterministic identity for every value mean the system can always answer "what happened, when, and when did we know it."
 
-4. **Durability belongs to temperOS, not to the message broker.** NATS JetStream carries data between tiers. The Rust data plane agent writes every value to its own fsync'd log first and releases it only when the upstream store confirms the commit. Independent testing of JetStream showed acknowledged writes can be lost on correlated power failure under default settings, which is exactly what a plant experiences.
+4. **Durability belongs to temperOS, not to the message broker.** NATS JetStream carries data between tiers. The Rust data plane agent writes every value to its own fsync'd log first and releases it only when the upstream store confirms the commit at the level its tier requires, which at the plant is two of three nodes. Independent testing of JetStream showed acknowledged writes can be lost on correlated power failure under default settings, which is exactly what a plant experiences. The claim covers power cuts, network partitions and the loss of one plant node. It does not cover a dead disk on an edge gateway or a line server, which can lose values that the tier above has not yet confirmed ([ADR-059](adr/ADR-059-scope-of-the-zero-loss-claim.md)).
 
-5. **Governance is enforced by specifications, not by hand-maintained tables or tribal knowledge.** FxTS contracts define storage, transport, drivers, boundary profiles, hardware, remote access and the local APIs. Any implementation that passes the contract's conformance suite can plug in. That is the mechanism for adopting new technology quickly.
+5. **Governance is enforced by specifications, not by hand-maintained tables or tribal knowledge.** FxTS contracts define storage, transport, drivers, boundary profiles, hardware, remote access and the local APIs. Any implementation that passes the contract's conformance suite can plug in. That is the mechanism for adopting new technology quickly. Parts of FxTS that these contracts need are not built yet, and that work comes first ([ADR-050](adr/ADR-050-fxts-work-pulled-forward.md)).
 
-6. **The security baseline is IEC 62443-4-1 and 4-2 at Security Level 2, with a path to SL3, and CMMC-ready controls.** That makes temperOS sellable into aerospace and defense supply chains and positions it for the EU Cyber Resilience Act.
+6. **The security baseline is IEC 62443-4-1 and 4-2 at Security Level 2, with a path to SL3, and CMMC-ready controls.** That is what aerospace and defense supply chains and the EU Cyber Resilience Act ask for. Two limits are stated. CUI lives only on generic-kernel nodes, and FIPS is promised only once validated modules exist for the base ([ADR-060](adr/ADR-060-cui-on-generic-kernel-fips-when-validated.md)).
 
-7. **The business model is open core.** The core, contracts, conformance suites and reference implementations are Apache 2.0. One site runs entirely free. Enterprises pay for multi-site scale, certified long-life builds, compliance packs and support. temperOS is built on Ubuntu 26.04 LTS under a Canonical agreement, with Ubuntu Pro for Devices providing long-life security maintenance.
+7. **The business model is open core, and its terms are not settled.** The intent is that the core, contracts, conformance suites and reference implementations are Apache 2.0, that one site runs entirely free, and that enterprises pay for multi-site scale, certified long-life builds, compliance packs and support. Development builds use Ubuntu 26.04 LTS. Redistribution terms, the long-life support promise and the licence line are open until Canonical and counsel have answered. Debian is the recorded fallback ([ADR-052](adr/ADR-052-ubuntu-now-debian-fallback.md), [ADR-062](adr/ADR-062-commercial-decisions-held-open.md)).
 
-8. **The first milestone proves the riskiest decisions on real equipment.** A lab rig with real PLCs, a PTP grandmaster and a TSN switch runs destructive power-cut and partition tests before temperOS touches a production batch line.
+8. **The first milestone proves the riskiest decisions on real equipment.** A lab rig with real PLCs, a PTP grandmaster and a TSN switch runs destructive power-cut and partition tests before temperOS touches a production batch line. The work starts smaller, on a bench of two or three machines that proves the boot chain, the update path and the layer approach ([ADR-063](adr/ADR-063-lab-bench-first.md)).
+
+9. **No release is promised yet.** temperOS is built by one person directing coding agents. The lab slice is a research milestone, and the scope of a first release is set after it passes its power-cut tests ([ADR-048](adr/ADR-048-delivery-solo-no-release-promised.md)).
 
 ## Why an operating system and not an application
 
@@ -48,7 +50,7 @@ Putting these four into the OS image, identical on every tier, is the design's c
 | Engineering station | Engineering and design | Generic | GNOME desktop, forge-display designer, Velocitty terminal |
 | Enterprise (optional) | Above the plants | Generic | Fleet view, enterprise spec floors, cross-site analytics |
 
-Every node runs the same read-only A/B core image (in a real-time or generic kernel variant) and gets its role from signed systemd-sysext layers.
+Every node runs the same read-only A/B core image (in a real-time or generic kernel variant) and gets its role from signed systemd-sysext layers. A node that holds CUI runs the generic kernel, whatever its tier. The layer approach is on proof in Phase 0 ([ADR-054](adr/ADR-054-role-layers-on-proof.md)).
 
 ## The decisions that matter most
 
@@ -62,17 +64,22 @@ Every node runs the same read-only A/B core image (in a real-time or generic ker
 | Specs enforced, with a signed break-glass override | [ADR-022](adr/ADR-022-enforcement-break-glass.md) |
 | IEC 62443 SL2 baseline, CMMC-ready, CUI enclave | [ADR-027](adr/ADR-027-security-baseline.md), [ADR-030](adr/ADR-030-cui-enclave.md) |
 | Open core, one site free | [ADR-043](adr/ADR-043-open-core-licensing.md), [ADR-044](adr/ADR-044-open-core-line.md) |
+| No release promised yet; Phase 0 in two parts | [ADR-048](adr/ADR-048-delivery-solo-no-release-promised.md), [ADR-049](adr/ADR-049-phase-0-in-two-parts.md) |
+| Value identity with recorded conflicts; two of three plant nodes for a confirmed commit; the scope of the zero-loss claim | [ADR-055](adr/ADR-055-value-identity-and-conflicts.md), [ADR-056](adr/ADR-056-confirmed-commit-durability-level.md), [ADR-059](adr/ADR-059-scope-of-the-zero-loss-claim.md) |
+| temperOS's own Secure Boot keys; Ubuntu now, Debian as the fallback | [ADR-053](adr/ADR-053-secure-boot-own-keys.md), [ADR-052](adr/ADR-052-ubuntu-now-debian-fallback.md) |
 
-The full set of 47 decisions is indexed in [adr/README.md](adr/README.md).
+The full set of 65 decisions is indexed in [adr/README.md](adr/README.md).
 
 ## What happens next
 
-Phase 0 (foundations) starts now. The immediate actions are:
+Phase 0 has two parts ([ADR-049](adr/ADR-049-phase-0-in-two-parts.md)). Part A is the work now:
 
-1. Trademark clearance for "temperOS" in Classes 9 and 42 (US, EU, and Brazil if it is a target market). Domains temperos.dev and temper-os.com are registered.
-2. Open the conversation with Canonical about an embedding or partner agreement and Ubuntu Pro for Devices pricing.
-3. Write the first FxTS contracts: the four core agents' local APIs, storage, transport, driver and hardware profile.
-4. Produce a signed mkosi build of the core image in both kernel variants, with A/B update, rollback and an SBOM.
+1. Merge version 0.2 of this package.
+2. Send the written questions to Canonical.
+3. Prove that a Rust program and a Go program each reproduce the hash of an approved FxTS spec.
+4. Trademark clearance for "temperOS" in Classes 9 and 42 (US, EU, and Brazil if it is a target market). Domains temperos.dev and temper-os.com are registered.
+
+Part B follows. First the bench proofs: boot with temperOS's own keys, one stateful service as a signed layer, rollback after boot, and disk unlock across an update. Then the FxTS work in Forge. Then the first contracts.
 
 The phased plan with exit criteria is in [90-roadmap.md](90-roadmap.md).
 
@@ -82,8 +89,9 @@ The phased plan with exit criteria is in [90-roadmap.md](90-roadmap.md).
 |---|---|
 | Broker durability under correlated power loss | Agent-owned durability; destructive power-cut tests are a Phase 1 exit criterion |
 | "TEMPER" trademark conflict and the Portuguese meaning of "temperos" | Attorney clearance before public launch; "Metallurgy" held as a fallback name |
-| Canonical agreement terms | Engage in Phase 0; fall back to customers supplying their own Ubuntu Pro if needed |
-| Scope is large relative to a small team | Contracts first, vertical slice first, everything else behind conformance suites |
+| Canonical's terms for a rebranded image | Written questions in Phase 0, Part A; nothing is redistributed until terms are settled; Debian is the recorded fallback |
+| Scope is large for one person plus coding agents | No release promised; bench proofs first; contracts first; everything else behind conformance suites |
+| FxTS features that the first contracts need are not built | The work is pulled forward in Forge; no contract is called signed before FxTS can sign it |
 | Default terminal (Velocitty) is weeks old | Pinned, tracked third-party component with a fallback terminal |
 
 The full register is in [91-risks-and-actions.md](91-risks-and-actions.md).

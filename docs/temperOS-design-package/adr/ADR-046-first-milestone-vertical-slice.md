@@ -2,7 +2,7 @@
 
 | Field | Value |
 |---|---|
-| Status | Accepted |
+| Status | Accepted; amended by [ADR-048](ADR-048-delivery-solo-no-release-promised.md), [ADR-049](ADR-049-phase-0-in-two-parts.md) |
 | Date | 2026-12-07 |
 | Decider | Roger Henley |
 | Area | Delivery |

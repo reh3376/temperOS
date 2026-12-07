@@ -2,9 +2,9 @@
 
 | | |
 |---|---|
-| Version | 0.1 (design baseline) |
+| Version | 0.2 |
 | Date | 2026-12-07 |
-| Decisions | [ADR-032](../adr/ADR-032-extension-runtime.md), [ADR-033](../adr/ADR-033-platform-ai-services.md), [ADR-034](../adr/ADR-034-mdemg-optional-role.md), [ADR-035](../adr/ADR-035-station-desktops.md), [ADR-037](../adr/ADR-037-health-as-governed-data.md), [ADR-038](../adr/ADR-038-plant-three-node-cluster.md), [ADR-039](../adr/ADR-039-enterprise-role.md) |
+| Decisions | [ADR-032](../adr/ADR-032-extension-runtime.md), [ADR-033](../adr/ADR-033-platform-ai-services.md), [ADR-034](../adr/ADR-034-mdemg-optional-role.md), [ADR-035](../adr/ADR-035-station-desktops.md), [ADR-037](../adr/ADR-037-health-as-governed-data.md), [ADR-038](../adr/ADR-038-plant-three-node-cluster.md), [ADR-039](../adr/ADR-039-enterprise-role.md), [ADR-050](../adr/ADR-050-fxts-work-pulled-forward.md), [ADR-054](../adr/ADR-054-role-layers-on-proof.md), [ADR-055](../adr/ADR-055-value-identity-and-conflicts.md), [ADR-056](../adr/ADR-056-confirmed-commit-durability-level.md), [ADR-061](../adr/ADR-061-store-edition-for-the-lab-slice.md) |
 
 ## Summary
 
@@ -12,10 +12,10 @@ Above the core, temperOS provides a small set of platform services: a governed r
 
 ## 1. Extension runtime
 
-- Platform capabilities ship as signed sysext layers.
+- Platform capabilities ship as signed sysext layers. This is on proof: one stateful service must pass as a layer in Phase 0, Part B, because the systemd manual recommends portable services for system services ([ADR-054](../adr/ADR-054-role-layers-on-proof.md)). If the proof fails, sysext is narrowed to tools and drivers, and services move to portable services or containers.
 - Applications and new technology run as OCI containers under Podman, managed as systemd units (for example through Podman Quadlet).
 - Every container is declared in a spec and admitted by the governance agent: image signature, declared capabilities, resource limits and the local API scopes it may use.
-- Containers reach the core agents only through the contract-generated local APIs ([ADR-007](../adr/ADR-007-local-grpc-boundary.md)).
+- Containers reach the core agents only through the local APIs that the contracts define ([ADR-007](../adr/ADR-007-local-grpc-boundary.md)). No code generator exists yet, so bindings come from standard protobuf tools ([ADR-050](../adr/ADR-050-fxts-work-pulled-forward.md)).
 - WebAssembly modules for small edge extensions can be added later behind the same admission spec.
 
 ## 2. AI services
@@ -72,7 +72,7 @@ Closed-loop commands use the command path with its validity windows, state preco
 |---|---|
 | Node health | CPU, memory, storage, temperatures, A/B slot state |
 | Time | Clock quality intervals, PTP state, GNSS lock, holdover |
-| Transport | Commit-ack latency, edge log depth, ride-through headroom |
+| Transport | Commit-ack latency and durability level, edge log depth, ride-through headroom, recorded conflicts |
 | Governance | Refusals, active break-glass overrides, spec versions per node |
 | Security | Sign-ins, remote sessions and hops, attestation results |
 | Lifecycle | Update stages, rollbacks, nodes waiting for an activation window |
@@ -80,6 +80,7 @@ Closed-loop commands use the command path with its validity windows, state preco
 - Platform telemetry is stored in the same bitemporal store, bound to the ISA-95 model, so process and platform data share one query surface.
 - OpenTelemetry export feeds customer SIEM and OT monitoring tools.
 - forge-display provides the fleet and health views.
+- Health data travels the pipeline it reports on. An alarm that the pipeline has stopped needs a path that does not depend on it (risk R19 in [91-risks-and-actions.md](../91-risks-and-actions.md)).
 
 ## 6. Plant cluster
 
@@ -87,12 +88,14 @@ Closed-loop commands use the command path with its validity windows, state preco
 |---|---|
 | Nodes | Three, on separate power feeds |
 | NATS JetStream | Replication factor 3 |
-| TimescaleDB | Replicated, with failover tooling chosen in Phase 1 |
+| Line and plant store | PostgreSQL 18 with TimescaleDB ([ADR-061](../adr/ADR-061-store-edition-for-the-lab-slice.md)), replicated synchronously so that a commit is confirmed only when two of the three nodes hold it ([ADR-056](../adr/ADR-056-confirmed-commit-durability-level.md)). Failover tooling is chosen in Phase 1 |
 | Identity service | Replicated |
 | Spec registry and update server | Replicated |
 | Access gateway | Its own node or VM, not on the cluster nodes |
 
 Correlated power loss can still take down all three nodes, so the agents' fsync'd logs remain the durability guarantee.
+
+The store never falls back to single-node confirmation on its own. With one node up, the plant stops confirming and the tiers below buffer. Patroni's default synchronous mode does fall back, so whatever tooling is chosen must run in a mode that does not.
 
 ## 7. Enterprise role
 
@@ -107,5 +110,13 @@ Correlated power loss can still take down all three nodes, so the agents' fsync'
 - Container admission schema and resource defaults.
 - Model registry metadata and promotion evidence formats.
 - Inference service API and capacity planning.
-- TimescaleDB replication and failover tooling.
+- Store replication and failover tooling, in a mode that never confirms on one node.
 - Fleet view scope for the first release.
+
+## Changes in version 0.2
+
+- Service layers are on proof ([ADR-054](../adr/ADR-054-role-layers-on-proof.md)).
+- The plant store confirms a commit at two of three nodes ([ADR-056](../adr/ADR-056-confirmed-commit-durability-level.md)).
+- Recorded conflicts join the health data ([ADR-055](../adr/ADR-055-value-identity-and-conflicts.md)).
+- Health data travelling its own pipeline is named as a risk (R19).
+- Local API bindings come from standard protobuf tools until a generator exists ([ADR-050](../adr/ADR-050-fxts-work-pulled-forward.md)).

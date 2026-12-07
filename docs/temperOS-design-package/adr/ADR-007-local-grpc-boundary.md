@@ -2,7 +2,7 @@
 
 | Field | Value |
 |---|---|
-| Status | Accepted |
+| Status | Accepted; amended by [ADR-050](ADR-050-fxts-work-pulled-forward.md) |
 | Date | 2026-12-07 |
 | Decider | Roger Henley |
 | Area | Platform |

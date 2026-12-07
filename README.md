@@ -4,13 +4,13 @@ temperOS is a Linux distribution for manufacturing, built on Ubuntu 26.04 LTS ar
 
 ## Status
 
-This repository holds the design baseline (version 0.1, 2026-12-07). There is no code yet. Phase 0 of the [roadmap](docs/temperOS-design-package/90-roadmap.md) is the current work.
+This repository holds the design baseline (version 0.2, 2026-12-07). There is no code yet, and no release is promised yet. Phase 0, Part A of the [roadmap](docs/temperOS-design-package/90-roadmap.md) is the current work: the record is corrected, written questions go to Canonical, and one proof is run on FxTS.
 
 ## What temperOS is
 
 1. One read-only A/B core image runs on every tier, in a real-time or generic kernel variant: edge gateway, line server, plant cluster and stations.
 2. Four agents live in the core on every node: a time authority, a data plane agent that owns durability, an FxTS governance agent, and hardware-rooted identity.
-3. A node gets its role from signed systemd-sysext layers. Applications and new technology run as OCI containers admitted by FxTS specs.
+3. A node gets its role from signed systemd-sysext layers, an approach that Phase 0 puts on proof. Applications and new technology run as OCI containers admitted by FxTS specs.
 4. Every value carries two timestamps in TAI and is stored bitemporally. Nothing is overwritten.
 5. Storage, transport, drivers, boundary profiles, hardware and remote access sit behind FxTS contracts with conformance suites. Anything that passes can plug in.
 
@@ -20,7 +20,7 @@ This repository holds the design baseline (version 0.1, 2026-12-07). There is no
 |---|---|
 | The conclusions in five minutes | [Executive summary](docs/temperOS-design-package/00-executive-summary.md) |
 | How the pieces fit | [Architecture overview](docs/temperOS-design-package/01-architecture-overview.md) |
-| Why each choice was made | [47 decision records](docs/temperOS-design-package/adr/README.md) |
+| Why each choice was made | [65 decision records](docs/temperOS-design-package/adr/README.md) |
 | The subsystem specifications | [Design package index](docs/temperOS-design-package/README.md) |
 | What happens when | [Roadmap](docs/temperOS-design-package/90-roadmap.md) |
 | What could go wrong and what is still to do | [Risks and actions](docs/temperOS-design-package/91-risks-and-actions.md) |
@@ -36,7 +36,7 @@ This repository holds the design baseline (version 0.1, 2026-12-07). There is no
 | [tests/](tests/README.md) | Tests that span components, including power-cut and partition tests |
 | [docs/](docs/temperOS-design-package/README.md) | The design package |
 
-Every directory except `docs/` is a placeholder until Phase 0 work begins.
+Every directory except `docs/` is a placeholder until Phase 0, Part B work begins.
 
 ## License
 

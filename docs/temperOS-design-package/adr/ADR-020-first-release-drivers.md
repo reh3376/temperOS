@@ -2,7 +2,7 @@
 
 | Field | Value |
 |---|---|
-| Status | Accepted |
+| Status | Accepted; amended by [ADR-048](ADR-048-delivery-solo-no-release-promised.md) |
 | Date | 2026-12-07 |
 | Decider | Roger Henley |
 | Area | Transport and integration |

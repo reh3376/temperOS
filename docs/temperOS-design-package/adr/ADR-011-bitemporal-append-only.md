@@ -2,7 +2,7 @@
 
 | Field | Value |
 |---|---|
-| Status | Accepted |
+| Status | Accepted; amended by [ADR-055](ADR-055-value-identity-and-conflicts.md), [ADR-057](ADR-057-record-time-per-tier.md) |
 | Date | 2026-12-07 |
 | Decider | Roger Henley |
 | Area | Time and data |

@@ -2,7 +2,7 @@
 
 | Field | Value |
 |---|---|
-| Status | Accepted |
+| Status | Accepted; amended by [ADR-058](ADR-058-edge-durable-log-contract.md), [ADR-061](ADR-061-store-edition-for-the-lab-slice.md) |
 | Date | 2026-12-07 |
 | Decider | Roger Henley |
 | Area | Time and data |

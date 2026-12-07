@@ -2,7 +2,7 @@
 
 | Field | Value |
 |---|---|
-| Status | Accepted |
+| Status | Accepted; amended by [ADR-060](ADR-060-cui-on-generic-kernel-fips-when-validated.md) |
 | Date | 2026-12-07 |
 | Decider | Roger Henley |
 | Area | Platform |

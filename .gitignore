@@ -1,0 +1,41 @@
+# Personal notes and working files. Never committed.
+/docs/personal/
+
+# OS and editor files
+.DS_Store
+Thumbs.db
+.idea/
+.vscode/
+*.swp
+
+# Secrets and signing material
+.env
+.env.*
+!.env.example
+*.pem
+*.key
+*.p12
+*.pfx
+
+# Rust
+target/
+
+# Go
+/bin/
+*.test
+*.out
+
+# mkosi build outputs
+mkosi.output/
+mkosi.cache/
+mkosi.builddir/
+mkosi.tools/
+*.raw
+*.efi
+
+# Local Claude Code settings
+.claude/settings.local.json
+
+# Gate state (see .claude/skills/gates/SKILL.md): per user, never committed
+.claude/gates.local.json
+.claude/gate2.*

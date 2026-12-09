@@ -1,0 +1,52 @@
+# CI for temperOS.
+#
+# Runs on every push to every branch, so its checks attach to the commits behind the pull
+# requests auto-pr.yml opens (opened with the default token, those fire no pull_request events),
+# and on pull requests from forks. The job-level `if` keeps a pull request from this repository
+# from running twice. The same shape as Forge's ci.yml.
+name: CI
+
+on:
+  push:
+    branches: ["**"]
+  pull_request:
+    branches: [main]
+
+permissions:
+  contents: read
+
+concurrency:
+  group: ci-${{ github.event_name }}-${{ github.ref }}
+  cancel-in-progress: true
+
+jobs:
+  agents:
+    name: agents
+    if: github.event_name == 'push' || github.event.pull_request.head.repo.full_name != github.repository
+    # Pinned, so the Python that runs Forge's reader in the tests moves only with a commit.
+    runs-on: ubuntu-24.04
+    defaults:
+      run:
+        working-directory: agents
+    steps:
+      - uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7.0.1
+        with:
+          persist-credentials: false
+      - name: Install the Rust toolchain rust-toolchain.toml names
+        run: |
+          set -euo pipefail
+          channel=$(sed -n 's/^channel = "\(.*\)"$/\1/p' rust-toolchain.toml)
+          test -n "$channel"
+          rustup toolchain install "$channel" --profile minimal --component rustfmt --component clippy
+          rustc --version
+          python3 --version
+      # The tests read Forge's vectors at the commit in contracts/forge.pin and run Forge's own
+      # Python reader; without them they fail, never skip.
+      - name: Fetch Forge at the pinned commit
+        run: python3 -I ../contracts/fetch_forge.py
+      - name: Format
+        run: cargo fmt --all --check
+      - name: Lint
+        run: cargo clippy --all-targets --locked -- -D warnings
+      - name: Test
+        run: cargo test --locked

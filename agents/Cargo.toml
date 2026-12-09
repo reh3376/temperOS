@@ -1,0 +1,16 @@
+# The Rust workspace of temperOS's core agents (ADR-004, ADR-006). The four agents join it in
+# Phase 0, Part B. Versions are pinned: Cargo.lock is committed, and a change to it is made at a gate.
+
+[workspace]
+members = ["c14n"]
+resolver = "3"
+
+[workspace.package]
+edition = "2024"
+rust-version = "1.94"
+license = "Apache-2.0"
+publish = false
+
+[workspace.lints.rust]
+unsafe_code = "forbid"
+missing_docs = "warn"

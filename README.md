@@ -4,7 +4,7 @@ temperOS is a Linux distribution for manufacturing, built on Ubuntu 26.04 LTS ar
 
 ## Status
 
-This repository holds the design baseline (version 0.2, 2026-12-07). There is no code yet, and no release is promised yet. Phase 0, Part A of the [roadmap](docs/temperOS-design-package/90-roadmap.md) is the current work: the record is corrected, written questions go to Canonical, and one proof is run on FxTS.
+This repository holds the design baseline (version 0.2, 2026-12-07) and its first code, the Rust reader of Forge's canonical form in [agents/c14n/](agents/c14n/). No release is promised yet. Phase 0, Part A of the [roadmap](docs/temperOS-design-package/90-roadmap.md) is the current work: the record is corrected, written questions go to Canonical, and one proof is run on FxTS. The FxTS proof is done (2026-12-09).
 
 ## What temperOS is
 
@@ -36,7 +36,7 @@ This repository holds the design baseline (version 0.2, 2026-12-07). There is no
 | [tests/](tests/README.md) | Tests that span components, including power-cut and partition tests |
 | [docs/](docs/temperOS-design-package/README.md) | The design package |
 
-Every directory except `docs/` is a placeholder until Phase 0, Part B work begins.
+Apart from `docs/`, the reader in `agents/c14n/` and the Forge pin in `contracts/`, every directory is a placeholder until Phase 0, Part B work begins.
 
 ## License
 

@@ -29,14 +29,14 @@ flowchart LR
 |---|---|
 | Record | Version 0.2 of this design package: 18 new decision records, corrected specifications, this roadmap and the risk register |
 | Canonical | Written questions sent ([ADR-052](adr/ADR-052-ubuntu-now-debian-fallback.md)): redistribution of a rebranded image, free and paid; what must be removed from inside it; packages from Pro repositories inside images; devices that never attach; hardware Canonical has not certified; a dated FIPS roadmap for 26.04, including the real-time kernel; what the device fee covers |
-| FxTS hash | A Rust program and a Go program that each reproduce the hash of an approved FxTS spec ([ADR-050](adr/ADR-050-fxts-work-pulled-forward.md)) |
+| FxTS hash | A Rust program and a Go program that each reproduce the hash of an approved FxTS spec ([ADR-050](adr/ADR-050-fxts-work-pulled-forward.md)). Done 2026-12-09: Go in Forge's `c14n` package, Rust in temperOS's `fxts-c14n` crate ([agents/c14n](../../agents/c14n/)), both held to Forge's vectors at the commit in [contracts/forge.pin](../../contracts/forge.pin). |
 | Name and brand | Trademark clearance for temperOS in Classes 9 and 42 (US, EU, and Brazil if targeted); intent-to-use filing if the attorney advises it. Domains temperos.dev and temper-os.com are registered (done 2026-12-07). |
 
 **Exit criteria**
 
 1. Version 0.2 is merged.
 2. The questions to Canonical are sent, and the date is recorded.
-3. The Rust program and the Go program each produce the same hash as Forge's own tooling for the same approved spec, byte for byte.
+3. The Rust program and the Go program each produce the same hash as Forge's own tooling for the same approved spec, byte for byte. Met on 2026-12-09 for all 75 documents in Forge that record a spec hash, at the pinned commit.
 
 ## Phase 0, Part B: Prove, then write contracts
 
@@ -181,3 +181,7 @@ flowchart LR
 - Four services that sat in no phase are placed: a minimal human identity and first health data in Phase 1, the plant identity service and container admission in Phase 2, the OPC UA server in Phase 4. These placements were chosen while writing version 0.2.
 - FmsTS and FpsTS are replaced by FSMTS, and Phase 2 has entry conditions ([ADR-051](adr/ADR-051-fsmts-and-forge-as-it-stands.md)).
 - The fallback for the Canonical dependency is Debian, not customers supplying their own Ubuntu Pro ([ADR-052](adr/ADR-052-ubuntu-now-debian-fallback.md)).
+
+## Changes since version 0.2
+
+- 2026-12-09: the FxTS hash workstream of Part A is done, and its exit criterion 3 is met.

@@ -51,6 +51,7 @@ Likelihood and impact: H high, M medium, L low.
 | Team size and funding set: one person plus coding agents, no outside funding assumed. This was A5, closed by [ADR-048](adr/ADR-048-delivery-solo-no-release-promised.md) | 2026-12-07 |
 | Repository set to merge commits only ([ADR-064](adr/ADR-064-baseline-versions-merges-and-rules.md)) | 2026-12-07 |
 | A Rust program and a Go program each reproduce, byte for byte, the spec hash of every document in Forge that records one: Go in Forge's `c14n` package, Rust in temperOS's `fxts-c14n` crate ([agents/c14n](../../agents/c14n/)), both held to Forge's vectors at the commit in [contracts/forge.pin](../../contracts/forge.pin). This was A11 ([ADR-050](adr/ADR-050-fxts-work-pulled-forward.md)) | 2026-12-09 |
+| Research on Docker's sandbox and microVM tooling, with prototypes. It is not a way to boot temperOS images: a sandbox runs Docker's own kernel under a container image and has no setting for a kernel, firmware, a disk image, Secure Boot or a TPM. Images are booted and tested in a QEMU virtual machine with OVMF's Secure Boot firmware and a software TPM (swtpm), as systemd, Ubuntu Core, Flatcar and Fedora CoreOS do; on a machine that is not Linux, a container holds the tools and the guest is emulated. On a stand-in built from Ubuntu's two kernel variants and signed with a throwaway key, that machine expressed exit criteria 1 to 4 of [Phase 0, Part B](90-roadmap.md#phase-0-part-b-prove-then-write-contracts) as checks. The stand-in passed criteria 1 and 2, including the kernel's half of the bench test in [ADR-053](adr/ADR-053-secure-boot-own-keys.md), and both rollback cases of criterion 3 with a new kernel image as the update and no second root partition. Its encrypted partition unlocked from the software TPM unattended across those updates. A key bound to the literal Secure Boot measurement stayed locked after a signing-key rotation; the signed measurement policy that ADR-053 chooses was not built. These runs are not the bench proofs: real firmware and key enrolment, a hardware TPM, real-time latency, the watchdog and power cuts stay with the bench (A12). The same machine on a CI runner with hardware virtualisation is not yet tried. This was A15 | 2026-12-10 |
 
 ### Open
 
@@ -68,7 +69,6 @@ Likelihood and impact: H high, M medium, L low.
 | A12 | Order the bench: two or three x86-64 machines with TPM 2.0, Intel i226 cards and candidate drives with power-loss protection, plus a power-cut controller ([ADR-063](adr/ADR-063-lab-bench-first.md)) | 0, Part B |
 | A13 | Ask counsel about the licence line and the CRA conformity route, the schema condition in the TimescaleDB licence, and whether a remote-access relay transmits CUI ([ADR-062](adr/ADR-062-commercial-decisions-held-open.md), [ADR-061](adr/ADR-061-store-edition-for-the-lab-slice.md)) | When a release is scoped; the relay question before the Phase 2 pilot |
 | A14 | Check which operating environments the certificates of Go's cryptographic module and of AWS-LC cover, before any claim is made ([ADR-060](adr/ADR-060-cui-on-generic-kernel-fips-when-validated.md)) | 0, Part B |
-| A15 | Research Docker's sandbox and microVM tooling and decide whether it is a good way to boot, test and run temperOS images and ISOs. The answer compares it with a virtual machine started by mkosi or QEMU, and says whether it can boot temperOS's own kernel in both variants, enforce Secure Boot with temperOS's own keys, provide a virtual TPM, and exercise the A/B update and rollback path | Before image testing starts in Phase 0, Part B |
 
 ## 3. Open decisions
 
@@ -114,3 +114,4 @@ These are not open decisions; they are values and schemas to set during Phases 0
 ## 6. Changes since version 0.2
 
 - 2026-12-09: A11 is done.
+- 2026-12-10: A15 is done. Docker's microVM tooling has no part in booting images. Images are booted and tested in a QEMU virtual machine with a software TPM.

@@ -50,6 +50,7 @@ Likelihood and impact: H high, M medium, L low.
 | Plan review of the design baseline, and the interview that followed it | 2026-12-07 |
 | Team size and funding set: one person plus coding agents, no outside funding assumed. This was A5, closed by [ADR-048](adr/ADR-048-delivery-solo-no-release-promised.md) | 2026-12-07 |
 | Repository set to merge commits only ([ADR-064](adr/ADR-064-baseline-versions-merges-and-rules.md)) | 2026-12-07 |
+| A Rust program and a Go program each reproduce, byte for byte, the spec hash of every document in Forge that records one: Go in Forge's `c14n` package, Rust in temperOS's `fxts-c14n` crate ([agents/c14n](../../agents/c14n/)), both held to Forge's vectors at the commit in [contracts/forge.pin](../../contracts/forge.pin). This was A11 ([ADR-050](adr/ADR-050-fxts-work-pulled-forward.md)) | 2026-12-09 |
 
 ### Open
 
@@ -64,7 +65,6 @@ Likelihood and impact: H high, M medium, L low.
 | A8 | Confirm Velocitty's dependencies in the Ubuntu 26.04 archive | 1 |
 | A9 | Watch the status of Unnbound's TEMPER application | Ongoing |
 | A10 | Watch Velocitty for a security policy and release cadence | Ongoing |
-| A11 | Prove that a Rust program and a Go program each reproduce the hash of an approved FxTS spec ([ADR-050](adr/ADR-050-fxts-work-pulled-forward.md)) | 0, Part A |
 | A12 | Order the bench: two or three x86-64 machines with TPM 2.0, Intel i226 cards and candidate drives with power-loss protection, plus a power-cut controller ([ADR-063](adr/ADR-063-lab-bench-first.md)) | 0, Part B |
 | A13 | Ask counsel about the licence line and the CRA conformity route, the schema condition in the TimescaleDB licence, and whether a remote-access relay transmits CUI ([ADR-062](adr/ADR-062-commercial-decisions-held-open.md), [ADR-061](adr/ADR-061-store-edition-for-the-lab-slice.md)) | When a release is scoped; the relay question before the Phase 2 pilot |
 | A14 | Check which operating environments the certificates of Go's cryptographic module and of AWS-LC cover, before any claim is made ([ADR-060](adr/ADR-060-cui-on-generic-kernel-fips-when-validated.md)) | 0, Part B |
@@ -110,3 +110,7 @@ These are not open decisions; they are values and schemas to set during Phases 0
 - R16 to R22 are added.
 - A5 is closed. A2, A6 and A7 are restated. A11 to A15 are added.
 - Section 3 lists seven open decisions. Version 0.1 listed one.
+
+## 6. Changes since version 0.2
+
+- 2026-12-09: A11 is done.

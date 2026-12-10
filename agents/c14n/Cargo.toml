@@ -1,0 +1,20 @@
+[package]
+name = "fxts-c14n"
+version = "0.1.0"
+description = "sha256-c14n-v1, the canonical form and digest of an FxTS document, held to Forge's vectors at a pinned commit"
+edition.workspace = true
+rust-version.workspace = true
+license.workspace = true
+publish.workspace = true
+
+[dependencies]
+# The digest only. The reader and writer use the standard library alone. ADR-060 decides the
+# digest source of the governance agent; it replaces the one function that calls this.
+sha2 = { version = "=0.11.3", default-features = false }
+
+[dev-dependencies]
+# Reads the test data, so the reader under test never reads its own test data.
+serde_json = "1"
+
+[lints]
+workspace = true

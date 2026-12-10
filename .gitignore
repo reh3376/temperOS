@@ -39,3 +39,6 @@ mkosi.tools/
 # Gate state (see .claude/skills/gates/SKILL.md): per user, never committed
 .claude/gates.local.json
 .claude/gate2.*
+
+# Forge at the pinned commit (contracts/fetch_forge.py). Never committed.
+/.forge/

@@ -1,5 +1,5 @@
 # The Rust toolchain temperOS builds with. CI installs exactly this; a change is made at a gate.
 [toolchain]
-channel = "1.94.0"
+channel = "1.100.1"
 components = ["rustfmt", "clippy"]
 profile = "minimal"

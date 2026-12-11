@@ -3,8 +3,8 @@
 # contracts/fetch_forge.py fetches the files below from this commit into .forge/ (ignored by git).
 
 repository = https://github.com/reh3376/forge.git
-commit = a5699aedf81ca7de9af7cf932b7135ea3e8a2c1d
+commit = d647775e17bb7e96ec81d81cff815f19dac98405
 
 # The number of JSON documents at this commit that record a spec hash (integrity.spec_hash).
 # A fetch that finds a different number is refused.
-hashed_documents = 75
+hashed_documents = 77

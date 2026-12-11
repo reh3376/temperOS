@@ -36,7 +36,7 @@ flowchart LR
 
 1. Version 0.2 is merged.
 2. The questions to Canonical are sent, and the date is recorded.
-3. The Rust program and the Go program each produce the same hash as Forge's own tooling for the same approved spec, byte for byte. Met on 2026-12-09 for all 75 documents in Forge that record a spec hash, at the pinned commit.
+3. The Rust program and the Go program each produce the same hash as Forge's own tooling for the same approved spec, byte for byte. Met on 2026-12-09 for all 75 documents in Forge that recorded a spec hash at the commit pinned that day. This repository's tests hold the Rust program to it for every hashed document at whatever commit [contracts/forge.pin](../../contracts/forge.pin) names. Forge's own tests hold the Go program to Forge's vectors.
 
 ## Phase 0, Part B: Prove, then write contracts
 
@@ -185,3 +185,4 @@ flowchart LR
 ## Changes since version 0.2
 
 - 2026-12-09: the FxTS hash workstream of Part A is done, and its exit criterion 3 is met.
+- 2026-12-10: the Forge pin moves to `d647775`, where the first part of signed approvals landed. The canonical form is unchanged. 77 documents now record a spec hash. The Rust reader reproduces each in this repository's tests, and Forge's Go reader did when run by hand at that commit.

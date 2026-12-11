@@ -42,3 +42,6 @@ mkosi.tools/
 
 # Forge at the pinned commit (contracts/fetch_forge.py). Never committed.
 /.forge/
+
+# Unapproved artwork candidates (images/temper_images.md). Only approved images are committed.
+/images/temp/

@@ -1,0 +1,313 @@
+# temperOS Artwork Roadmap
+
+| | |
+|---|---|
+| Version | 0.1 |
+| Date | 2026-12-11 |
+| Status | Draft for the owner's review. Nothing is approved and no image has been made. |
+| Place | Off the [main roadmap](../docs/temperOS-design-package/90-roadmap.md). The owner asked for it on 2026-12-10 as a separate roadmap. |
+| Decisions | [ADR-035](../docs/temperOS-design-package/adr/ADR-035-station-desktops.md), [ADR-042](../docs/temperOS-design-package/adr/ADR-042-canonical-agreement.md), [ADR-045](../docs/temperOS-design-package/adr/ADR-045-name-temperos.md), [ADR-052](../docs/temperOS-design-package/adr/ADR-052-ubuntu-now-debian-fallback.md), [ADR-062](../docs/temperOS-design-package/adr/ADR-062-commercial-decisions-held-open.md) |
+
+## Conclusions first
+
+1. **This roadmap makes every picture temperOS shows or ships.** That is the mark and wordmark, boot and installer art, wallpapers, login and lock backgrounds, the operator kiosk's idle and waiting screens, platform-state glyphs, icons, web and documentation art, and screen savers. It has nine steps, and each ends with the owner's review. Steps carry no dates.
+
+2. **The owner approves every image before it is used.** Candidates wait in `images/temp/<step>/` with a record beside each one. Approval moves the file into the folder for its use. `images/temp/` is ignored by git, so an unapproved image cannot be committed by accident.
+
+3. **The look is chosen by looking.** The style brief below is a draft, written from what temperOS is for. Step 1 puts four candidate looks side by side. The owner picks one, mixes them, or sends them back.
+
+4. **The first art is drawn by hand or by code.** The mark and the icons are hand-built SVG. Wallpapers, boot art and screen savers are drawn by scripts. Neither way needs an image model, a model download or an account. SVG is previewed with tools already on the Mac. The drawing scripts need Python with two small libraries, Pillow and numpy, from PyPI, and the owner is asked about that at Step 0's Gate 1. Pictures from an image model are held out until the owner decides ([Q1](#open-questions)). Hugging Face and paid or hosted image services are not used.
+
+5. **The art has to survive a rename.** The name is pending trademark clearance, with Metallurgy held as the fallback ([ADR-045](../docs/temperOS-design-package/adr/ADR-045-name-temperos.md)). The mark carries no letters. The wordmark is a separate file, set by a script so that it can be set again for another name.
+
+6. **The art keeps clear of Canonical's marks and of anything that could be taken for them.** Canonical's IP policy requires Ubuntu's trademarks to be removed from a modified redistribution unless Canonical approves it ([ADR-042](../docs/temperOS-design-package/adr/ADR-042-canonical-agreement.md), [ADR-052](../docs/temperOS-design-package/adr/ADR-052-ubuntu-now-debian-fallback.md), [specification 50, section 6](../docs/temperOS-design-package/specs/50-lifecycle-build-release.md#6-redistribution-and-branding)). The art also carries no spice or kitchen imagery, because "temperos" means seasonings in Portuguese (risk R3 in the [risk register](../docs/temperOS-design-package/91-risks-and-actions.md)).
+
+7. **On a plant screen, colour is a signal.** Art for the operator kiosk is calm and neutral, and red, amber and green are never used as decoration. Forge's design tokens, with their reserved `alarm.*` colours (ISA-101), are not started in Forge's roadmap. Kiosk art is therefore made so that those tokens can override it later.
+
+8. **Approved art goes into this public repository.** The name is not yet cleared and Canonical's terms are open, so the owner decides at each approval whether a file, the wordmark in particular, waits ([Q5](#open-questions)).
+
+## The steps at a glance
+
+| Step | Goal | First needed | Status |
+|---|---|---|---|
+| 0 Workspace and tools | The folders, the record, the scripts and the agent exist, and a test image of each kind has gone from `temp/` to approved | Before Step 1 | In progress |
+| 1 Direction | The owner chooses the look | Before Step 2 | Planned |
+| 2 Identity | The mark, wordmark, palette and type that every later step uses | Before Steps 3 to 8 | Planned |
+| 3 Boot and install | What shows from power-on to the first screen | Phase 0, Part B, as a placeholder for the boot proofs | Planned |
+| 4 Engineering station | Wallpapers, login and lock backgrounds | Phase 4 (engineering stations) | Planned |
+| 5 Operator kiosk | Idle and waiting screens, platform-state glyphs | Phase 2 (read-only operator kiosk) | Planned |
+| 6 Icons | Distributor logo, tier icons, core-agent icons, application icons | With the first station that shows them | Planned |
+| 7 Web and docs | Favicon set, social card, repository banner, diagram colours | Public launch, after trademark clearance | Planned |
+| 8 Screen savers | Held until the owner says what one is here ([Q4](#open-questions)) | Not before Q4 is answered | Held |
+
+Status values are Planned, In progress, In review, Approved, Rejected, Held (waiting on an open question) and Done. The agent that closes a step updates this table and the step's own table in the same commit as the approved files.
+
+```mermaid
+flowchart LR
+    S0["0 Workspace and tools"] --> S1["1 Direction"]
+    S1 --> S2["2 Identity"]
+    S2 --> S3["3 Boot and install"]
+    S2 --> S4["4 Engineering station"]
+    S2 --> S5["5 Operator kiosk"]
+    S2 --> S6["6 Icons"]
+    S2 --> S7["7 Web and docs"]
+    S2 --> S8["8 Screen savers (held)"]
+```
+
+Direction comes before Identity because a mark drawn before the look is chosen gets redrawn. Identity comes before the rest because every later image uses its mark, palette and type. After Step 2 the owner can take Steps 3 to 7 in any order.
+
+## How an image gets approved
+
+```mermaid
+flowchart LR
+    G["Gate 1: the owner says go for the step"] --> M["Candidates made in images/temp/step"]
+    M --> R["The owner reviews each image"]
+    R -->|approve| A["File and record move to the folder for its use"]
+    R -->|change| M
+    R -->|reject| X["Stays in temp, marked rejected"]
+    A --> C["Committed on claude_dev01, Gate 2 before any push"]
+```
+
+1. **A step opens at Gate 1**, like any other roadmap item ([CLAUDE.md](../CLAUDE.md), [gates](../.claude/skills/gates/SKILL.md)). The brief says what the step makes, how, and what the owner will see.
+2. **The image-generator agent makes the candidates** and looks at each one before it reports. It writes only under `images/temp/<step>/`. It never moves a file out of `temp/`, never opens a gate and never pushes ([CLAUDE.md](../CLAUDE.md), rule 9).
+3. **The report for the step** lists each candidate with its path, how it was made, and the agent's own verdict (pass, weak or fail, with the reason). The owner reviews the files themselves.
+4. **For each image the owner answers** approve, change (with what to change) or reject.
+5. **Approved files move.** The agent that started the work, not the image-generator, moves the image and its record into the folder for its use and marks the record approved, with the date and the owner's note. An approved file is not edited in place: a change is a new file, and git keeps the old one.
+6. **The owner closes the step.** Only then does the next step open.
+
+## Where things live
+
+```
+images/
+  temper_images.md   this roadmap; its status columns are kept current
+  tools/             scripts that draw, export and file images (no art in here)
+  temp/              candidates waiting for review, one folder per step; ignored by git
+  brand/             approved: mark, wordmark, lockups, palette, type notes
+  boot/              approved: boot splash, installer art
+  desktop/           approved: wallpapers, login and lock backgrounds
+  kiosk/             approved: idle and waiting screens
+  icons/             approved: distributor logo, tier, agent, application and state icons
+  web/               approved: favicon set, social card, banner, diagram colours
+  screensaver/       approved: screen savers (held)
+```
+
+- Folders for approved art are created when their first image is approved, not before.
+- Everything for image generation lives under `images/`. The one exception is the `image-generator` agent and the `image-gen` skill: Claude Code reads agents and skills from `.claude` folders, so those two small files sit outside `images/` and point back into it ([Q8](#open-questions)).
+- Records and files use paths relative to `images/`. No absolute path, personal name or credential goes into a committed file, because the repository is public ([CLAUDE.md](../CLAUDE.md), rule 10).
+
+## How images get made
+
+| Method | Used for | Notes |
+|---|---|---|
+| Hand-built SVG | Mark, icons, glyphs, diagrams | Human-authored. The SVG is the source of truth, and the PNG, ICO and one-colour symbolic versions are exported from it by script. |
+| Code-drawn | Backgrounds, boot art, social card, screen savers | A script and a seed give the same image every time, at any size. Scripts live in `images/tools/`. |
+| Image model | Held ([Q1](#open-questions)) | If the owner chooses it: Ollama on the owner's Mac, with models from Ollama's own registry, after a read-only look at what it can do. Never for the final mark or an icon, and never for text. Each such image is marked AI-generated in its record. |
+
+The `image-generator` agent writes SVG as text, previews it, and checks it at small sizes. It runs the drawing scripts. It installs nothing and sends nothing off the machine. Anything to install is asked about at a gate.
+
+## The record beside each image
+
+Every candidate has a `.json` file of the same name next to it, written by a script in `images/tools/` and not by hand. It holds:
+
+- the roadmap item (`ART-n.n`) and the step folder;
+- how the image was made (hand-built SVG, script, or model), with the script's name and the commit it was run at, or the model and its settings, and the seed;
+- the brief in words only, with no names or paths;
+- the size, the SHA-256 of the file and the creation date;
+- whether any part is AI-generated;
+- any third-party element (a font or a texture) with its source and licence;
+- the review: pending, approved or rejected, with the date and the owner's note.
+
+## Style brief (draft for the owner to correct)
+
+### What the art has to say
+
+temperOS puts reliable, temporally correct data on every tier of a plant ([executive summary](../docs/temperOS-design-package/00-executive-summary.md)). The name joins tempered steel with temporal correctness ([ADR-045](../docs/temperOS-design-package/adr/ADR-045-name-temperos.md)). The art should read as trustworthy, precise and calm: infrastructure that is maintained, not a product trying to be noticed. It stays away from neon, glowing circuitry and other "cyber" clichés.
+
+### Who sees it
+
+| Who | Where | What they need from the art |
+|---|---|---|
+| Operators | The operator kiosk ([ADR-035](../docs/temperOS-design-package/adr/ADR-035-station-desktops.md)), for a whole shift | Nothing that competes with the process screen: no motion, and no decoration in alarm colours |
+| Engineers | The engineering desktop and its terminal ([ADR-035](../docs/temperOS-design-package/adr/ADR-035-station-desktops.md), [ADR-036](../docs/temperOS-design-package/adr/ADR-036-default-terminal-velocitty.md)) | A calm desktop to work in for hours, in light and dark, with icons that read at small sizes |
+| Integrators and plant IT | Boot, installer and documentation | Proof that the system is serious and maintained |
+| Buyers and auditors | Web and documents | A look that belongs to infrastructure |
+
+### Motifs to test in Step 1
+
+| Motif | Where it comes from |
+|---|---|
+| The tempering colours | The name. Steel takes colour as it is tempered, from pale straw through bronze and purple to blue. |
+| Two offset time traces | Two timestamps on every value: when it happened, and when the system knew ([executive summary](../docs/temperOS-design-package/00-executive-summary.md), conclusion 3). |
+| Layers on a core | A read-only core image with signed role layers ([ADR-002](../docs/temperOS-design-package/adr/ADR-002-core-plus-role-layers.md)). |
+| Two slots | The A/B images that update and roll back ([specification 50](../docs/temperOS-design-package/specs/50-lifecycle-build-release.md)). |
+
+**Colour (draft).** A neutral field and at most one accent per image. The kiosk gets the cool end of the tempering colours, blue and grey. The warm end, straw and bronze, stays with boot, documents and the web.
+
+## Step 0: Workspace and tools
+
+**Goal:** the folders, the record, the scripts and the agent exist, and one test image of each kind has gone the whole way from `temp/` to approved.
+
+| ID | Item | Files | How made | Status |
+|---|---|---|---|---|
+| ART-0.1 | This roadmap, and the `.gitignore` line for `images/temp/` | `images/temper_images.md`, `.gitignore` | By hand | Done (this change) |
+| ART-0.2 | The record format and the script that writes it | `images/tools/` | Script | Planned |
+| ART-0.3 | SVG preview and export, with the renderers already on the Mac: PNG at the standard sizes, ICO, and a one-colour version | `images/tools/` | Script | Planned |
+| ART-0.4 | A seeded runner for code-drawn images, on Python with Pillow and numpy pinned in each script's header and fetched from PyPI by uv (the owner's word at this step's Gate 1) | `images/tools/` | Script | Planned |
+| ART-0.5 | The approval mover: image and record move together, and the record is marked approved | `images/tools/` | Script | Planned |
+| ART-0.6 | The `image-generator` agent and the `image-gen` skill, cut down to a few lines that point at `images/` | A `.claude` folder ([Q8](#open-questions)) | By hand | In progress: written outside the repository, to be reworked for the no-model path |
+| ART-0.7 | Test images: one hand-built SVG and one code-drawn image, taken through review and approval, then removed once the owner has seen the path work | `images/temp/step-0-tooling/` | Each | Planned |
+
+**Review:** the owner sees the two test images and their records and confirms the path works.
+
+## Step 1: Direction
+
+**Goal:** the owner chooses the look.
+
+| ID | Item | Files | How made | Status |
+|---|---|---|---|---|
+| ART-1.1 | Four style boards, one per candidate direction. Each sheet shows a palette, a background study, three sample icons, a type sample and a pair of state glyphs. They show palette, texture and weight, not finished art. | Four PNG sheets at 3840 by 2160, with their SVG sources | SVG and code | Planned |
+| ART-1.2 | The owner's choice, written into the style brief of this file (version 0.2), with the rejected directions noted | This file | By hand | Planned |
+
+The directions are starting points. The owner may add, drop or combine them.
+
+| Direction | Idea | Mood |
+|---|---|---|
+| A Tempered steel | Cool grey steel with one tempering gradient as the accent | Industrial and quiet |
+| B Two traces | A near-black field with two thin, offset time traces and one cool accent | Technical and precise |
+| C Strata | Horizontal bands of muted neutrals, a thick core under thinner layers | Structured and calm |
+| D Slate | Light neutral grey, one cool blue and large quiet shapes; the closest to an ISA-101 screen | Plain and legible |
+
+**Review:** the owner picks a direction or a mix, and says what to change.
+
+## Step 2: Identity
+
+**Goal:** the mark, wordmark, palette and type that every later step uses.
+
+| ID | Item | Files | How made | Status |
+|---|---|---|---|---|
+| ART-2.1 | The mark: three candidates, then one. Drawn on a 64-unit grid and checked at 16 px, in one colour, and on light and dark. No letters. | `brand/mark.svg` and PNG sizes | Hand-built SVG | Planned |
+| ART-2.2 | The wordmark: the name set in an open-licence typeface and converted to outlines, with a script that sets it again for another name (the rename kit) | `brand/wordmark.svg` | Script | Planned |
+| ART-2.3 | Lockups: the mark beside the wordmark, and above it, with clear space and a smallest size | `brand/` | SVG | Planned |
+| ART-2.4 | The colour set: names, values and uses, in light and dark, with the tempering gradient defined as data and every pair checked for contrast | `brand/palette.json` and a table | By hand | Planned |
+| ART-2.5 | One-colour versions: black, white and a single brand colour | `brand/` | Script, from the SVG | Planned |
+| ART-2.6 | The typeface chosen for brand use, with its licence noted. Open licences only. | `brand/type-notes.md` | By hand | Planned |
+
+**Review:** the owner approves the mark and wordmark as shown at 16 px, in one colour, and on light and dark. The wordmark is also shown once re-set as Metallurgy, to prove the rename kit; that test image is not kept.
+
+## Step 3: Boot and install
+
+**Goal:** what shows from power-on to the first screen, on every kind of node.
+
+How the art is shown depends on the boot stack (a splash in the unified kernel image, or a Plymouth theme) and on whether install media exists. Both are decided in step S5 of the [Phase 0 work plan](../docs/temperOS-design-package/94-phase-0-plan.md), because key enrolment runs from the installer ([ADR-053](../docs/temperOS-design-package/adr/ADR-053-secure-boot-own-keys.md)). This step delivers the art and names where each file is used. Wiring it into the image is the image build's work.
+
+| ID | Item | Files | How made | Status |
+|---|---|---|---|---|
+| ART-3.1 | Boot splash: the mark centred on a flat field, light on dark, built to fit any screen shape. PNG masters; the format the boot stack needs is exported when S5 decides. | `boot/` at 1920 by 1080 and 1024 by 768 | Code | Planned |
+| ART-3.2 | Boot progress: a still, and an optional short loop | `boot/` | Code | Held until the boot stack is known |
+| ART-3.3 | Installer art: a banner and slides, only if install media exists | `boot/` | Code and SVG | Held until S5 decides |
+
+**Review:** the owner sees the splash on a dark and a light display model (simulated), and at the smallest size.
+
+## Step 4: Engineering station
+
+**Goal:** a desktop an engineer can work in for hours ([ADR-035](../docs/temperOS-design-package/adr/ADR-035-station-desktops.md)).
+
+| ID | Item | Files | How made | Status |
+|---|---|---|---|---|
+| ART-4.1 | Wallpapers: three, each with a dark variant. Master at 3840 by 2160, exported at the common shapes (16:9, 16:10 and 5:4) and sizes ([Q7](#open-questions)). | `desktop/` | Code | Planned |
+| ART-4.2 | Login and lock backgrounds: a calm, centred composition that survives the desktop's blur | `desktop/` | Code | Planned |
+
+**Review:** the owner sees each wallpaper full size, in light and dark, and with icons and windows laid over it.
+
+## Step 5: Operator kiosk
+
+**Goal:** the screens a kiosk shows when forge-display is not on top, and the glyphs for the platform's own states.
+
+The kiosk runs forge-display full-screen ([ADR-035](../docs/temperOS-design-package/adr/ADR-035-station-desktops.md)). Process screens, widgets and alarm indicators are forge-display's and use Forge's design tokens. This step makes nothing for them ([Q2](#open-questions)).
+
+| ID | Item | Files | How made | Status |
+|---|---|---|---|---|
+| ART-5.1 | Idle and lock screen: neutral, low in luminance, with no motion, in a light and a dark version | `kiosk/` | Code | Planned |
+| ART-5.2 | Waiting screen, shown while the run client connects to its line server. No text in the image. | `kiosk/` | Code | Planned |
+| ART-5.3 | Platform-state glyphs: 18 in six groups, single colour, each state shown by shape and not by colour, at 16, 24 and 32 px with a symbolic version. The proposed groups: time (locked, holdover, lost); durability (held on the node, confirmed by the line, confirmed by the plant); update (slot A active, slot B active, update pending, rolled back); governance (conformant, refused, break-glass active); link (connected, buffering, cut off); identity (enrolled, not enrolled). The list is confirmed against the specifications at this step's Gate 1 ([ADR-037](../docs/temperOS-design-package/adr/ADR-037-health-as-governed-data.md), [ADR-056](../docs/temperOS-design-package/adr/ADR-056-confirmed-commit-durability-level.md)). | `icons/state/` | Hand-built SVG | Planned |
+
+**Review:** the owner sees each screen and each glyph at its real size, in one colour and in greyscale.
+
+## Step 6: Icons
+
+**Goal:** the icons temperOS draws itself. The base icon theme stays for everything else.
+
+| ID | Item | Files | How made | Status |
+|---|---|---|---|---|
+| ART-6.1 | The distributor logo: the mark as the icon that os-release names, with a symbolic version, shown on About screens | `icons/distributor/` | Hand-built SVG | Planned |
+| ART-6.2 | Tier icons (6): edge gateway, line or cell server, plant cluster, operator station, engineering station, enterprise ([executive summary](../docs/temperOS-design-package/00-executive-summary.md)) | `icons/tiers/` | Hand-built SVG | Planned |
+| ART-6.3 | Core-agent icons (4): time authority, data plane, governance, identity ([ADR-004](../docs/temperOS-design-package/adr/ADR-004-core-agent-scope.md)) | `icons/agents/` | Hand-built SVG | Planned |
+| ART-6.4 | Application icons for temperOS's own graphical programs | `icons/apps/` | Hand-built SVG | Held: none is named in the design, and forge-display and Velocitty bring their own ([Q3](#open-questions)) |
+| ART-6.5 | The export set for every icon: SVG, PNG at 16, 24, 32, 48, 64, 128, 256 and 512, and a one-colour symbolic SVG | Next to each icon | Script | Planned |
+
+**Review:** the owner sees every icon at 16 px and at full size, in light and dark, next to the base theme's icons.
+
+## Step 7: Web and docs
+
+**Goal:** the art for the registered domains, the repository and the documents. Nothing here is published until [Q5](#open-questions) is answered.
+
+| ID | Item | Files | How made | Status |
+|---|---|---|---|---|
+| ART-7.1 | Favicon set: an SVG, an ICO at 16, 32 and 48, an Apple touch icon at 180, and icons at 192 and 512 for web applications | `web/` | Hand-built SVG, exported | Planned |
+| ART-7.2 | Social card at 1200 by 630 | `web/` | Code and SVG | Planned |
+| ART-7.3 | Repository banner at 1280 by 640, the size GitHub shows as the social preview | `web/` | Code and SVG | Planned |
+| ART-7.4 | Diagram colours: the palette as a Mermaid theme snippet, so the design package's diagrams can match. Existing diagrams are restyled only if the owner asks. | `web/` | By hand | Planned |
+
+**Review:** the owner sees each file at its real size, and the favicon at 16 px in a tab.
+
+## Step 8: Screen savers
+
+**Goal:** held until the owner says what a screen saver is here ([Q4](#open-questions)). The readings below are not assumed.
+
+| Reading | What it would be | Concern |
+|---|---|---|
+| A still | An idle picture shown instead of the desktop on engineering stations | None |
+| Moving | A slow, code-drawn loop on engineering stations | CPU and power on industrial PCs; it must stop at once on any input |
+| On kiosks | Anything that replaces the process screen | It hides process data. The kiosk's idle screen (ART-5.1) is the only candidate. |
+| None | No screen saver; the lock screen is enough | None |
+
+| ID | Item | Files | How made | Status |
+|---|---|---|---|---|
+| ART-8.1 | To be defined after Q4 | `screensaver/` | Code | Held |
+
+## What every review checks
+
+| Check | Applies to | Why |
+|---|---|---|
+| Reads at 16 px | Marks, icons, glyphs | They are shown that small in menus and title bars |
+| Works in one colour, and on light and dark | Marks, icons | One-colour use, symbolic icons and both themes |
+| Text contrast at least 4.5 to 1, and glyphs and icon strokes at least 3 to 1, against their background | All | WCAG 2.1, success criteria 1.4.3 and 1.4.11 |
+| A state is never shown by colour alone | Glyphs, kiosk art | Colour-blind users and monochrome panels |
+| No red, amber or green as decoration | Kiosk and plant-facing art | Colour is a signal there (ISA-101) |
+| No Canonical or Ubuntu marks, and nothing that could be taken for them | All | [ADR-042](../docs/temperOS-design-package/adr/ADR-042-canonical-agreement.md), [ADR-052](../docs/temperOS-design-package/adr/ADR-052-ubuntu-now-debian-fallback.md) |
+| No spice, kitchen or food imagery | All | Risk R3 |
+| No photographs of real people, plants, equipment or customers | All | The repository is public |
+| No text drawn by an image model | All | Image models render text badly. Type is set from a font and outlined. |
+| Fonts and any third-party element have an open licence, recorded | All | Licence terms ([Q6](#open-questions)) |
+| The record is present, the hash matches, and no personal name or local path is in it | All | The record is committed to a public repository |
+
+## Not in this roadmap
+
+- A full replacement icon theme. The base theme stays for everything temperOS does not draw itself.
+- forge-display's process screens, widgets and alarm indicators. They are Forge's and use Forge's design tokens ([Q2](#open-questions)).
+- Wiring the art into the image: the boot stack, the desktop settings and os-release. That belongs to the image build in the [main roadmap](../docs/temperOS-design-package/90-roadmap.md). This roadmap delivers the files and says where each is used.
+- Photography, print, packaging, merchandise and video.
+- Legal text for the art's licence and a trademark policy. Those are for counsel ([Q6](#open-questions)).
+
+## Open questions
+
+| ID | Question | Default until answered |
+|---|---|---|
+| Q1 | Should an image model be used at all? Proposal: Ollama on the owner's Mac, with models from Ollama's own registry, after a read-only look at what it can do. Not Hugging Face. | None is used. Every step runs on SVG and code. |
+| Q2 | Does temperOS art appear on forge-display screens, or only around them (boot, idle, waiting)? Forge's design tokens are not started. | Only around them. |
+| Q3 | Which of temperOS's own graphical programs need icons? | None. ART-6.4 is held. |
+| Q4 | What is a screen saver here: a still, a moving picture, or nothing on kiosks? | Step 8 is held. |
+| Q5 | May approved art, the wordmark in particular, be committed to this public repository before trademark clearance ([ADR-045](../docs/temperOS-design-package/adr/ADR-045-name-temperos.md)) and before Canonical's terms are settled? | The owner decides at each approval. |
+| Q6 | What licence covers the art files? The code is Apache 2.0, which grants no trademark rights, and the licence line is held open for counsel ([ADR-043](../docs/temperOS-design-package/adr/ADR-043-open-core-licensing.md), [ADR-062](../docs/temperOS-design-package/adr/ADR-062-commercial-decisions-held-open.md)). | Counsel decides. Until then nothing is said about the art beyond the repository's licence file. |
+| Q7 | Which display shapes and sizes must the art fit: kiosk panels and engineering monitors? | 16:9, 16:10 and 5:4 at the common sizes, adjusted when the hardware profiles ([ADR-040](../docs/temperOS-design-package/adr/ADR-040-hardware-profiles.md)) name displays. |
+| Q8 | Where do the `image-generator` agent and the `image-gen` skill live: in the owner's own `.claude` folder, or in this repository's? | The owner's own, as now. |

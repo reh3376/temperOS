@@ -21,6 +21,7 @@ This package is the design baseline (version 0.2, 2026-12-07). It records 65 dec
 | Image, kernels, build, updates, release model, hardware | [specs/50-lifecycle-build-release.md](specs/50-lifecycle-build-release.md) |
 | AI services, MDEMG, stations, observability, HA, enterprise | [specs/60-platform-services.md](specs/60-platform-services.md) |
 | What happens when | [90-roadmap.md](90-roadmap.md) |
+| The order of work that finishes Phase 0 | [94-phase-0-plan.md](94-phase-0-plan.md) |
 | What could go wrong and what is still to do | [91-risks-and-actions.md](91-risks-and-actions.md) |
 | Terms | [92-glossary.md](92-glossary.md) |
 | Sources | [93-references.md](93-references.md) |
@@ -38,6 +39,7 @@ temperOS-design-package/
   91-risks-and-actions.md
   92-glossary.md
   93-references.md
+  94-phase-0-plan.md
 ```
 
 ## Conventions

@@ -23,6 +23,8 @@ flowchart LR
 
 ## Phase 0, Part A: Decide, correct and ask
 
+The order of work that finishes Phase 0 is in the [Phase 0 work plan](94-phase-0-plan.md).
+
 **Goal:** the record is right, and the long-lead questions are out.
 
 | Workstream | Deliverables |
@@ -186,3 +188,4 @@ flowchart LR
 
 - 2026-12-09: the FxTS hash workstream of Part A is done, and its exit criterion 3 is met.
 - 2026-12-10: the Forge pin moves to `d647775`, where the first part of signed approvals landed. The canonical form is unchanged. 77 documents now record a spec hash. The Rust reader reproduces each in this repository's tests, and Forge's Go reader did when run by hand at that commit.
+- 2026-12-10: the order of work for the rest of Phase 0 is written down in the [Phase 0 work plan](94-phase-0-plan.md). It adds no decision and no exit criterion.

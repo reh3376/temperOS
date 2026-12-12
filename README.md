@@ -23,6 +23,7 @@ This repository holds the design baseline (version 0.2, 2026-12-07) and its firs
 | Why each choice was made | [65 decision records](docs/temperOS-design-package/adr/README.md) |
 | The subsystem specifications | [Design package index](docs/temperOS-design-package/README.md) |
 | What happens when | [Roadmap](docs/temperOS-design-package/90-roadmap.md) |
+| The order of work that finishes Phase 0 | [Phase 0 work plan](docs/temperOS-design-package/94-phase-0-plan.md) |
 | What could go wrong and what is still to do | [Risks and actions](docs/temperOS-design-package/91-risks-and-actions.md) |
 
 ## Repository layout

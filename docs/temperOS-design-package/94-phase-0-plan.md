@@ -55,7 +55,7 @@ Steps S1 to S4 start before Part A closes. S1, S3 and S4 are reading and bench p
 
 | ID | Step | Starts when | Done when | Serves | Status |
 |---|---|---|---|---|---|
-| S1 | The bench's bill of materials, with the options for hardware that protects the signing keys. It holds prices and is not published | Now | The owner can order from it | A12, A6 | Not started |
+| S1 | The bench's bill of materials, with the options for hardware that protects the signing keys. It holds prices and is not published | Now | The owner can order from it | A12, A6 | Done 2026-12-11 |
 | S2 | Process documents: a security policy, contribution rules, a threat model template, the first threat model (for the Rust reader in [agents/c14n](../../agents/c14n/)), and how a vulnerability is handled | Now | The template is filled in for the code that exists, and a report has a stated private channel | Part B, "Repository and process"; [Spec 40, section 9](specs/40-security.md#9-secure-development-lifecycle-iec-62443-4-1) | Not started |
 | S3 | The test machine: one script that starts a virtual machine with Secure Boot firmware and a software TPM, a check for each of exit criteria 1 to 4, a decision record for the arrangement, and a CI step that runs it with hardware virtualisation | Now | The stand-in of action A15 passes every check, in a container and in CI | Exit criteria 1 to 4, as preparation | Not started |
 | S4 | Which operating environments the certificates of Go's cryptographic module and of AWS-LC cover | Now | A dated note in the record. No claim is made from it | A14 | Not started |
@@ -97,3 +97,4 @@ Real firmware and its key enrolment, a hardware TPM, real-time latency, the netw
 ## Changes
 
 - 2026-12-10: first version.
+- 2026-12-12: step S1 is done. The bill of materials is with the owner, who orders from it in step O2. It is not published.

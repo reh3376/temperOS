@@ -1,0 +1,14 @@
+[project]
+name = "temperart"
+version = "0.1.0"
+description = "Draws, exports, records and files temperOS artwork. See ../temper_images.md."
+requires-python = ">=3.11"
+dependencies = [
+    "pillow",
+    "numpy",
+    "fonttools>=4.69.1",
+]
+
+[tool.uv]
+package = false
+python-downloads = "never"

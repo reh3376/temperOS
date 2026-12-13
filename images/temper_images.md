@@ -16,7 +16,7 @@
 
 3. **The look is chosen by looking.** The style brief below is a draft, written from what temperOS is for. Step 1 puts four candidate looks side by side. The owner picks one, mixes them, or sends them back.
 
-4. **The first art is drawn by hand or by code.** The mark and the icons are hand-built SVG. Wallpapers, boot art and screen savers are drawn by scripts. Neither way needs an image model, a model download or an account. SVG is previewed with tools already on the Mac. The drawing scripts need Python with two small libraries, Pillow and numpy, from PyPI, and the owner is asked about that at Step 0's Gate 1. Pictures from an image model are held out until the owner decides ([Q1](#open-questions)). Hugging Face and paid or hosted image services are not used.
+4. **The first art is drawn by hand or by code.** The mark and the icons are hand-built SVG. Wallpapers, boot art and screen savers are drawn by scripts. Neither way needs an image model, a model download or an account. SVG is previewed with tools already on the Mac. The drawing scripts need Python with two small libraries, Pillow and numpy, from PyPI, which the owner approved at Step 0's Gate 1. Pictures from an image model are held out until the owner decides ([Q1](#open-questions)). Hugging Face and paid or hosted image services are not used.
 
 5. **The art has to survive a rename.** The name is pending trademark clearance, with Metallurgy held as the fallback ([ADR-045](../docs/temperOS-design-package/adr/ADR-045-name-temperos.md)). The mark carries no letters. The wordmark is a separate file, set by a script so that it can be set again for another name.
 
@@ -30,15 +30,15 @@
 
 | Step | Goal | First needed | Status |
 |---|---|---|---|
-| 0 Workspace and tools | The folders, the record, the scripts and the agent exist, and a test image of each kind has gone from `temp/` to approved | Before Step 1 | In progress |
-| 1 Direction | The owner chooses the look | Before Step 2 | Planned |
-| 2 Identity | The mark, wordmark, palette and type that every later step uses | Before Steps 3 to 8 | Planned |
-| 3 Boot and install | What shows from power-on to the first screen | Phase 0, Part B, as a placeholder for the boot proofs | Planned |
-| 4 Engineering station | Wallpapers, login and lock backgrounds | Phase 4 (engineering stations) | Planned |
-| 5 Operator kiosk | Idle and waiting screens, platform-state glyphs | Phase 2 (read-only operator kiosk) | Planned |
-| 6 Icons | Distributor logo, tier icons, core-agent icons, application icons | With the first station that shows them | Planned |
-| 7 Web and docs | Favicon set, social card, repository banner, diagram colours | Public launch, after trademark clearance | Planned |
-| 8 Screen savers | A small set of calm stills for engineering stations ([Q4](#open-questions)) | After Step 4 | Planned |
+| 0 Workspace and tools | The folders, the record, the scripts and the agent exist, and a test image of each kind has gone from `temp/` to approved | Before Step 1 | Done |
+| 1 Direction | The owner chooses the look | Before Step 2 | Done |
+| 2 Identity | The mark, wordmark, palette and type that every later step uses | Before Steps 3 to 8 | Done: mark, wordmark, lockups, palette and type notes approved or recorded 2026-12-13 |
+| 3 Boot and install | What shows from power-on to the first screen | Phase 0, Part B, as a placeholder for the boot proofs | In review: ART-3.1 done, 3.2 and 3.3 held |
+| 4 Engineering station | Wallpapers, login and lock backgrounds | Phase 4 (engineering stations) | Done: wallpapers (two designs) and login backgrounds approved 2026-12-13 |
+| 5 Operator kiosk | Idle and waiting screens, platform-state glyphs | Phase 2 (read-only operator kiosk) | Done: idle, waiting and 18 glyphs approved 2026-12-13 |
+| 6 Icons | Distributor logo, tier icons, core-agent icons, application icons | With the first station that shows them | Done: distributor logo, six tier icons and four core-agent icons approved 2026-12-13 (application icons held) |
+| 7 Web and docs | Favicon set, social card, repository banner, diagram colours | Public launch, after trademark clearance | Done: favicon set, social card, banner and Mermaid theme approved 2026-12-13 (not to be published before trademark clearance) |
+| 8 Screen savers | A small set of calm stills for engineering stations ([Q4](#open-questions)) | After Step 4 | Done: three idle stills approved 2026-12-13 |
 
 Status values are Planned, In progress, In review, Approved, Rejected, Held (waiting on a decision) and Done. The agent that closes a step updates this table and the step's own table in the same commit as the approved files.
 
@@ -150,12 +150,12 @@ temperOS puts reliable, temporally correct data on every tier of a plant ([execu
 | ID | Item | Files | How made | Status |
 |---|---|---|---|---|
 | ART-0.1 | This roadmap, and the `.gitignore` line for `images/temp/` | `images/temper_images.md`, `.gitignore` | By hand | Done (this change) |
-| ART-0.2 | The record format and the script that writes it | `images/tools/` | Script | Planned |
-| ART-0.3 | SVG preview and export, with the renderers already on the Mac: PNG at the standard sizes, ICO, and a one-colour version | `images/tools/` | Script | Planned |
-| ART-0.4 | A seeded runner for code-drawn images, on Python with Pillow and numpy pinned in each script's header and fetched from PyPI by uv (the owner's word at this step's Gate 1) | `images/tools/` | Script | Planned |
-| ART-0.5 | The approval mover: image and record move together, and the record is marked approved | `images/tools/` | Script | Planned |
-| ART-0.6 | The `image-generator` agent and the `image-gen` skill, cut down to a few lines that point at `images/` | `.claude/agents` and `.claude/skills` in this repository ([Q8](#open-questions)) | By hand | In progress: written outside the repository, to be reworked for the no-model path |
-| ART-0.7 | Test images: one hand-built SVG and one code-drawn image, taken through review and approval, then removed once the owner has seen the path work | `images/temp/step-0-tooling/` | Each | Planned |
+| ART-0.2 | The record format and the script that writes it | `images/tools/` | Script | In review |
+| ART-0.3 | SVG preview and export, with the renderers already on the Mac: PNG at the standard sizes, ICO, and a one-colour version | `images/tools/` | Script | In review |
+| ART-0.4 | A seeded runner for code-drawn images, on Python with Pillow and numpy pinned in a lockfile (`images/tools/uv.lock`) and fetched from PyPI by uv (approved by the owner at this step's Gate 1) | `images/tools/` | Script | In review |
+| ART-0.5 | The approval mover: image and record move together, and the record is marked approved | `images/tools/` | Script | In review |
+| ART-0.6 | The `image-generator` agent and the `image-gen` skill, cut down to a few lines that point at `images/` | `.claude/agents` and `.claude/skills` in this repository ([Q8](#open-questions)) | By hand | In review. The old copies in the owner's home folder are removed after the owner has seen the path work. |
+| ART-0.7 | Test images: one hand-built SVG and one code-drawn image, taken through review and approval, then removed once the owner has seen the path work | `images/temp/step-0-tooling/` | Each | In review |
 
 **Review:** the owner sees the two test images and their records and confirms the path works.
 
@@ -165,8 +165,8 @@ temperOS puts reliable, temporally correct data on every tier of a plant ([execu
 
 | ID | Item | Files | How made | Status |
 |---|---|---|---|---|
-| ART-1.1 | Four style boards, one per candidate direction. Each sheet shows a palette, a background study, three sample icons, a type sample and a pair of state glyphs. They show palette, texture and weight, not finished art. | Four PNG sheets at 3840 by 2160, with their SVG sources | SVG and code | Planned |
-| ART-1.2 | The owner's choice, written into the style brief of this file (version 0.2), with the rejected directions noted | This file | By hand | Planned |
+| ART-1.1 | Four style boards, one per candidate direction. Each sheet shows a palette, a background study, three sample icons, a type sample and a pair of state glyphs. They show palette, texture and weight, not finished art. | Four PNG sheets at 3840 by 2160, with their SVG sources | SVG and code | Done: the owner reviewed them on 2026-12-13. The files stay in temp and are not committed. |
+| ART-1.2 | The owner's choice, written into the style brief of this file (version 0.2), with the rejected directions noted | This file | By hand | Done |
 
 The directions are starting points. The owner may add, drop or combine them.
 
@@ -179,18 +179,20 @@ The directions are starting points. The owner may add, drop or combine them.
 
 **Review:** the owner picks a direction or a mix, and says what to change.
 
+**Chosen on 2026-12-13:** direction A, Tempered steel, for dark mode, and direction C, Strata, for light mode. Directions B and D are not used. Step 2 turns this into one palette with a dark and a light set, with A's tempering gradient as the dark accent and C's bronze as the light accent.
+
 ## Step 2: Identity
 
 **Goal:** the mark, wordmark, palette and type that every later step uses.
 
 | ID | Item | Files | How made | Status |
 |---|---|---|---|---|
-| ART-2.1 | The mark: three candidates, then one. Drawn on a 64-unit grid and checked at 16 px, in one colour, and on light and dark. No letters. | `brand/mark.svg` and PNG sizes | Hand-built SVG | Planned |
-| ART-2.2 | The wordmark: the name set in an open-licence typeface and converted to outlines, with a script that sets it again for another name (the rename kit) | `brand/wordmark.svg` | Script | Planned |
-| ART-2.3 | Lockups: the mark beside the wordmark, and above it, with clear space and a smallest size | `brand/` | SVG | Planned |
-| ART-2.4 | The colour set: names, values and uses, in light and dark, with the tempering gradient defined as data and every pair checked for contrast | `brand/palette.json` and a table | By hand | Planned |
-| ART-2.5 | One-colour versions: black, white and a single brand colour | `brand/` | Script, from the SVG | Planned |
-| ART-2.6 | The typeface chosen for brand use, with its licence noted. Open licences only. | `brand/type-notes.md` | By hand | Planned |
+| ART-2.1 | The mark: three candidates, then one. Drawn on a 64-unit grid and checked at 16 px, in one colour, and on light and dark. No letters. | `brand/mark.svg` and PNG sizes | Hand-built SVG | Done: candidate 4 (simplified offset traces), approved 2026-12-13, filed in `brand/mark/`. Not committed yet. |
+| ART-2.2 | The wordmark: the name set in an open-licence typeface and converted to outlines, with a script that sets it again for another name (the rename kit) | `brand/wordmark.svg` | Script | Done: Inter SemiBold outlines, approved 2026-12-13, filed in `brand/`. The generator is `images/tools/temperart/gen/wordmark.py`; another name gives the same set. |
+| ART-2.3 | Lockups: the mark beside the wordmark, and above it, with clear space and a smallest size | `brand/` | SVG | Done: horizontal and stacked lockups, approved 2026-12-13, filed in `brand/`. |
+| ART-2.4 | The colour set: names, values and uses, in light and dark, with the tempering gradient defined as data and every pair checked for contrast | `brand/palette.json` and a table | By hand | Done: `brand/palette.json`, contrast checked, one gap noted in the file. |
+| ART-2.5 | One-colour versions: black, white and a single brand colour | `brand/` | Script, from the SVG | Done: one-colour lockups and mark, filed in `brand/`. |
+| ART-2.6 | The typeface chosen for brand use, with its licence noted. Open licences only. | `brand/type-notes.md` | By hand | Done: `brand/type-notes.md`. |
 
 **Review:** the owner approves the mark and wordmark as shown at 16 px, in one colour, and on light and dark. The wordmark is also shown once re-set as Metallurgy, to prove the rename kit; that test image is not kept.
 
@@ -202,7 +204,7 @@ How the art is shown depends on the boot stack (a splash in the unified kernel i
 
 | ID | Item | Files | How made | Status |
 |---|---|---|---|---|
-| ART-3.1 | Boot splash: the mark centred on a flat field, light on dark, built to fit any screen shape. PNG masters; the format the boot stack needs is exported when S5 decides. | `boot/` at 1920 by 1080 and 1024 by 768 | Code | Planned |
+| ART-3.1 | Boot splash: the mark centred on a flat field, light on dark, built to fit any screen shape. PNG masters; the format the boot stack needs is exported when S5 decides. | `boot/` at 1920 by 1080 and 1024 by 768 | Code | Done: approved 2026-12-13, filed in `boot/`. |
 | ART-3.2 | Boot progress: a still, and an optional short loop | `boot/` | Code | Held until the boot stack is known |
 | ART-3.3 | Installer art: a banner and slides, only if install media exists | `boot/` | Code and SVG | Held until S5 decides |
 
@@ -214,8 +216,8 @@ How the art is shown depends on the boot stack (a splash in the unified kernel i
 
 | ID | Item | Files | How made | Status |
 |---|---|---|---|---|
-| ART-4.1 | Wallpapers: three, each with a dark variant. Master at 3840 by 2160, exported at the common shapes (16:9, 16:10 and 5:4) and sizes ([Q7](#open-questions)). | `desktop/` | Code | Planned |
-| ART-4.2 | Login and lock backgrounds: a calm, centred composition that survives the desktop's blur | `desktop/` | Code | Planned |
+| ART-4.1 | Wallpapers: three, each with a dark variant. Master at 3840 by 2160, exported at the common shapes (16:9, 16:10 and 5:4) and sizes ([Q7](#open-questions)). | `desktop/` | Code | Done: steel and strata, dark and light, three shapes, approved 2026-12-13 (traces not approved). Filed in `desktop/wallpapers/`. |
+| ART-4.2 | Login and lock backgrounds: a calm, centred composition that survives the desktop's blur | `desktop/` | Code | Done: approved 2026-12-13, filed in `desktop/login/`. |
 
 **Review:** the owner sees each wallpaper full size, in light and dark, and with icons and windows laid over it.
 
@@ -227,9 +229,9 @@ The kiosk runs forge-display full-screen ([ADR-035](../docs/temperOS-design-pack
 
 | ID | Item | Files | How made | Status |
 |---|---|---|---|---|
-| ART-5.1 | Idle and lock screen: neutral, low in luminance, with no motion, in a light and a dark version | `kiosk/` | Code | Planned |
-| ART-5.2 | Waiting screen, shown while the run client connects to its line server. No text in the image. | `kiosk/` | Code | Planned |
-| ART-5.3 | Platform-state glyphs: 18 in six groups, single colour, each state shown by shape and not by colour, at 16, 24 and 32 px with a symbolic version. The proposed groups: time (locked, holdover, lost); durability (held on the node, confirmed by the line, confirmed by the plant); update (slot A active, slot B active, update pending, rolled back); governance (conformant, refused, break-glass active); link (connected, buffering, cut off); identity (enrolled, not enrolled). The list is confirmed against the specifications at this step's Gate 1 ([ADR-037](../docs/temperOS-design-package/adr/ADR-037-health-as-governed-data.md), [ADR-056](../docs/temperOS-design-package/adr/ADR-056-confirmed-commit-durability-level.md)). | `icons/state/` | Hand-built SVG | Planned |
+| ART-5.1 | Idle and lock screen: neutral, low in luminance, with no motion, in a light and a dark version | `kiosk/` | Code | Done: approved 2026-12-13, filed in `kiosk/`. |
+| ART-5.2 | Waiting screen, shown while the run client connects to its line server. No text in the image. | `kiosk/` | Code | Done: approved 2026-12-13, filed in `kiosk/`. |
+| ART-5.3 | Platform-state glyphs: 18 in six groups, single colour, each state shown by shape and not by colour, at 16, 24 and 32 px with a symbolic version. The proposed groups: time (locked, holdover, lost); durability (held on the node, confirmed by the line, confirmed by the plant); update (slot A active, slot B active, update pending, rolled back); governance (conformant, refused, break-glass active); link (connected, buffering, cut off); identity (enrolled, not enrolled). The list is confirmed against the specifications at this step's Gate 1 ([ADR-037](../docs/temperOS-design-package/adr/ADR-037-health-as-governed-data.md), [ADR-056](../docs/temperOS-design-package/adr/ADR-056-confirmed-commit-durability-level.md)). | `icons/state/` | Hand-built SVG | Done: 18 glyphs approved 2026-12-13, filed in `icons/state/`. Durability and link groups need 24 px or larger. |
 
 **Review:** the owner sees each screen and each glyph at its real size, in one colour and in greyscale.
 
@@ -239,11 +241,11 @@ The kiosk runs forge-display full-screen ([ADR-035](../docs/temperOS-design-pack
 
 | ID | Item | Files | How made | Status |
 |---|---|---|---|---|
-| ART-6.1 | The distributor logo: the mark as the icon that os-release names, with a symbolic version, shown on About screens | `icons/distributor/` | Hand-built SVG | Planned |
-| ART-6.2 | Tier icons (6): edge gateway, line or cell server, plant cluster, operator station, engineering station, enterprise ([executive summary](../docs/temperOS-design-package/00-executive-summary.md)) | `icons/tiers/` | Hand-built SVG | Planned |
-| ART-6.3 | Core-agent icons (4): time authority, data plane, governance, identity ([ADR-004](../docs/temperOS-design-package/adr/ADR-004-core-agent-scope.md)) | `icons/agents/` | Hand-built SVG | Planned |
+| ART-6.1 | The distributor logo: the mark as the icon that os-release names, with a symbolic version, shown on About screens | `icons/distributor/` | Hand-built SVG | Done: approved 2026-12-13, filed in `icons/distributor/`. |
+| ART-6.2 | Tier icons (6): edge gateway, line or cell server, plant cluster, operator station, engineering station, enterprise ([executive summary](../docs/temperOS-design-package/00-executive-summary.md)) | `icons/tiers/` | Hand-built SVG | Done: approved 2026-12-13, filed in `icons/tiers/`. |
+| ART-6.3 | Core-agent icons (4): time authority, data plane, governance, identity ([ADR-004](../docs/temperOS-design-package/adr/ADR-004-core-agent-scope.md)) | `icons/agents/` | Hand-built SVG | Done: approved 2026-12-13, filed in `icons/agents/`. |
 | ART-6.4 | Application icons for temperOS's own graphical programs | `icons/apps/` | Hand-built SVG | Held: none is named in the design, and forge-display and Velocitty bring their own ([Q3](#open-questions)) |
-| ART-6.5 | The export set for every icon: SVG, PNG at 16, 24, 32, 48, 64, 128, 256 and 512, and a one-colour symbolic SVG | Next to each icon | Script | Planned |
+| ART-6.5 | The export set for every icon: SVG, PNG at 16, 24, 32, 48, 64, 128, 256 and 512, and a one-colour symbolic SVG | Next to each icon | Script | Done: SVG, eight PNG sizes and a symbolic SVG for each icon, approved 2026-12-13. |
 
 **Review:** the owner sees every icon at 16 px and at full size, in light and dark, next to the base theme's icons.
 
@@ -253,10 +255,10 @@ The kiosk runs forge-display full-screen ([ADR-035](../docs/temperOS-design-pack
 
 | ID | Item | Files | How made | Status |
 |---|---|---|---|---|
-| ART-7.1 | Favicon set: an SVG, an ICO at 16, 32 and 48, an Apple touch icon at 180, and icons at 192 and 512 for web applications | `web/` | Hand-built SVG, exported | Planned |
-| ART-7.2 | Social card at 1200 by 630 | `web/` | Code and SVG | Planned |
-| ART-7.3 | Repository banner at 1280 by 640, the size GitHub shows as the social preview | `web/` | Code and SVG | Planned |
-| ART-7.4 | Diagram colours: the palette as a Mermaid theme snippet, so the design package's diagrams can match. Existing diagrams are restyled only if the owner asks. | `web/` | By hand | Planned |
+| ART-7.1 | Favicon set: an SVG, an ICO at 16, 32 and 48, an Apple touch icon at 180, and icons at 192 and 512 for web applications | `web/` | Hand-built SVG, exported | Done: approved 2026-12-13, filed in `web/`. |
+| ART-7.2 | Social card at 1200 by 630 | `web/` | Code and SVG | Done: approved 2026-12-13, filed in `web/`. |
+| ART-7.3 | Repository banner at 1280 by 640, the size GitHub shows as the social preview | `web/` | Code and SVG | Done: approved 2026-12-13, filed in `web/`. |
+| ART-7.4 | Diagram colours: the palette as a Mermaid theme snippet, so the design package's diagrams can match. Existing diagrams are restyled only if the owner asks. | `web/` | By hand | Done: `web/mermaid-theme.md`, light and dark. |
 
 **Review:** the owner sees each file at its real size, and the favicon at 16 px in a tab.
 
@@ -268,7 +270,7 @@ Whether the desktop can show a still is for the image build to settle. This step
 
 | ID | Item | Files | How made | Status |
 |---|---|---|---|---|
-| ART-8.1 | Idle stills for engineering stations: three, each with a dark variant, at 16:9, 16:10 and 5:4. Calm, low in luminance, and no red, amber or green. | `screensaver/` | Code | Planned |
+| ART-8.1 | Idle stills for engineering stations: three, each with a dark variant, at 16:9, 16:10 and 5:4. Calm, low in luminance, and no red, amber or green. | `screensaver/` | Code | Done: bands, drift and rings, dark and light, three shapes, approved 2026-12-13, filed in `screensaver/`. |
 
 **Review:** the owner sees each still full size, in light and dark, and at the three shapes.
 

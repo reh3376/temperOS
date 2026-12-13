@@ -26,6 +26,18 @@ This repository holds the design baseline (version 0.2, 2026-12-07) and its firs
 | The order of work that finishes Phase 0 | [Phase 0 work plan](docs/temperOS-design-package/94-phase-0-plan.md) |
 | What could go wrong and what is still to do | [Risks and actions](docs/temperOS-design-package/91-risks-and-actions.md) |
 
+## Security and contributing
+
+| If you want | Read |
+|---|---|
+| To report a vulnerability, in private | [Security policy](SECURITY.md) |
+| To know what happens to a report | [How a vulnerability is handled](docs/security/vulnerability-handling.md) |
+| To open an issue, and why pull requests from outside wait | [Contributing](CONTRIBUTING.md) |
+| The rules of conduct | [Code of conduct](CODE_OF_CONDUCT.md) |
+| What could go wrong in the reader, and what stops it | [The reader's threat model](agents/c14n/THREAT-MODEL.md) |
+| How a threat model is written here | [Threat model template](docs/security/threat-model-template.md) |
+| Which document serves which IEC 62443-4-1 requirement | [Evidence index](docs/security/evidence-index.md) |
+
 ## Repository layout
 
 | Path | Contents |
@@ -35,7 +47,7 @@ This repository holds the design baseline (version 0.2, 2026-12-07) and its firs
 | [image/](image/README.md) | mkosi definitions for the core image |
 | [layers/](layers/README.md) | Signed sysext role and platform layers |
 | [tests/](tests/README.md) | Tests that span components, including power-cut and partition tests |
-| [docs/](docs/temperOS-design-package/README.md) | The design package |
+| [docs/](docs/temperOS-design-package/README.md) | The design package, and the security process documents in [docs/security/](docs/security/) |
 
 Apart from `docs/`, the reader in `agents/c14n/` and the Forge pin in `contracts/`, every directory is a placeholder until Phase 0, Part B work begins.
 

@@ -1,0 +1,7 @@
+# Puts a link to the private security report form on the new-issue page, and keeps the blank
+# issue form. A vulnerability never goes into a public issue (SECURITY.md).
+blank_issues_enabled: true
+contact_links:
+  - name: Report a security vulnerability, in private
+    url: https://github.com/reh3376/temperOS/security/advisories/new
+    about: Do not open a public issue for a vulnerability. This form reaches the maintainer and nobody else. See SECURITY.md.

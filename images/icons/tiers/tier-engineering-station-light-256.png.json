@@ -1,0 +1,31 @@
+{
+  "ai_generated": false,
+  "brief": "Exports of icon tier-engineering-station light at 16 to 512 px.",
+  "bytes": 5472,
+  "created": "2026-12-13",
+  "file": "tier-engineering-station-light-256.png",
+  "item": "ART-6.5",
+  "method": "svg-export",
+  "review": {
+    "date": "2026-12-13",
+    "note": "Owner approved the icons on 2026-12-13.",
+    "state": "approved"
+  },
+  "schema": 1,
+  "seed": null,
+  "sha256": "ee3b548025d5fe4b84a91818b088eeac8e8e8c4f74314b450164aeb81ebbeeed",
+  "size": {
+    "height": 256,
+    "width": 256
+  },
+  "step": "step-6-icons",
+  "third_party": [],
+  "tool": {
+    "commit": "47d3bc49f696706361398a44a287fc63e0a4448e",
+    "name": "rsvg-convert",
+    "renderer": "rsvg-convert version 2.62.0",
+    "source": "tier-engineering-station-light.svg",
+    "source_sha256": "08c5ab78a42a1d52ad8db9f75a5495043be4208803b8ac2a5dd4738960d1170d",
+    "tools_dirty": true
+  }
+}

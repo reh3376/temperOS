@@ -1,0 +1,31 @@
+{
+  "ai_generated": false,
+  "brief": "PNG of login background light 5x4.",
+  "bytes": 495006,
+  "created": "2026-12-13",
+  "file": "login-light-5x4.png",
+  "item": "ART-4.2",
+  "method": "svg-export",
+  "review": {
+    "date": "2026-12-13",
+    "note": "Owner approved login and lock backgrounds on 2026-12-13.",
+    "state": "approved"
+  },
+  "schema": 1,
+  "seed": null,
+  "sha256": "e1937020d192d274c1e0064a87d7a8682bf9422a955693d9b6a4c3e9d815010d",
+  "size": {
+    "height": 3072,
+    "width": 3840
+  },
+  "step": "step-4-desktop",
+  "third_party": [],
+  "tool": {
+    "commit": "47d3bc49f696706361398a44a287fc63e0a4448e",
+    "name": "rsvg-convert",
+    "renderer": "rsvg-convert version 2.62.0",
+    "source": "login-light-5x4.svg",
+    "source_sha256": "2a7a7371b0ea253d002e8be1c60a19cf2613a4852014e97d53d48cfac9a8b499",
+    "tools_dirty": true
+  }
+}

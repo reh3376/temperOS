@@ -1,0 +1,31 @@
+{
+  "ai_generated": false,
+  "brief": "PNG of idle still drift light 16x9.",
+  "bytes": 416629,
+  "created": "2026-12-13",
+  "file": "saver-drift-light-16x9.png",
+  "item": "ART-8.1",
+  "method": "svg-export",
+  "review": {
+    "date": "2026-12-13",
+    "note": "Owner approved the idle stills on 2026-12-13.",
+    "state": "approved"
+  },
+  "schema": 1,
+  "seed": null,
+  "sha256": "d3bf8b356aedf1fe117b5694ff731ceefc367cf451f475cce84725a99c0a9a3e",
+  "size": {
+    "height": 2160,
+    "width": 3840
+  },
+  "step": "step-8-screensaver",
+  "third_party": [],
+  "tool": {
+    "commit": "47d3bc49f696706361398a44a287fc63e0a4448e",
+    "name": "rsvg-convert",
+    "renderer": "rsvg-convert version 2.62.0",
+    "source": "saver-drift-light-16x9.svg",
+    "source_sha256": "0d46c9d06ed69f245d52bf526cc2133f9dfc4d49d4a17b26c6eb851a482787d0",
+    "tools_dirty": true
+  }
+}

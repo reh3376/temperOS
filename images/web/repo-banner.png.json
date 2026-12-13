@@ -1,0 +1,31 @@
+{
+  "ai_generated": false,
+  "brief": "Repository banner PNG at 1280 by 640.",
+  "bytes": 40597,
+  "created": "2026-12-13",
+  "file": "repo-banner.png",
+  "item": "ART-7.3",
+  "method": "svg-export",
+  "review": {
+    "date": "2026-12-13",
+    "note": "Owner approved the web art and tagline on 2026-12-13.",
+    "state": "approved"
+  },
+  "schema": 1,
+  "seed": null,
+  "sha256": "4687d68279e6e06e02b6cfeb94ade6f16c05771d19bf00ae01303d194e078932",
+  "size": {
+    "height": 640,
+    "width": 1280
+  },
+  "step": "step-7-web",
+  "third_party": [],
+  "tool": {
+    "commit": "47d3bc49f696706361398a44a287fc63e0a4448e",
+    "name": "rsvg-convert",
+    "renderer": "rsvg-convert version 2.62.0",
+    "source": "repo-banner.svg",
+    "source_sha256": "2701caf71bc05833ea48b5a8b676177b1dba09029c29c6820f24ecbe99743f25",
+    "tools_dirty": true
+  }
+}

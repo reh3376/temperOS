@@ -1,0 +1,32 @@
+{
+  "ai_generated": false,
+  "brief": "Platform-state glyph dur-node, single colour, 24-unit grid; state shown by shape.",
+  "bytes": 369,
+  "created": "2026-12-13",
+  "file": "dur-node.svg",
+  "item": "ART-5.3",
+  "method": "script",
+  "review": {
+    "date": "2026-12-13",
+    "note": "Owner approved the 18 platform-state glyphs on 2026-12-13. Durability and link groups: 24 px minimum.",
+    "state": "approved"
+  },
+  "schema": 1,
+  "seed": null,
+  "sha256": "97b827c8c55a06ec326b30d333e6044e2f0e3778b830336cf2e4710338231503",
+  "size": {
+    "height": 24.0,
+    "width": 24.0
+  },
+  "step": "step-5-glyphs",
+  "third_party": [],
+  "tool": {
+    "commit": "47d3bc49f696706361398a44a287fc63e0a4448e",
+    "name": "temperart.gen.glyphs",
+    "params": {
+      "name": "dur-node"
+    },
+    "script_sha256": "256fbbfba5551f7464c8c313ff3bcf0eea6573861f801383eb1411e3572c1258",
+    "tools_dirty": true
+  }
+}

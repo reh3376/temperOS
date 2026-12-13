@@ -1,0 +1,31 @@
+{
+  "ai_generated": false,
+  "brief": "PNG master of wallpaper strata dark, 16x10.",
+  "bytes": 32904,
+  "created": "2026-12-13",
+  "file": "wallpaper-strata-dark-16x10.png",
+  "item": "ART-4.1",
+  "method": "svg-export",
+  "review": {
+    "date": "2026-12-13",
+    "note": "Owner approved steel and strata wallpapers on 2026-12-13.",
+    "state": "approved"
+  },
+  "schema": 1,
+  "seed": null,
+  "sha256": "e71d940726e5c93c4b776deb0119dd6157eaf37de99b54003fcf04b345e5d18a",
+  "size": {
+    "height": 2400,
+    "width": 3840
+  },
+  "step": "step-4-desktop",
+  "third_party": [],
+  "tool": {
+    "commit": "47d3bc49f696706361398a44a287fc63e0a4448e",
+    "name": "rsvg-convert",
+    "renderer": "rsvg-convert version 2.62.0",
+    "source": "wallpaper-strata-dark-16x10.svg",
+    "source_sha256": "c2319d63773148aef9933ba914dcdacff3406fa3893417ab21b11b1e609f4479",
+    "tools_dirty": true
+  }
+}

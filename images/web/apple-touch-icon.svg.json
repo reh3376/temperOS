@@ -1,0 +1,37 @@
+{
+  "ai_generated": false,
+  "brief": "Apple touch icon: the mark on a full-bleed dark square.",
+  "bytes": 455,
+  "created": "2026-12-13",
+  "file": "apple-touch-icon.svg",
+  "item": "ART-7.1",
+  "method": "script",
+  "review": {
+    "date": "2026-12-13",
+    "note": "Owner approved the web art and tagline on 2026-12-13.",
+    "state": "approved"
+  },
+  "schema": 1,
+  "seed": null,
+  "sha256": "df3169171dce385bf76ccaf73f7bef2e5a8a904a5d9819236b09bba242c0b155",
+  "size": {
+    "height": 64.0,
+    "width": 64.0
+  },
+  "step": "step-7-web",
+  "third_party": [
+    {
+      "licence": "SIL Open Font License 1.1, copy kept in images/tools/fonts/inter/LICENSE.txt",
+      "what": "Inter 4.1, SemiBold, by The Inter Project Authors, set as outlines (github.com/rsms/inter, release v4.1)"
+    }
+  ],
+  "tool": {
+    "commit": "47d3bc49f696706361398a44a287fc63e0a4448e",
+    "name": "temperart.gen.web",
+    "params": {
+      "kind": "touch"
+    },
+    "script_sha256": "de5ce25b2ad81ec44f5c7324e6b1d68a560103962579ea6866ee59551267c08e",
+    "tools_dirty": true
+  }
+}

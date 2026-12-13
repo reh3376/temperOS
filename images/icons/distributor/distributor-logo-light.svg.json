@@ -1,0 +1,39 @@
+{
+  "ai_generated": false,
+  "brief": "Distributor logo, the mark, light version, for the os-release icon and About screens.",
+  "bytes": 413,
+  "created": "2026-12-13",
+  "file": "distributor-logo-light.svg",
+  "item": "ART-6.1",
+  "method": "script",
+  "review": {
+    "date": "2026-12-13",
+    "note": "Owner approved the icons on 2026-12-13.",
+    "state": "approved"
+  },
+  "schema": 1,
+  "seed": null,
+  "sha256": "391cd8992923e26f942f1a0d71f35d4bd77eb4615763a2d2f9faae95183ab57b",
+  "size": {
+    "height": 64.0,
+    "width": 64.0
+  },
+  "step": "step-6-icons",
+  "third_party": [
+    {
+      "licence": "not shipped",
+      "what": "the renderer's default sans-serif font, used for the labels on the review sheet only"
+    }
+  ],
+  "tool": {
+    "commit": "47d3bc49f696706361398a44a287fc63e0a4448e",
+    "name": "temperart.gen.marks",
+    "params": {
+      "candidate": "4",
+      "kind": "mark",
+      "mode": "light"
+    },
+    "script_sha256": "c718583b6cc5cd32e909da68efc5dcd6325ea9bc0f047ed270a865ea33ffea3b",
+    "tools_dirty": true
+  }
+}

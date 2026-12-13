@@ -1,0 +1,31 @@
+{
+  "ai_generated": false,
+  "brief": "Exports of icon tier-edge-gateway light at 16 to 512 px.",
+  "bytes": 803,
+  "created": "2026-12-13",
+  "file": "tier-edge-gateway-light-32.png",
+  "item": "ART-6.5",
+  "method": "svg-export",
+  "review": {
+    "date": "2026-12-13",
+    "note": "Owner approved the icons on 2026-12-13.",
+    "state": "approved"
+  },
+  "schema": 1,
+  "seed": null,
+  "sha256": "568a2b59eab0e333c82254c3efed038cded60bf5c5b73a483f48af4ecbee6b7d",
+  "size": {
+    "height": 32,
+    "width": 32
+  },
+  "step": "step-6-icons",
+  "third_party": [],
+  "tool": {
+    "commit": "47d3bc49f696706361398a44a287fc63e0a4448e",
+    "name": "rsvg-convert",
+    "renderer": "rsvg-convert version 2.62.0",
+    "source": "tier-edge-gateway-light.svg",
+    "source_sha256": "25493e17d95b3b3ed9050d85c1cd797260e5106dda5067c877e3b6af3cda0fd2",
+    "tools_dirty": true
+  }
+}

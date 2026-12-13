@@ -1,0 +1,31 @@
+{
+  "ai_generated": false,
+  "brief": "Favicon exports: ICO at 16, 32 and 48, and PNGs at 192 and 512.",
+  "bytes": 2909,
+  "created": "2026-12-13",
+  "file": "favicon-192.png",
+  "item": "ART-7.1",
+  "method": "svg-export",
+  "review": {
+    "date": "2026-12-13",
+    "note": "Owner approved the web art and tagline on 2026-12-13.",
+    "state": "approved"
+  },
+  "schema": 1,
+  "seed": null,
+  "sha256": "032eb31709301f91b1f10e206c4ddae50bc9592c7005c4bb34390e25b3b2b52d",
+  "size": {
+    "height": 192,
+    "width": 192
+  },
+  "step": "step-7-web",
+  "third_party": [],
+  "tool": {
+    "commit": "47d3bc49f696706361398a44a287fc63e0a4448e",
+    "name": "rsvg-convert",
+    "renderer": "rsvg-convert version 2.62.0",
+    "source": "favicon.svg",
+    "source_sha256": "ec4f1fc182756c25f55d02bab8e591b5acc6eb62c12ef8baa7aac12d31ce223c",
+    "tools_dirty": true
+  }
+}

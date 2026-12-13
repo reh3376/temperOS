@@ -1,0 +1,31 @@
+{
+  "ai_generated": false,
+  "brief": "Exports of glyph gov-break-glass at 16, 24 and 32 px plus symbolic SVG.",
+  "bytes": 382,
+  "created": "2026-12-13",
+  "file": "gov-break-glass-symbolic.svg",
+  "item": "ART-5.3",
+  "method": "svg-export",
+  "review": {
+    "date": "2026-12-13",
+    "note": "Owner approved the 18 platform-state glyphs on 2026-12-13. Durability and link groups: 24 px minimum.",
+    "state": "approved"
+  },
+  "schema": 1,
+  "seed": null,
+  "sha256": "5a595964e537eb47263036006991fcbc8fe450c91e5857bed8c8e53b7f1c2a46",
+  "size": {
+    "height": 24.0,
+    "width": 24.0
+  },
+  "step": "step-5-glyphs",
+  "third_party": [],
+  "tool": {
+    "commit": "47d3bc49f696706361398a44a287fc63e0a4448e",
+    "name": "symbolic-svg",
+    "renderer": "rsvg-convert version 2.62.0",
+    "source": "gov-break-glass.svg",
+    "source_sha256": "9eb71cf59a45137fab966505e484a5e55c34fd1108884a283e5acf65d87cf710",
+    "tools_dirty": true
+  }
+}

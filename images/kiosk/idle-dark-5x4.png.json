@@ -1,0 +1,31 @@
+{
+  "ai_generated": false,
+  "brief": "PNG of kiosk idle screen dark 5x4.",
+  "bytes": 268752,
+  "created": "2026-12-13",
+  "file": "idle-dark-5x4.png",
+  "item": "ART-5.1",
+  "method": "svg-export",
+  "review": {
+    "date": "2026-12-13",
+    "note": "Owner approved kiosk idle and waiting screens on 2026-12-13.",
+    "state": "approved"
+  },
+  "schema": 1,
+  "seed": null,
+  "sha256": "119cbdbb0dc3e938fbde002fa66ee49de3ca395d476ad1030e582825eeb50d06",
+  "size": {
+    "height": 3072,
+    "width": 3840
+  },
+  "step": "step-5-kiosk",
+  "third_party": [],
+  "tool": {
+    "commit": "47d3bc49f696706361398a44a287fc63e0a4448e",
+    "name": "rsvg-convert",
+    "renderer": "rsvg-convert version 2.62.0",
+    "source": "idle-dark-5x4.svg",
+    "source_sha256": "e352473eec3ce4f12295aa32d82856d5de02291943d6ad2aa1c2126320a7cb2d",
+    "tools_dirty": true
+  }
+}

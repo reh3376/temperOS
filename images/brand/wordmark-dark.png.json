@@ -1,0 +1,31 @@
+{
+  "ai_generated": false,
+  "brief": "PNG of wordmark-dark at 1200 px wide, true aspect.",
+  "bytes": 28120,
+  "created": "2026-12-13",
+  "file": "wordmark-dark.png",
+  "item": "ART-2.3",
+  "method": "svg-export",
+  "review": {
+    "date": "2026-12-13",
+    "note": "Owner approved the wordmark and lockups on 2026-12-13.",
+    "state": "approved"
+  },
+  "schema": 1,
+  "seed": null,
+  "sha256": "6a7f75e0a470beaffaf1b3080d1e446b50febf6658c824d06d74b70dcfecf95f",
+  "size": {
+    "height": 253,
+    "width": 1200
+  },
+  "step": "step-2-identity",
+  "third_party": [],
+  "tool": {
+    "commit": "47d3bc49f696706361398a44a287fc63e0a4448e",
+    "name": "rsvg-convert",
+    "renderer": "rsvg-convert version 2.62.0",
+    "source": "wordmark-dark.svg",
+    "source_sha256": "c53c111c278e834d0b3f2f9e9963ce305201abe5ed0d93a8bc63e75fdd48165a",
+    "tools_dirty": true
+  }
+}

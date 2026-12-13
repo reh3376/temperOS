@@ -1,0 +1,31 @@
+{
+  "ai_generated": false,
+  "brief": "Exports of icon tier-engineering-station dark at 16 to 512 px.",
+  "bytes": 5338,
+  "created": "2026-12-13",
+  "file": "tier-engineering-station-dark-256.png",
+  "item": "ART-6.5",
+  "method": "svg-export",
+  "review": {
+    "date": "2026-12-13",
+    "note": "Owner approved the icons on 2026-12-13.",
+    "state": "approved"
+  },
+  "schema": 1,
+  "seed": null,
+  "sha256": "25c2158342478c477f02ded5a2e1d0eda11a303d2a51a1e7c0599741cba2d632",
+  "size": {
+    "height": 256,
+    "width": 256
+  },
+  "step": "step-6-icons",
+  "third_party": [],
+  "tool": {
+    "commit": "47d3bc49f696706361398a44a287fc63e0a4448e",
+    "name": "rsvg-convert",
+    "renderer": "rsvg-convert version 2.62.0",
+    "source": "tier-engineering-station-dark.svg",
+    "source_sha256": "25c57e9caf2f8b4ac4c561a7bff935bc14563e86b7aa59cafcab8fc0e06f79b5",
+    "tools_dirty": true
+  }
+}

@@ -1,0 +1,31 @@
+{
+  "ai_generated": false,
+  "brief": "Exports of glyph link-buffering at 16, 24 and 32 px plus symbolic SVG.",
+  "bytes": 579,
+  "created": "2026-12-13",
+  "file": "link-buffering-32.png",
+  "item": "ART-5.3",
+  "method": "svg-export",
+  "review": {
+    "date": "2026-12-13",
+    "note": "Owner approved the 18 platform-state glyphs on 2026-12-13. Durability and link groups: 24 px minimum.",
+    "state": "approved"
+  },
+  "schema": 1,
+  "seed": null,
+  "sha256": "315448efaa527f6029d9ba610c351cad28d673fb3e99e8fb27036e87ccc9c70d",
+  "size": {
+    "height": 32,
+    "width": 32
+  },
+  "step": "step-5-glyphs",
+  "third_party": [],
+  "tool": {
+    "commit": "47d3bc49f696706361398a44a287fc63e0a4448e",
+    "name": "rsvg-convert",
+    "renderer": "rsvg-convert version 2.62.0",
+    "source": "link-buffering.svg",
+    "source_sha256": "cc91a682a7837d064e4afce716cb077c79b89171ca93dce532c0e5c8214a62da",
+    "tools_dirty": true
+  }
+}

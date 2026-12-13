@@ -1,0 +1,31 @@
+{
+  "ai_generated": false,
+  "brief": "Exports of icon agent-governance dark at 16 to 512 px.",
+  "bytes": 758,
+  "created": "2026-12-13",
+  "file": "agent-governance-dark-32.png",
+  "item": "ART-6.5",
+  "method": "svg-export",
+  "review": {
+    "date": "2026-12-13",
+    "note": "Owner approved the icons on 2026-12-13.",
+    "state": "approved"
+  },
+  "schema": 1,
+  "seed": null,
+  "sha256": "ed960b1ba1410faa7349378433a575d1e6d8b90bf61e9e4a0362c678e7c8b7e3",
+  "size": {
+    "height": 32,
+    "width": 32
+  },
+  "step": "step-6-icons",
+  "third_party": [],
+  "tool": {
+    "commit": "47d3bc49f696706361398a44a287fc63e0a4448e",
+    "name": "rsvg-convert",
+    "renderer": "rsvg-convert version 2.62.0",
+    "source": "agent-governance-dark.svg",
+    "source_sha256": "1e50d9bc3050eb5922808b683914c1020b2f5605c34a028bd2e7799bc55e7486",
+    "tools_dirty": true
+  }
+}

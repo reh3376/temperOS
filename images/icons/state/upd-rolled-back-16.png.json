@@ -1,0 +1,31 @@
+{
+  "ai_generated": false,
+  "brief": "Exports of glyph upd-rolled-back at 16, 24 and 32 px plus symbolic SVG.",
+  "bytes": 381,
+  "created": "2026-12-13",
+  "file": "upd-rolled-back-16.png",
+  "item": "ART-5.3",
+  "method": "svg-export",
+  "review": {
+    "date": "2026-12-13",
+    "note": "Owner approved the 18 platform-state glyphs on 2026-12-13. Durability and link groups: 24 px minimum.",
+    "state": "approved"
+  },
+  "schema": 1,
+  "seed": null,
+  "sha256": "05efc5d2b6376d3708a1ab188f7299619ced6f09667fb2f9e451248fdb65c5dc",
+  "size": {
+    "height": 16,
+    "width": 16
+  },
+  "step": "step-5-glyphs",
+  "third_party": [],
+  "tool": {
+    "commit": "47d3bc49f696706361398a44a287fc63e0a4448e",
+    "name": "rsvg-convert",
+    "renderer": "rsvg-convert version 2.62.0",
+    "source": "upd-rolled-back.svg",
+    "source_sha256": "8402cc6fcc37acecf6059b7ec45ced0144ab5db9d4c11de8e660415fb392b8a9",
+    "tools_dirty": true
+  }
+}

@@ -1,0 +1,31 @@
+{
+  "ai_generated": false,
+  "brief": "Exports of glyph time-locked at 16, 24 and 32 px plus symbolic SVG.",
+  "bytes": 317,
+  "created": "2026-12-13",
+  "file": "time-locked-symbolic.svg",
+  "item": "ART-5.3",
+  "method": "svg-export",
+  "review": {
+    "date": "2026-12-13",
+    "note": "Owner approved the 18 platform-state glyphs on 2026-12-13. Durability and link groups: 24 px minimum.",
+    "state": "approved"
+  },
+  "schema": 1,
+  "seed": null,
+  "sha256": "f6407c22fded351c5cb8725c475e6fcb767b08c9caf9622426c98663dcea2a8d",
+  "size": {
+    "height": 24.0,
+    "width": 24.0
+  },
+  "step": "step-5-glyphs",
+  "third_party": [],
+  "tool": {
+    "commit": "47d3bc49f696706361398a44a287fc63e0a4448e",
+    "name": "symbolic-svg",
+    "renderer": "rsvg-convert version 2.62.0",
+    "source": "time-locked.svg",
+    "source_sha256": "fc78138866f58d88879c9b22bc6cac53add024b96a4801cc26cd736bb90f48cd",
+    "tools_dirty": true
+  }
+}

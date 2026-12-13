@@ -1,0 +1,31 @@
+{
+  "ai_generated": false,
+  "brief": "PNG of idle still rings dark 16x9.",
+  "bytes": 428475,
+  "created": "2026-12-13",
+  "file": "saver-rings-dark-16x9.png",
+  "item": "ART-8.1",
+  "method": "svg-export",
+  "review": {
+    "date": "2026-12-13",
+    "note": "Owner approved the idle stills on 2026-12-13.",
+    "state": "approved"
+  },
+  "schema": 1,
+  "seed": null,
+  "sha256": "2942cf6daaafb4c9d933d0f54bcb91cd2d93a7628957e308e714d2d68c0295eb",
+  "size": {
+    "height": 2160,
+    "width": 3840
+  },
+  "step": "step-8-screensaver",
+  "third_party": [],
+  "tool": {
+    "commit": "47d3bc49f696706361398a44a287fc63e0a4448e",
+    "name": "rsvg-convert",
+    "renderer": "rsvg-convert version 2.62.0",
+    "source": "saver-rings-dark-16x9.svg",
+    "source_sha256": "bc60ceeae8150dbb7a197a5f835702fa38d4b7719e4dc4c9d02c67dd6b619d73",
+    "tools_dirty": true
+  }
+}

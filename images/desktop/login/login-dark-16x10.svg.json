@@ -1,0 +1,34 @@
+{
+  "ai_generated": false,
+  "brief": "Login and lock background, dark, 16x10: soft radial field with the mark centred above the middle.",
+  "bytes": 636,
+  "created": "2026-12-13",
+  "file": "login-dark-16x10.svg",
+  "item": "ART-4.2",
+  "method": "script",
+  "review": {
+    "date": "2026-12-13",
+    "note": "Owner approved login and lock backgrounds on 2026-12-13.",
+    "state": "approved"
+  },
+  "schema": 1,
+  "seed": null,
+  "sha256": "68f3066c9499d61cd036c6bbf271cd51e4a3dab608c44f7e12fc9010a273e432",
+  "size": {
+    "height": 2400.0,
+    "width": 3840.0
+  },
+  "step": "step-4-desktop",
+  "third_party": [],
+  "tool": {
+    "commit": "47d3bc49f696706361398a44a287fc63e0a4448e",
+    "name": "temperart.gen.login",
+    "params": {
+      "height": "2400",
+      "mode": "dark",
+      "width": "3840"
+    },
+    "script_sha256": "1c4d12efb6f9af6dd5cd94de0868a2534779750fca45994e7ab416339630eae9",
+    "tools_dirty": true
+  }
+}

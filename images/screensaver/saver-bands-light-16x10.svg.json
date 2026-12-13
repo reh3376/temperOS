@@ -1,0 +1,35 @@
+{
+  "ai_generated": false,
+  "brief": "Idle still bands, light, 16x10: low luminance, greys and one cool blue.",
+  "bytes": 1081,
+  "created": "2026-12-13",
+  "file": "saver-bands-light-16x10.svg",
+  "item": "ART-8.1",
+  "method": "script",
+  "review": {
+    "date": "2026-12-13",
+    "note": "Owner approved the idle stills on 2026-12-13.",
+    "state": "approved"
+  },
+  "schema": 1,
+  "seed": null,
+  "sha256": "2a58a081dd8bf7d8f882c3da56435760941a6d84f0e202ed22f5e5519db7979b",
+  "size": {
+    "height": 2400.0,
+    "width": 3840.0
+  },
+  "step": "step-8-screensaver",
+  "third_party": [],
+  "tool": {
+    "commit": "47d3bc49f696706361398a44a287fc63e0a4448e",
+    "name": "temperart.gen.saver",
+    "params": {
+      "height": "2400",
+      "kind": "bands",
+      "mode": "light",
+      "width": "3840"
+    },
+    "script_sha256": "07d52cf1ccc797d724f0cba28d146cd31fcbec6cb2fb38e9813b68c1b36a07a8",
+    "tools_dirty": true
+  }
+}

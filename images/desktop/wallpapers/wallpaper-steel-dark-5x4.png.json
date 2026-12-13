@@ -1,0 +1,31 @@
+{
+  "ai_generated": false,
+  "brief": "PNG master of wallpaper steel dark, 5x4.",
+  "bytes": 1212569,
+  "created": "2026-12-13",
+  "file": "wallpaper-steel-dark-5x4.png",
+  "item": "ART-4.1",
+  "method": "svg-export",
+  "review": {
+    "date": "2026-12-13",
+    "note": "Owner approved steel and strata wallpapers on 2026-12-13.",
+    "state": "approved"
+  },
+  "schema": 1,
+  "seed": null,
+  "sha256": "d32461f1a858dc1fb97ed1c3ebd41f9c81114f78ea979082ba58de6da8029d72",
+  "size": {
+    "height": 3072,
+    "width": 3840
+  },
+  "step": "step-4-desktop",
+  "third_party": [],
+  "tool": {
+    "commit": "47d3bc49f696706361398a44a287fc63e0a4448e",
+    "name": "rsvg-convert",
+    "renderer": "rsvg-convert version 2.62.0",
+    "source": "wallpaper-steel-dark-5x4.svg",
+    "source_sha256": "1c5a4fde3c616c926ae3569b55a4a356cd40cc4d59d5a48ff592608b4681f7a3",
+    "tools_dirty": true
+  }
+}

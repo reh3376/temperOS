@@ -1,0 +1,31 @@
+{
+  "ai_generated": false,
+  "brief": "PNG master of wallpaper strata light, 5x4.",
+  "bytes": 42091,
+  "created": "2026-12-13",
+  "file": "wallpaper-strata-light-5x4.png",
+  "item": "ART-4.1",
+  "method": "svg-export",
+  "review": {
+    "date": "2026-12-13",
+    "note": "Owner approved steel and strata wallpapers on 2026-12-13.",
+    "state": "approved"
+  },
+  "schema": 1,
+  "seed": null,
+  "sha256": "731367aa609c9352dfd417e303a2c6f163abfbab9a77705b179cc2af66b2f848",
+  "size": {
+    "height": 3072,
+    "width": 3840
+  },
+  "step": "step-4-desktop",
+  "third_party": [],
+  "tool": {
+    "commit": "47d3bc49f696706361398a44a287fc63e0a4448e",
+    "name": "rsvg-convert",
+    "renderer": "rsvg-convert version 2.62.0",
+    "source": "wallpaper-strata-light-5x4.svg",
+    "source_sha256": "8c03bfb1ea3394e164d045d1314b926bee78fe70ec17b5279ef44752b030cfac",
+    "tools_dirty": true
+  }
+}

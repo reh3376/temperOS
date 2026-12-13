@@ -1,0 +1,31 @@
+{
+  "ai_generated": false,
+  "brief": "PNG of lockup-stacked-light at 1200 px wide, true aspect.",
+  "bytes": 31485,
+  "created": "2026-12-13",
+  "file": "lockup-stacked-light.png",
+  "item": "ART-2.3",
+  "method": "svg-export",
+  "review": {
+    "date": "2026-12-13",
+    "note": "Owner approved the wordmark and lockups on 2026-12-13.",
+    "state": "approved"
+  },
+  "schema": 1,
+  "seed": null,
+  "sha256": "f471c1a456fcfb4bd18e930feea97e085952110d4dd130e39e966d48beafdd56",
+  "size": {
+    "height": 782,
+    "width": 1200
+  },
+  "step": "step-2-identity",
+  "third_party": [],
+  "tool": {
+    "commit": "47d3bc49f696706361398a44a287fc63e0a4448e",
+    "name": "rsvg-convert",
+    "renderer": "rsvg-convert version 2.62.0",
+    "source": "lockup-stacked-light.svg",
+    "source_sha256": "b1ff84dd4507c0e6bcf8c077d6cf8141d5f030a5a3ad187d6c50fd8100eb63ae",
+    "tools_dirty": true
+  }
+}

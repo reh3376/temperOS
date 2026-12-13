@@ -1,0 +1,31 @@
+{
+  "ai_generated": false,
+  "brief": "PNG master of wallpaper steel light, 5x4.",
+  "bytes": 799622,
+  "created": "2026-12-13",
+  "file": "wallpaper-steel-light-5x4.png",
+  "item": "ART-4.1",
+  "method": "svg-export",
+  "review": {
+    "date": "2026-12-13",
+    "note": "Owner approved steel and strata wallpapers on 2026-12-13.",
+    "state": "approved"
+  },
+  "schema": 1,
+  "seed": null,
+  "sha256": "21eb028dcaae5badb2a1c74924a7c5fe24ae8616961ca0acba2448160b13ede5",
+  "size": {
+    "height": 3072,
+    "width": 3840
+  },
+  "step": "step-4-desktop",
+  "third_party": [],
+  "tool": {
+    "commit": "47d3bc49f696706361398a44a287fc63e0a4448e",
+    "name": "rsvg-convert",
+    "renderer": "rsvg-convert version 2.62.0",
+    "source": "wallpaper-steel-light-5x4.svg",
+    "source_sha256": "5d1d5e4b2732cb7d38ed74f8c56399c5960984d658f6fb182ce25cf9f0558c8d",
+    "tools_dirty": true
+  }
+}

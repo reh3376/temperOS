@@ -1,0 +1,31 @@
+{
+  "ai_generated": false,
+  "brief": "One-colour mark and symbolic SVG.",
+  "bytes": 412,
+  "created": "2026-12-13",
+  "file": "mark-mono-64.png",
+  "item": "ART-2.1",
+  "method": "svg-export",
+  "review": {
+    "date": "2026-12-13",
+    "note": "Owner approved the mark and its exports on 2026-12-13.",
+    "state": "approved"
+  },
+  "schema": 1,
+  "seed": null,
+  "sha256": "efd3e6f3d40751f6c74a58b357e94ae86d5dd085ceca36eec6ed5db5293ae851",
+  "size": {
+    "height": 64,
+    "width": 64
+  },
+  "step": "step-2-identity",
+  "third_party": [],
+  "tool": {
+    "commit": "47d3bc49f696706361398a44a287fc63e0a4448e",
+    "name": "rsvg-convert",
+    "renderer": "rsvg-convert version 2.62.0",
+    "source": "mark-mono.svg",
+    "source_sha256": "7a631a36f6be170104112f4961620c141f6b0a1f45adfe6094570ef42599d4cc",
+    "tools_dirty": true
+  }
+}

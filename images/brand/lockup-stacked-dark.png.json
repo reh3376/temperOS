@@ -1,0 +1,31 @@
+{
+  "ai_generated": false,
+  "brief": "PNG of lockup-stacked-dark at 1200 px wide, true aspect.",
+  "bytes": 31350,
+  "created": "2026-12-13",
+  "file": "lockup-stacked-dark.png",
+  "item": "ART-2.3",
+  "method": "svg-export",
+  "review": {
+    "date": "2026-12-13",
+    "note": "Owner approved the wordmark and lockups on 2026-12-13.",
+    "state": "approved"
+  },
+  "schema": 1,
+  "seed": null,
+  "sha256": "e58064abba923bf5f2db397db793b39a1db31c644edbad9b3baf8e6413271c3e",
+  "size": {
+    "height": 782,
+    "width": 1200
+  },
+  "step": "step-2-identity",
+  "third_party": [],
+  "tool": {
+    "commit": "47d3bc49f696706361398a44a287fc63e0a4448e",
+    "name": "rsvg-convert",
+    "renderer": "rsvg-convert version 2.62.0",
+    "source": "lockup-stacked-dark.svg",
+    "source_sha256": "c6d9c351d5d6636be4a64b30b8f5537a9855bf0841ea8371e4c933e9410db5d8",
+    "tools_dirty": true
+  }
+}

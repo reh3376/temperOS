@@ -1,0 +1,31 @@
+{
+  "ai_generated": false,
+  "brief": "Social card PNG at 1200 by 630.",
+  "bytes": 38306,
+  "created": "2026-12-13",
+  "file": "social-card.png",
+  "item": "ART-7.2",
+  "method": "svg-export",
+  "review": {
+    "date": "2026-12-13",
+    "note": "Owner approved the web art and tagline on 2026-12-13.",
+    "state": "approved"
+  },
+  "schema": 1,
+  "seed": null,
+  "sha256": "3dc6b5b170e46a5e58cece370def062518aa1ae2f23d68b61e6868813df8ba58",
+  "size": {
+    "height": 630,
+    "width": 1200
+  },
+  "step": "step-7-web",
+  "third_party": [],
+  "tool": {
+    "commit": "47d3bc49f696706361398a44a287fc63e0a4448e",
+    "name": "rsvg-convert",
+    "renderer": "rsvg-convert version 2.62.0",
+    "source": "social-card.svg",
+    "source_sha256": "61c9958b213d494535f411517bd757d0c1c8dff612799ee3dc7776c9ba1d2082",
+    "tools_dirty": true
+  }
+}

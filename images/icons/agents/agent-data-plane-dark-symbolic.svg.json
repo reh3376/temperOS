@@ -1,0 +1,31 @@
+{
+  "ai_generated": false,
+  "brief": "Exports of icon agent-data-plane dark at 16 to 512 px.",
+  "bytes": 473,
+  "created": "2026-12-13",
+  "file": "agent-data-plane-dark-symbolic.svg",
+  "item": "ART-6.5",
+  "method": "svg-export",
+  "review": {
+    "date": "2026-12-13",
+    "note": "Owner approved the icons on 2026-12-13.",
+    "state": "approved"
+  },
+  "schema": 1,
+  "seed": null,
+  "sha256": "97bf29da247dd3127bfef2e26f1d6d0af91e1952829cc17214302d097fe34ac4",
+  "size": {
+    "height": 24.0,
+    "width": 24.0
+  },
+  "step": "step-6-icons",
+  "third_party": [],
+  "tool": {
+    "commit": "47d3bc49f696706361398a44a287fc63e0a4448e",
+    "name": "symbolic-svg",
+    "renderer": "rsvg-convert version 2.62.0",
+    "source": "agent-data-plane-dark.svg",
+    "source_sha256": "71b1b01c29d6b3a9f4f2033fc277380061c7396f3f8dc04aafb6451963e1ebff",
+    "tools_dirty": true
+  }
+}

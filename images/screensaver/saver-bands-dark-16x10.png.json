@@ -1,0 +1,31 @@
+{
+  "ai_generated": false,
+  "brief": "PNG of idle still bands dark 16x10.",
+  "bytes": 181083,
+  "created": "2026-12-13",
+  "file": "saver-bands-dark-16x10.png",
+  "item": "ART-8.1",
+  "method": "svg-export",
+  "review": {
+    "date": "2026-12-13",
+    "note": "Owner approved the idle stills on 2026-12-13.",
+    "state": "approved"
+  },
+  "schema": 1,
+  "seed": null,
+  "sha256": "7c6901b2fea647928a3cfeb976b1afefbb0a1a093f025f37245d986dc87b3671",
+  "size": {
+    "height": 2400,
+    "width": 3840
+  },
+  "step": "step-8-screensaver",
+  "third_party": [],
+  "tool": {
+    "commit": "47d3bc49f696706361398a44a287fc63e0a4448e",
+    "name": "rsvg-convert",
+    "renderer": "rsvg-convert version 2.62.0",
+    "source": "saver-bands-dark-16x10.svg",
+    "source_sha256": "3f67294767142996b30d3438e3f42e3cc7bc01d357e93079ce108feac70e8bdd",
+    "tools_dirty": true
+  }
+}

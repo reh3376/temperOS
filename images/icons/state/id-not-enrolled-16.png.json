@@ -1,0 +1,31 @@
+{
+  "ai_generated": false,
+  "brief": "Exports of glyph id-not-enrolled at 16, 24 and 32 px plus symbolic SVG.",
+  "bytes": 405,
+  "created": "2026-12-13",
+  "file": "id-not-enrolled-16.png",
+  "item": "ART-5.3",
+  "method": "svg-export",
+  "review": {
+    "date": "2026-12-13",
+    "note": "Owner approved the 18 platform-state glyphs on 2026-12-13. Durability and link groups: 24 px minimum.",
+    "state": "approved"
+  },
+  "schema": 1,
+  "seed": null,
+  "sha256": "855d6f9755d5df67604aac215d8f0b9b82021b324d308fedeb4322c6887ba8ab",
+  "size": {
+    "height": 16,
+    "width": 16
+  },
+  "step": "step-5-glyphs",
+  "third_party": [],
+  "tool": {
+    "commit": "47d3bc49f696706361398a44a287fc63e0a4448e",
+    "name": "rsvg-convert",
+    "renderer": "rsvg-convert version 2.62.0",
+    "source": "id-not-enrolled.svg",
+    "source_sha256": "6861d99a8d9c8158f4ebe800dc63c88282fbb35dc6cd9f8977a8ddee42d3c352",
+    "tools_dirty": true
+  }
+}

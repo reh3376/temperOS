@@ -1,0 +1,31 @@
+{
+  "ai_generated": false,
+  "brief": "Exports of icon tier-operator-station light at 16 to 512 px.",
+  "bytes": 1861,
+  "created": "2026-12-13",
+  "file": "tier-operator-station-light-128.png",
+  "item": "ART-6.5",
+  "method": "svg-export",
+  "review": {
+    "date": "2026-12-13",
+    "note": "Owner approved the icons on 2026-12-13.",
+    "state": "approved"
+  },
+  "schema": 1,
+  "seed": null,
+  "sha256": "7d49309dc01b0ad2befd4de75b5b871c77c320877537c743452dc1ca2c29f3bc",
+  "size": {
+    "height": 128,
+    "width": 128
+  },
+  "step": "step-6-icons",
+  "third_party": [],
+  "tool": {
+    "commit": "47d3bc49f696706361398a44a287fc63e0a4448e",
+    "name": "rsvg-convert",
+    "renderer": "rsvg-convert version 2.62.0",
+    "source": "tier-operator-station-light.svg",
+    "source_sha256": "fe0f4e88f6f40a0c2982e1014ce7c28ec6fe0e6c77f68550c04d9a7b4c78b7d5",
+    "tools_dirty": true
+  }
+}

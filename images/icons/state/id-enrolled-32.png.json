@@ -1,0 +1,31 @@
+{
+  "ai_generated": false,
+  "brief": "Exports of glyph id-enrolled at 16, 24 and 32 px plus symbolic SVG.",
+  "bytes": 676,
+  "created": "2026-12-13",
+  "file": "id-enrolled-32.png",
+  "item": "ART-5.3",
+  "method": "svg-export",
+  "review": {
+    "date": "2026-12-13",
+    "note": "Owner approved the 18 platform-state glyphs on 2026-12-13. Durability and link groups: 24 px minimum.",
+    "state": "approved"
+  },
+  "schema": 1,
+  "seed": null,
+  "sha256": "2daafc14c641ba574d4d2d1f5a23409a83f730b646afe1e39d1974e80dfca352",
+  "size": {
+    "height": 32,
+    "width": 32
+  },
+  "step": "step-5-glyphs",
+  "third_party": [],
+  "tool": {
+    "commit": "47d3bc49f696706361398a44a287fc63e0a4448e",
+    "name": "rsvg-convert",
+    "renderer": "rsvg-convert version 2.62.0",
+    "source": "id-enrolled.svg",
+    "source_sha256": "9b9aeaed72a9c33a6ef2278a57725376d0a7fcd75aeb24d61e7f427ffdff993f",
+    "tools_dirty": true
+  }
+}

@@ -1,0 +1,31 @@
+{
+  "ai_generated": false,
+  "brief": "Apple touch icon at 180.",
+  "bytes": 1731,
+  "created": "2026-12-13",
+  "file": "apple-touch-icon-180.png",
+  "item": "ART-7.1",
+  "method": "svg-export",
+  "review": {
+    "date": "2026-12-13",
+    "note": "Owner approved the web art and tagline on 2026-12-13.",
+    "state": "approved"
+  },
+  "schema": 1,
+  "seed": null,
+  "sha256": "7cb3f278171e84b707178611125fc0fcbb57fe0e5cfe78fc304d05dc6da0a7e1",
+  "size": {
+    "height": 180,
+    "width": 180
+  },
+  "step": "step-7-web",
+  "third_party": [],
+  "tool": {
+    "commit": "47d3bc49f696706361398a44a287fc63e0a4448e",
+    "name": "rsvg-convert",
+    "renderer": "rsvg-convert version 2.62.0",
+    "source": "apple-touch-icon.svg",
+    "source_sha256": "df3169171dce385bf76ccaf73f7bef2e5a8a904a5d9819236b09bba242c0b155",
+    "tools_dirty": true
+  }
+}

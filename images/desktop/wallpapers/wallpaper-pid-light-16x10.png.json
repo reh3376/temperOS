@@ -1,0 +1,31 @@
+{
+  "ai_generated": false,
+  "brief": "PNG master of wallpaper pid light, 16x10.",
+  "bytes": 240833,
+  "created": "2026-12-13",
+  "file": "wallpaper-pid-light-16x10.png",
+  "item": "ART-9.4",
+  "method": "svg-export",
+  "review": {
+    "date": "2026-12-13",
+    "note": "Owner approved options WP-03 to WP-08 on 2026-12-13.",
+    "state": "approved"
+  },
+  "schema": 1,
+  "seed": null,
+  "sha256": "c377368395bda46129dcc08b931659d9c3856348df68725d6bc372deae9d6213",
+  "size": {
+    "height": 2400,
+    "width": 3840
+  },
+  "step": "step-9-additions",
+  "third_party": [],
+  "tool": {
+    "commit": "770d2e0199ada791ff3b5a94b251994b3573e0de",
+    "name": "rsvg-convert",
+    "renderer": "rsvg-convert version 2.62.0",
+    "source": "wallpaper-pid-light-16x10.svg",
+    "source_sha256": "44b7420240b7a3ae6537f7a13393e6ce2836472b9bcd74db4cc8b4270a64cc1a",
+    "tools_dirty": true
+  }
+}

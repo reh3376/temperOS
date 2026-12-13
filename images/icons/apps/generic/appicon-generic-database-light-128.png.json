@@ -1,0 +1,31 @@
+{
+  "ai_generated": false,
+  "brief": "Sizes of generic application icon generic-database light.",
+  "bytes": 4374,
+  "created": "2026-12-13",
+  "file": "appicon-generic-database-light-128.png",
+  "item": "ART-9.3",
+  "method": "svg-export",
+  "review": {
+    "date": "2026-12-13",
+    "note": "Owner approved generic application icons AI-01 to AI-12 on 2026-12-13.",
+    "state": "approved"
+  },
+  "schema": 1,
+  "seed": null,
+  "sha256": "cc808cd3d9473ad8e21bf872797275d860087d7346de8729f782359be3975259",
+  "size": {
+    "height": 128,
+    "width": 128
+  },
+  "step": "step-9-additions",
+  "third_party": [],
+  "tool": {
+    "commit": "770d2e0199ada791ff3b5a94b251994b3573e0de",
+    "name": "rsvg-convert",
+    "renderer": "rsvg-convert version 2.62.0",
+    "source": "appicon-generic-database-light.svg",
+    "source_sha256": "55ded4f327f3e78e165205b7e3fb648daef29b1feb14f579ced8e6318d3fb685",
+    "tools_dirty": true
+  }
+}

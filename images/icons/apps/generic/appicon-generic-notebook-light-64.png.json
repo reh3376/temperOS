@@ -1,0 +1,31 @@
+{
+  "ai_generated": false,
+  "brief": "Sizes of generic application icon generic-notebook light.",
+  "bytes": 960,
+  "created": "2026-12-13",
+  "file": "appicon-generic-notebook-light-64.png",
+  "item": "ART-9.3",
+  "method": "svg-export",
+  "review": {
+    "date": "2026-12-13",
+    "note": "Owner approved generic application icons AI-01 to AI-12 on 2026-12-13.",
+    "state": "approved"
+  },
+  "schema": 1,
+  "seed": null,
+  "sha256": "c054f10dab01b474f4af12d68f6b29305a087259368e3de97dbf49b5b520952e",
+  "size": {
+    "height": 64,
+    "width": 64
+  },
+  "step": "step-9-additions",
+  "third_party": [],
+  "tool": {
+    "commit": "770d2e0199ada791ff3b5a94b251994b3573e0de",
+    "name": "rsvg-convert",
+    "renderer": "rsvg-convert version 2.62.0",
+    "source": "appicon-generic-notebook-light.svg",
+    "source_sha256": "91758ef773cbe3ebe4e97df77c7e5ff1d3eb372c0855d64c289c0b161c51d265",
+    "tools_dirty": true
+  }
+}

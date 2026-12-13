@@ -1,0 +1,31 @@
+{
+  "ai_generated": false,
+  "brief": "PNG still from mid-process of saver reactor dark.",
+  "bytes": 126978,
+  "created": "2026-12-13",
+  "file": "saver-reactor-dark-still.png",
+  "item": "ART-9.1",
+  "method": "svg-export",
+  "review": {
+    "date": "2026-12-13",
+    "note": "Owner approved timed screen savers SS-01 to SS-04 on 2026-12-13.",
+    "state": "approved"
+  },
+  "schema": 1,
+  "seed": null,
+  "sha256": "96b16c2f4cba03a9616fc52fc792a17495386f28294a9b8b5768d693adf27801",
+  "size": {
+    "height": 1080,
+    "width": 1920
+  },
+  "step": "step-9-additions",
+  "third_party": [],
+  "tool": {
+    "commit": "770d2e0199ada791ff3b5a94b251994b3573e0de",
+    "name": "rsvg-convert",
+    "renderer": "rsvg-convert version 2.62.0",
+    "source": "saver-reactor-dark-still.svg",
+    "source_sha256": "166a3a57e295a4fcc9bec377d9d64bbbb4130f303a138428e9ed22e8d2ebc069",
+    "tools_dirty": true
+  }
+}

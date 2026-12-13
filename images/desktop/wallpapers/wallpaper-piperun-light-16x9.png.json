@@ -1,0 +1,31 @@
+{
+  "ai_generated": false,
+  "brief": "PNG master of wallpaper piperun light, 16x9.",
+  "bytes": 161244,
+  "created": "2026-12-13",
+  "file": "wallpaper-piperun-light-16x9.png",
+  "item": "ART-9.4",
+  "method": "svg-export",
+  "review": {
+    "date": "2026-12-13",
+    "note": "Owner approved options WP-03 to WP-08 on 2026-12-13.",
+    "state": "approved"
+  },
+  "schema": 1,
+  "seed": null,
+  "sha256": "0504d419bda6a8a07d0668446ad06de1a90d064bb2d191f99033eb01ce9b4bc1",
+  "size": {
+    "height": 2160,
+    "width": 3840
+  },
+  "step": "step-9-additions",
+  "third_party": [],
+  "tool": {
+    "commit": "770d2e0199ada791ff3b5a94b251994b3573e0de",
+    "name": "rsvg-convert",
+    "renderer": "rsvg-convert version 2.62.0",
+    "source": "wallpaper-piperun-light-16x9.svg",
+    "source_sha256": "b11cb8d11eb90232bc34cddfa9f8b066446c1acaf4fd617e98dad63f38b7c500",
+    "tools_dirty": true
+  }
+}

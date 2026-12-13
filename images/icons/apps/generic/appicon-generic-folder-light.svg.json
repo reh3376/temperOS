@@ -1,0 +1,33 @@
+{
+  "ai_generated": false,
+  "brief": "Generic application icon generic-folder, light.",
+  "bytes": 406,
+  "created": "2026-12-13",
+  "file": "appicon-generic-folder-light.svg",
+  "item": "ART-9.3",
+  "method": "script",
+  "review": {
+    "date": "2026-12-13",
+    "note": "Owner approved generic application icons AI-01 to AI-12 on 2026-12-13.",
+    "state": "approved"
+  },
+  "schema": 1,
+  "seed": null,
+  "sha256": "6d4869d3e8f6ae93f4e108123d34397709d17611d9b44e56d4a50f3318faa2ae",
+  "size": {
+    "height": 24.0,
+    "width": 24.0
+  },
+  "step": "step-9-additions",
+  "third_party": [],
+  "tool": {
+    "commit": "770d2e0199ada791ff3b5a94b251994b3573e0de",
+    "name": "temperart.gen.appicons",
+    "params": {
+      "mode": "light",
+      "name": "generic-folder"
+    },
+    "script_sha256": "d798d04d823663999080c686c104b46293520137600c83af4f434f9f0d75223c",
+    "tools_dirty": true
+  }
+}

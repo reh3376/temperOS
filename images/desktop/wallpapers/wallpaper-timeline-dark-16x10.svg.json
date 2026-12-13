@@ -1,0 +1,35 @@
+{
+  "ai_generated": false,
+  "brief": "Option WP-08 wallpaper timeline, dark, 16x10.",
+  "bytes": 16891,
+  "created": "2026-12-13",
+  "file": "wallpaper-timeline-dark-16x10.svg",
+  "item": "ART-9.4",
+  "method": "script",
+  "review": {
+    "date": "2026-12-13",
+    "note": "Owner approved options WP-03 to WP-08 on 2026-12-13.",
+    "state": "approved"
+  },
+  "schema": 1,
+  "seed": null,
+  "sha256": "411c75bfa50fd44bdf848ae63d972d824a21f31a877d2ffd148af5f1bc06bdff",
+  "size": {
+    "height": 2400.0,
+    "width": 3840.0
+  },
+  "step": "step-9-additions",
+  "third_party": [],
+  "tool": {
+    "commit": "770d2e0199ada791ff3b5a94b251994b3573e0de",
+    "name": "temperart.gen.wall2",
+    "params": {
+      "height": "2400",
+      "kind": "timeline",
+      "mode": "dark",
+      "width": "3840"
+    },
+    "script_sha256": "70a97b1ac8a13ba15ed0709f41e0042f61a1f5ad1d6344b1505ac77b001c7e50",
+    "tools_dirty": true
+  }
+}

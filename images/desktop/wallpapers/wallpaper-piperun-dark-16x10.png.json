@@ -1,0 +1,31 @@
+{
+  "ai_generated": false,
+  "brief": "PNG master of wallpaper piperun dark, 16x10.",
+  "bytes": 177174,
+  "created": "2026-12-13",
+  "file": "wallpaper-piperun-dark-16x10.png",
+  "item": "ART-9.4",
+  "method": "svg-export",
+  "review": {
+    "date": "2026-12-13",
+    "note": "Owner approved options WP-03 to WP-08 on 2026-12-13.",
+    "state": "approved"
+  },
+  "schema": 1,
+  "seed": null,
+  "sha256": "ea8afcdd93dcccecdba807c8f73b5da44d29de26889ba96a43b3a4f6819d5f26",
+  "size": {
+    "height": 2400,
+    "width": 3840
+  },
+  "step": "step-9-additions",
+  "third_party": [],
+  "tool": {
+    "commit": "770d2e0199ada791ff3b5a94b251994b3573e0de",
+    "name": "rsvg-convert",
+    "renderer": "rsvg-convert version 2.62.0",
+    "source": "wallpaper-piperun-dark-16x10.svg",
+    "source_sha256": "5c9e3928838d05c5ff772f7228280582584911455b74a23b3ab3c1e1301d2ddb",
+    "tools_dirty": true
+  }
+}

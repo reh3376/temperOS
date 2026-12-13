@@ -1,0 +1,35 @@
+{
+  "ai_generated": false,
+  "brief": "Option WP-06 wallpaper skyline, light, 16x9.",
+  "bytes": 7748,
+  "created": "2026-12-13",
+  "file": "wallpaper-skyline-light-16x9.svg",
+  "item": "ART-9.4",
+  "method": "script",
+  "review": {
+    "date": "2026-12-13",
+    "note": "Owner approved options WP-03 to WP-08 on 2026-12-13.",
+    "state": "approved"
+  },
+  "schema": 1,
+  "seed": null,
+  "sha256": "743b2bc3ee4c690bd1a163262423542f88c9a596ddf82826b32fd639f84f6d9d",
+  "size": {
+    "height": 2160.0,
+    "width": 3840.0
+  },
+  "step": "step-9-additions",
+  "third_party": [],
+  "tool": {
+    "commit": "770d2e0199ada791ff3b5a94b251994b3573e0de",
+    "name": "temperart.gen.wall2",
+    "params": {
+      "height": "2160",
+      "kind": "skyline",
+      "mode": "light",
+      "width": "3840"
+    },
+    "script_sha256": "70a97b1ac8a13ba15ed0709f41e0042f61a1f5ad1d6344b1505ac77b001c7e50",
+    "tools_dirty": true
+  }
+}

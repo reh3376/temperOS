@@ -1,0 +1,33 @@
+{
+  "ai_generated": false,
+  "brief": "Generic application icon generic-package, dark.",
+  "bytes": 507,
+  "created": "2026-12-13",
+  "file": "appicon-generic-package-dark.svg",
+  "item": "ART-9.3",
+  "method": "script",
+  "review": {
+    "date": "2026-12-13",
+    "note": "Owner approved generic application icons AI-01 to AI-12 on 2026-12-13.",
+    "state": "approved"
+  },
+  "schema": 1,
+  "seed": null,
+  "sha256": "6fa74955718dd60fdd0b2b9a7db705e99a6dc16ed210c5a35f97f02f64d52de5",
+  "size": {
+    "height": 24.0,
+    "width": 24.0
+  },
+  "step": "step-9-additions",
+  "third_party": [],
+  "tool": {
+    "commit": "770d2e0199ada791ff3b5a94b251994b3573e0de",
+    "name": "temperart.gen.appicons",
+    "params": {
+      "mode": "dark",
+      "name": "generic-package"
+    },
+    "script_sha256": "d798d04d823663999080c686c104b46293520137600c83af4f434f9f0d75223c",
+    "tools_dirty": true
+  }
+}

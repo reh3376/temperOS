@@ -2,8 +2,8 @@
 
 | | |
 |---|---|
-| Version | 0.2 |
-| Date | 2026-12-11 |
+| Version | 0.3 |
+| Date | 2026-12-13 |
 | Status | Approved by the owner on 2026-12-12 (version 0.1), with the owner's answers to Q1 to Q8 recorded in version 0.2. No image has been made. |
 | Place | Off the [main roadmap](../docs/temperOS-design-package/90-roadmap.md). The owner asked for it on 2026-12-10 as a separate roadmap. |
 | Decisions | [ADR-035](../docs/temperOS-design-package/adr/ADR-035-station-desktops.md), [ADR-042](../docs/temperOS-design-package/adr/ADR-042-canonical-agreement.md), [ADR-045](../docs/temperOS-design-package/adr/ADR-045-name-temperos.md), [ADR-052](../docs/temperOS-design-package/adr/ADR-052-ubuntu-now-debian-fallback.md), [ADR-062](../docs/temperOS-design-package/adr/ADR-062-commercial-decisions-held-open.md) |
@@ -39,6 +39,7 @@
 | 6 Icons | Distributor logo, tier icons, core-agent icons, application icons | With the first station that shows them | Done: distributor logo, six tier icons and four core-agent icons approved 2026-12-13 (application icons held) |
 | 7 Web and docs | Favicon set, social card, repository banner, diagram colours | Public launch, after trademark clearance | Done: favicon set, social card, banner and Mermaid theme approved 2026-12-13 (not to be published before trademark clearance) |
 | 8 Screen savers | A small set of calm stills for engineering stations ([Q4](#open-questions)) | After Step 4 | Done: three idle stills approved 2026-12-13 |
+| 9 Additions | Timed screen savers, progress bars, generic application icons, more wallpapers | The owner asked for them on 2026-12-13 | Done: all options approved 2026-12-13 |
 
 Status values are Planned, In progress, In review, Approved, Rejected, Held (waiting on a decision) and Done. The agent that closes a step updates this table and the step's own table in the same commit as the approved files.
 
@@ -274,6 +275,20 @@ Whether the desktop can show a still is for the image build to settle. This step
 
 **Review:** the owner sees each still full size, in light and dark, and at the three shapes.
 
+## Step 9: Additions (version 0.3)
+
+**Goal:** four further sets the owner asked for on 2026-12-13, reviewed on one page where every option has an ID (SS, PB, AI, WP) and the owner answered by ID. Colour is greys and one cool blue, with no red, amber or green as decoration. Animated pieces are SVG with SMIL, because the Mac has no video encoder; whether the desktop can play them is for the image build to settle.
+
+| ID | Item | Files | How made | Status |
+|---|---|---|---|---|
+| ART-9.1 | Timed screen savers SS-01 to SS-04: a feed tank, pump and heat exchanger into a fermenter; a clean-in-place circuit; a transfer and overflow circuit; a bottle filling line. Each draws itself, runs its process as scripted, then clears and redraws. Dark and light, with a still from mid-process. | `screensaver/saver-<scene>-<mode>.svg` and `-still` | Code (`scenes2.py`) | Done: approved 2026-12-13. |
+| ART-9.2 | Progress bars PB-01 to PB-04 for boot, loading and saving: standard, traces, tempering and strata. PB-01 and PB-03 show the whole job above and the current file below; PB-04 is six bars, bar n filling in 2 to the n seconds. | `desktop/progress/` | Code (`progress.py`) | Done: approved 2026-12-13. |
+| ART-9.3 | Generic application icons AI-01 to AI-12 for small programs with no icon of their own. Program-specific icons still wait. | `icons/apps/generic/` | Code (`appicons.py`) | Done: approved 2026-12-13. |
+| ART-9.4 | Wallpapers WP-03 to WP-08, from simple and blocky to intricate: blocks, pipe run, tanks, skyline, P&ID sheet and batch timeline. Three shapes, dark and light. | `desktop/wallpapers/` | Code (`wall2.py`) | Done: approved 2026-12-13. |
+| ART-9.5 | The review page: every option with its ID, controls, notes and a Keep, Change or Drop choice. | `tools/build_review.py` | Code | Done. The page is private to the owner and not filed. |
+
+**Review:** the owner marked each option by ID; changes asked for AI-09, WP-03, WP-05, SS-01 to SS-04, PB-01, PB-03 and PB-04 were made and the second round was approved as it stood.
+
 ## What every review checks
 
 | Check | Applies to | Why |
@@ -307,7 +322,7 @@ All eight questions were answered by the owner on 2026-12-12. The answers are in
 | Q1 | Should an image model be used at all? Proposal: Ollama on the owner's Mac, with models from Ollama's own registry, after a read-only look at what it can do. Not Hugging Face. | No image model for now. Every step runs on SVG and code. |
 | Q2 | Does temperOS art appear on forge-display screens, or only around them (boot, idle, waiting)? Forge's design tokens are not started. | Out of scope. temperOS is a Linux distro and is not part of Forge. This roadmap builds nothing for Forge and does not affect its function. The images may be shared with forge-display. |
 | Q3 | Which of temperOS's own graphical programs need icons? | None for now. ART-6.4 stays held. |
-| Q4 | What is a screen saver here: a still, a moving picture, or nothing on kiosks? | Stills, for engineering stations. Nothing covers a kiosk's live process screen. |
+| Q4 | What is a screen saver here: a still, a moving picture, or nothing on kiosks? | Stills, plus slow redraws of industrial scenes (Step 9), for engineering stations. Nothing covers a kiosk's live process screen. |
 | Q5 | May approved art, the wordmark in particular, be committed to this public repository before trademark clearance ([ADR-045](../docs/temperOS-design-package/adr/ADR-045-name-temperos.md)) and before Canonical's terms are settled? | The owner decides at each approval whether a file is committed. |
 | Q6 | What licence covers the art files? The code is Apache 2.0, which grants no trademark rights, and the licence line is held open for counsel ([ADR-043](../docs/temperOS-design-package/adr/ADR-043-open-core-licensing.md), [ADR-062](../docs/temperOS-design-package/adr/ADR-062-commercial-decisions-held-open.md)). | Counsel decides. Until then nothing is said about the art beyond the repository's licence file. |
 | Q7 | Which display shapes and sizes must the art fit: kiosk panels and engineering monitors? | 16:9, 16:10 and 5:4 only, at the common sizes, adjusted when the hardware profiles ([ADR-040](../docs/temperOS-design-package/adr/ADR-040-hardware-profiles.md)) name displays. |

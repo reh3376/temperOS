@@ -1,0 +1,31 @@
+{
+  "ai_generated": false,
+  "brief": "Sizes of generic application icon generic-chart light.",
+  "bytes": 934,
+  "created": "2026-12-13",
+  "file": "appicon-generic-chart-light-48.png",
+  "item": "ART-9.3",
+  "method": "svg-export",
+  "review": {
+    "date": "2026-12-13",
+    "note": "Owner approved generic application icons AI-01 to AI-12 on 2026-12-13.",
+    "state": "approved"
+  },
+  "schema": 1,
+  "seed": null,
+  "sha256": "b1e0f60f6d8d2c21ce9bba9855c43924fa014337487540aa1988cc2a22eeb501",
+  "size": {
+    "height": 48,
+    "width": 48
+  },
+  "step": "step-9-additions",
+  "third_party": [],
+  "tool": {
+    "commit": "770d2e0199ada791ff3b5a94b251994b3573e0de",
+    "name": "rsvg-convert",
+    "renderer": "rsvg-convert version 2.62.0",
+    "source": "appicon-generic-chart-light.svg",
+    "source_sha256": "949077931bc048af46de90c2dccaa2fc63c456f9a7c25e7d6825d73faf9df43d",
+    "tools_dirty": true
+  }
+}

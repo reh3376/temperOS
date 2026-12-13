@@ -1,0 +1,31 @@
+{
+  "ai_generated": false,
+  "brief": "Sizes of generic application icon generic-package light.",
+  "bytes": 1115,
+  "created": "2026-12-13",
+  "file": "appicon-generic-package-light-48.png",
+  "item": "ART-9.3",
+  "method": "svg-export",
+  "review": {
+    "date": "2026-12-13",
+    "note": "Owner approved generic application icons AI-01 to AI-12 on 2026-12-13.",
+    "state": "approved"
+  },
+  "schema": 1,
+  "seed": null,
+  "sha256": "d9eb17a459853a53eeeacbef2f51e358800abd34d305188e61036661c6a5aaca",
+  "size": {
+    "height": 48,
+    "width": 48
+  },
+  "step": "step-9-additions",
+  "third_party": [],
+  "tool": {
+    "commit": "770d2e0199ada791ff3b5a94b251994b3573e0de",
+    "name": "rsvg-convert",
+    "renderer": "rsvg-convert version 2.62.0",
+    "source": "appicon-generic-package-light.svg",
+    "source_sha256": "bdb77f3de0427df95ccce64b7989cd3667dcea6e3fe89fa8afdc0a65e9995518",
+    "tools_dirty": true
+  }
+}

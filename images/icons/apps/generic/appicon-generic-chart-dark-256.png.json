@@ -1,0 +1,31 @@
+{
+  "ai_generated": false,
+  "brief": "Sizes of generic application icon generic-chart dark.",
+  "bytes": 4054,
+  "created": "2026-12-13",
+  "file": "appicon-generic-chart-dark-256.png",
+  "item": "ART-9.3",
+  "method": "svg-export",
+  "review": {
+    "date": "2026-12-13",
+    "note": "Owner approved generic application icons AI-01 to AI-12 on 2026-12-13.",
+    "state": "approved"
+  },
+  "schema": 1,
+  "seed": null,
+  "sha256": "51ba7fd919a55acc369dad583f8ef83f8f287a5a83126eb4d815e17ddf238b71",
+  "size": {
+    "height": 256,
+    "width": 256
+  },
+  "step": "step-9-additions",
+  "third_party": [],
+  "tool": {
+    "commit": "770d2e0199ada791ff3b5a94b251994b3573e0de",
+    "name": "rsvg-convert",
+    "renderer": "rsvg-convert version 2.62.0",
+    "source": "appicon-generic-chart-dark.svg",
+    "source_sha256": "7ff19f1cc1a5ab7035c1dd323f3f0cdb4910879f2542868b936d69dd45e3fbc7",
+    "tools_dirty": true
+  }
+}

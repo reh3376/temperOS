@@ -1,0 +1,31 @@
+{
+  "ai_generated": false,
+  "brief": "PNG still from mid-process of saver feed-hex light.",
+  "bytes": 142672,
+  "created": "2026-12-13",
+  "file": "saver-feed-hex-light-still.png",
+  "item": "ART-9.1",
+  "method": "svg-export",
+  "review": {
+    "date": "2026-12-13",
+    "note": "Owner approved timed screen savers SS-01 to SS-04 on 2026-12-13.",
+    "state": "approved"
+  },
+  "schema": 1,
+  "seed": null,
+  "sha256": "f60b017b083613459539d64364e08026b1470e451f3ad283ec6c452aad0fe03d",
+  "size": {
+    "height": 1080,
+    "width": 1920
+  },
+  "step": "step-9-additions",
+  "third_party": [],
+  "tool": {
+    "commit": "770d2e0199ada791ff3b5a94b251994b3573e0de",
+    "name": "rsvg-convert",
+    "renderer": "rsvg-convert version 2.62.0",
+    "source": "saver-feed-hex-light-still.svg",
+    "source_sha256": "fba19f488cbda3e238314a6de8982d87a6ae7a07389464ec62a28f0a6fde72c4",
+    "tools_dirty": true
+  }
+}

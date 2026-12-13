@@ -1,0 +1,31 @@
+{
+  "ai_generated": false,
+  "brief": "PNG master of wallpaper blocks light, 5x4.",
+  "bytes": 79051,
+  "created": "2026-12-13",
+  "file": "wallpaper-blocks-light-5x4.png",
+  "item": "ART-9.4",
+  "method": "svg-export",
+  "review": {
+    "date": "2026-12-13",
+    "note": "Owner approved options WP-03 to WP-08 on 2026-12-13.",
+    "state": "approved"
+  },
+  "schema": 1,
+  "seed": null,
+  "sha256": "84d889b3bc6698c3683376ee1a80b2582305375fd3fe6eb40317faedc6998107",
+  "size": {
+    "height": 3072,
+    "width": 3840
+  },
+  "step": "step-9-additions",
+  "third_party": [],
+  "tool": {
+    "commit": "770d2e0199ada791ff3b5a94b251994b3573e0de",
+    "name": "rsvg-convert",
+    "renderer": "rsvg-convert version 2.62.0",
+    "source": "wallpaper-blocks-light-5x4.svg",
+    "source_sha256": "70762924400d9f7667d00d5c3d348e27bd140d2277925a751c909f1a5e0b600c",
+    "tools_dirty": true
+  }
+}

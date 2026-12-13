@@ -1,0 +1,35 @@
+{
+  "ai_generated": false,
+  "brief": "Option WP-05 wallpaper tanks, light, 16x9.",
+  "bytes": 7447,
+  "created": "2026-12-13",
+  "file": "wallpaper-tanks-light-16x9.svg",
+  "item": "ART-9.4",
+  "method": "script",
+  "review": {
+    "date": "2026-12-13",
+    "note": "Owner approved options WP-03 to WP-08 on 2026-12-13.",
+    "state": "approved"
+  },
+  "schema": 1,
+  "seed": null,
+  "sha256": "c6e76df00daea9d9a12d6233bc41773eb9edb354955dc72560a292914ba44fe1",
+  "size": {
+    "height": 2160.0,
+    "width": 3840.0
+  },
+  "step": "step-9-additions",
+  "third_party": [],
+  "tool": {
+    "commit": "770d2e0199ada791ff3b5a94b251994b3573e0de",
+    "name": "temperart.gen.wall2",
+    "params": {
+      "height": "2160",
+      "kind": "tanks",
+      "mode": "light",
+      "width": "3840"
+    },
+    "script_sha256": "70a97b1ac8a13ba15ed0709f41e0042f61a1f5ad1d6344b1505ac77b001c7e50",
+    "tools_dirty": true
+  }
+}

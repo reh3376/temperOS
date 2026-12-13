@@ -1,0 +1,31 @@
+{
+  "ai_generated": false,
+  "brief": "Sizes of generic application icon generic-calendar dark.",
+  "bytes": 2580,
+  "created": "2026-12-13",
+  "file": "appicon-generic-calendar-dark-128.png",
+  "item": "ART-9.3",
+  "method": "svg-export",
+  "review": {
+    "date": "2026-12-13",
+    "note": "Owner approved generic application icons AI-01 to AI-12 on 2026-12-13.",
+    "state": "approved"
+  },
+  "schema": 1,
+  "seed": null,
+  "sha256": "43af224215539e309f4b051e9163bf77bb26aff8a0ba5587dc606adca0406a76",
+  "size": {
+    "height": 128,
+    "width": 128
+  },
+  "step": "step-9-additions",
+  "third_party": [],
+  "tool": {
+    "commit": "770d2e0199ada791ff3b5a94b251994b3573e0de",
+    "name": "rsvg-convert",
+    "renderer": "rsvg-convert version 2.62.0",
+    "source": "appicon-generic-calendar-dark.svg",
+    "source_sha256": "fcac303596088aaf40c4d533625e97d1a4fd4e0e9f8df57ee53ac189dca8e4d5",
+    "tools_dirty": true
+  }
+}

@@ -1,0 +1,31 @@
+{
+  "ai_generated": false,
+  "brief": "PNG master of wallpaper timeline light, 5x4.",
+  "bytes": 282018,
+  "created": "2026-12-13",
+  "file": "wallpaper-timeline-light-5x4.png",
+  "item": "ART-9.4",
+  "method": "svg-export",
+  "review": {
+    "date": "2026-12-13",
+    "note": "Owner approved options WP-03 to WP-08 on 2026-12-13.",
+    "state": "approved"
+  },
+  "schema": 1,
+  "seed": null,
+  "sha256": "5fdc30c4dbd0ebb79319d09d1cdf999ae98ed3e27d9d9d648d28ad92298d00cb",
+  "size": {
+    "height": 3072,
+    "width": 3840
+  },
+  "step": "step-9-additions",
+  "third_party": [],
+  "tool": {
+    "commit": "770d2e0199ada791ff3b5a94b251994b3573e0de",
+    "name": "rsvg-convert",
+    "renderer": "rsvg-convert version 2.62.0",
+    "source": "wallpaper-timeline-light-5x4.svg",
+    "source_sha256": "11ecc4ee57f9b5473c903818984ee8cfcbfcc971d48ac6d1980b12c00a3a7179",
+    "tools_dirty": true
+  }
+}

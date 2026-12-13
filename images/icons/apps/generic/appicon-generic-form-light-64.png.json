@@ -1,0 +1,31 @@
+{
+  "ai_generated": false,
+  "brief": "Sizes of generic application icon generic-form light.",
+  "bytes": 1340,
+  "created": "2026-12-13",
+  "file": "appicon-generic-form-light-64.png",
+  "item": "ART-9.3",
+  "method": "svg-export",
+  "review": {
+    "date": "2026-12-13",
+    "note": "Owner approved generic application icons AI-01 to AI-12 on 2026-12-13.",
+    "state": "approved"
+  },
+  "schema": 1,
+  "seed": null,
+  "sha256": "07659c8b85dfb98be66a1aeb4b93fa58e2795e66e0c528466331fc46cb950386",
+  "size": {
+    "height": 64,
+    "width": 64
+  },
+  "step": "step-9-additions",
+  "third_party": [],
+  "tool": {
+    "commit": "770d2e0199ada791ff3b5a94b251994b3573e0de",
+    "name": "rsvg-convert",
+    "renderer": "rsvg-convert version 2.62.0",
+    "source": "appicon-generic-form-light.svg",
+    "source_sha256": "86be006aa861f1ec6e0cba008957b1330a3dad681c2942a823b9f0ac0acfca28",
+    "tools_dirty": true
+  }
+}

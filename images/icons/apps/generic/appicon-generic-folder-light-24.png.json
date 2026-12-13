@@ -1,0 +1,31 @@
+{
+  "ai_generated": false,
+  "brief": "Sizes of generic application icon generic-folder light.",
+  "bytes": 455,
+  "created": "2026-12-13",
+  "file": "appicon-generic-folder-light-24.png",
+  "item": "ART-9.3",
+  "method": "svg-export",
+  "review": {
+    "date": "2026-12-13",
+    "note": "Owner approved generic application icons AI-01 to AI-12 on 2026-12-13.",
+    "state": "approved"
+  },
+  "schema": 1,
+  "seed": null,
+  "sha256": "f50484c5e30bbf60bf9ced96109c98fd597f6fcf53b4ee597bf5a49243e7705a",
+  "size": {
+    "height": 24,
+    "width": 24
+  },
+  "step": "step-9-additions",
+  "third_party": [],
+  "tool": {
+    "commit": "770d2e0199ada791ff3b5a94b251994b3573e0de",
+    "name": "rsvg-convert",
+    "renderer": "rsvg-convert version 2.62.0",
+    "source": "appicon-generic-folder-light.svg",
+    "source_sha256": "6d4869d3e8f6ae93f4e108123d34397709d17611d9b44e56d4a50f3318faa2ae",
+    "tools_dirty": true
+  }
+}

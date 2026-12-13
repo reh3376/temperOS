@@ -1,0 +1,31 @@
+{
+  "ai_generated": false,
+  "brief": "PNG still from mid-process of saver filling light.",
+  "bytes": 121168,
+  "created": "2026-12-13",
+  "file": "saver-filling-light-still.png",
+  "item": "ART-9.1",
+  "method": "svg-export",
+  "review": {
+    "date": "2026-12-13",
+    "note": "Owner approved timed screen savers SS-01 to SS-04 on 2026-12-13.",
+    "state": "approved"
+  },
+  "schema": 1,
+  "seed": null,
+  "sha256": "7fd10a5fa1286edd1c5ae3ebda11b18742ea881a0139ec4762d03311c35468ef",
+  "size": {
+    "height": 1080,
+    "width": 1920
+  },
+  "step": "step-9-additions",
+  "third_party": [],
+  "tool": {
+    "commit": "770d2e0199ada791ff3b5a94b251994b3573e0de",
+    "name": "rsvg-convert",
+    "renderer": "rsvg-convert version 2.62.0",
+    "source": "saver-filling-light-still.svg",
+    "source_sha256": "254c8ff9b458a93483db8a5e89b1684e88b309ac7ffacc83e5198b4e6c681eb5",
+    "tools_dirty": true
+  }
+}

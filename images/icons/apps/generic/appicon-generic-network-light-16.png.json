@@ -1,0 +1,31 @@
+{
+  "ai_generated": false,
+  "brief": "Sizes of generic application icon generic-network light.",
+  "bytes": 464,
+  "created": "2026-12-13",
+  "file": "appicon-generic-network-light-16.png",
+  "item": "ART-9.3",
+  "method": "svg-export",
+  "review": {
+    "date": "2026-12-13",
+    "note": "Owner approved generic application icons AI-01 to AI-12 on 2026-12-13.",
+    "state": "approved"
+  },
+  "schema": 1,
+  "seed": null,
+  "sha256": "a3a948c58a4720033731fe08ea87c83c39e0f187b3093adf16b9bff2fb5a09f5",
+  "size": {
+    "height": 16,
+    "width": 16
+  },
+  "step": "step-9-additions",
+  "third_party": [],
+  "tool": {
+    "commit": "770d2e0199ada791ff3b5a94b251994b3573e0de",
+    "name": "rsvg-convert",
+    "renderer": "rsvg-convert version 2.62.0",
+    "source": "appicon-generic-network-light.svg",
+    "source_sha256": "e68baa3aa8803d685ba2042264a7b19c7bf9354a3ffac40f4103cbc5d37a9350",
+    "tools_dirty": true
+  }
+}

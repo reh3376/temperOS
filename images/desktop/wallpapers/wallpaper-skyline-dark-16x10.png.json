@@ -1,0 +1,31 @@
+{
+  "ai_generated": false,
+  "brief": "PNG master of wallpaper skyline dark, 16x10.",
+  "bytes": 112671,
+  "created": "2026-12-13",
+  "file": "wallpaper-skyline-dark-16x10.png",
+  "item": "ART-9.4",
+  "method": "svg-export",
+  "review": {
+    "date": "2026-12-13",
+    "note": "Owner approved options WP-03 to WP-08 on 2026-12-13.",
+    "state": "approved"
+  },
+  "schema": 1,
+  "seed": null,
+  "sha256": "a4b36e9c59258ff8cb3f36981340a4691b6c96f2d6b3edd9901fb0396bd7b50e",
+  "size": {
+    "height": 2400,
+    "width": 3840
+  },
+  "step": "step-9-additions",
+  "third_party": [],
+  "tool": {
+    "commit": "770d2e0199ada791ff3b5a94b251994b3573e0de",
+    "name": "rsvg-convert",
+    "renderer": "rsvg-convert version 2.62.0",
+    "source": "wallpaper-skyline-dark-16x10.svg",
+    "source_sha256": "6632c6c815d3069c3b3b3ea2f728d40ed7741642ee4c0030ce2e2ea74e160484",
+    "tools_dirty": true
+  }
+}

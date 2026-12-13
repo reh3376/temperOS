@@ -1,0 +1,31 @@
+{
+  "ai_generated": false,
+  "brief": "Sizes of generic application icon generic-settings light.",
+  "bytes": 448,
+  "created": "2026-12-13",
+  "file": "appicon-generic-settings-light-16.png",
+  "item": "ART-9.3",
+  "method": "svg-export",
+  "review": {
+    "date": "2026-12-13",
+    "note": "Owner approved generic application icons AI-01 to AI-12 on 2026-12-13.",
+    "state": "approved"
+  },
+  "schema": 1,
+  "seed": null,
+  "sha256": "b52e561a6ddcc8449a3af1dbeca1cb052383b1312604ecceaaf97e0f32683c95",
+  "size": {
+    "height": 16,
+    "width": 16
+  },
+  "step": "step-9-additions",
+  "third_party": [],
+  "tool": {
+    "commit": "770d2e0199ada791ff3b5a94b251994b3573e0de",
+    "name": "rsvg-convert",
+    "renderer": "rsvg-convert version 2.62.0",
+    "source": "appicon-generic-settings-light.svg",
+    "source_sha256": "832b4e2f337d94508b5d08a24f5b775d1daa842fbc327721b279a7c2cbd2a601",
+    "tools_dirty": true
+  }
+}

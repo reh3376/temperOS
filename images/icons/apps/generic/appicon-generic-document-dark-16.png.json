@@ -1,0 +1,31 @@
+{
+  "ai_generated": false,
+  "brief": "Sizes of generic application icon generic-document dark.",
+  "bytes": 369,
+  "created": "2026-12-13",
+  "file": "appicon-generic-document-dark-16.png",
+  "item": "ART-9.3",
+  "method": "svg-export",
+  "review": {
+    "date": "2026-12-13",
+    "note": "Owner approved generic application icons AI-01 to AI-12 on 2026-12-13.",
+    "state": "approved"
+  },
+  "schema": 1,
+  "seed": null,
+  "sha256": "9a1b693cf7a8794d5c4e4d7651b190f36cd4ae6e57e15eb054ef69d2b0aee1c5",
+  "size": {
+    "height": 16,
+    "width": 16
+  },
+  "step": "step-9-additions",
+  "third_party": [],
+  "tool": {
+    "commit": "770d2e0199ada791ff3b5a94b251994b3573e0de",
+    "name": "rsvg-convert",
+    "renderer": "rsvg-convert version 2.62.0",
+    "source": "appicon-generic-document-dark.svg",
+    "source_sha256": "5b1ebb912f8f30001b7a4d14239d7797d8889a992a1a766891a2b5a1fec92f85",
+    "tools_dirty": true
+  }
+}

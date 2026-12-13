@@ -1,0 +1,31 @@
+{
+  "ai_generated": false,
+  "brief": "Sizes of generic application icon generic-database dark.",
+  "bytes": 561,
+  "created": "2026-12-13",
+  "file": "appicon-generic-database-dark-16.png",
+  "item": "ART-9.3",
+  "method": "svg-export",
+  "review": {
+    "date": "2026-12-13",
+    "note": "Owner approved generic application icons AI-01 to AI-12 on 2026-12-13.",
+    "state": "approved"
+  },
+  "schema": 1,
+  "seed": null,
+  "sha256": "2f0fcd00a8ba10785837a6879e4852de77556e4528653f84f5c72e3bb5166e4f",
+  "size": {
+    "height": 16,
+    "width": 16
+  },
+  "step": "step-9-additions",
+  "third_party": [],
+  "tool": {
+    "commit": "770d2e0199ada791ff3b5a94b251994b3573e0de",
+    "name": "rsvg-convert",
+    "renderer": "rsvg-convert version 2.62.0",
+    "source": "appicon-generic-database-dark.svg",
+    "source_sha256": "60f2a4b5426ccc47648125e46bb918505d6f57ade25bbf774ed6c2af42bee659",
+    "tools_dirty": true
+  }
+}

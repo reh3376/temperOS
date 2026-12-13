@@ -1,0 +1,31 @@
+{
+  "ai_generated": false,
+  "brief": "Light mark exported as PNGs and an ICO.",
+  "bytes": 4085,
+  "created": "2026-12-13",
+  "file": "mark-light-256.png",
+  "item": "ART-2.1",
+  "method": "svg-export",
+  "review": {
+    "date": "2026-12-13",
+    "note": "Owner approved the mark and its exports on 2026-12-13.",
+    "state": "approved"
+  },
+  "schema": 1,
+  "seed": null,
+  "sha256": "6dbcf74c7dc1c4dbba9e1b7d5766baf812a9eb6edb349df731c320dd84b130eb",
+  "size": {
+    "height": 256,
+    "width": 256
+  },
+  "step": "step-2-identity",
+  "third_party": [],
+  "tool": {
+    "commit": "47d3bc49f696706361398a44a287fc63e0a4448e",
+    "name": "rsvg-convert",
+    "renderer": "rsvg-convert version 2.62.0",
+    "source": "mark-light.svg",
+    "source_sha256": "391cd8992923e26f942f1a0d71f35d4bd77eb4615763a2d2f9faae95183ab57b",
+    "tools_dirty": true
+  }
+}

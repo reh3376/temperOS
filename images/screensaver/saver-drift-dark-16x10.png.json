@@ -1,0 +1,31 @@
+{
+  "ai_generated": false,
+  "brief": "PNG of idle still drift dark 16x10.",
+  "bytes": 352575,
+  "created": "2026-12-13",
+  "file": "saver-drift-dark-16x10.png",
+  "item": "ART-8.1",
+  "method": "svg-export",
+  "review": {
+    "date": "2026-12-13",
+    "note": "Owner approved the idle stills on 2026-12-13.",
+    "state": "approved"
+  },
+  "schema": 1,
+  "seed": null,
+  "sha256": "003a9ff33ae8232675fbbc37cc3addc25d2603fc2e0b5fe88f7741ffc4093349",
+  "size": {
+    "height": 2400,
+    "width": 3840
+  },
+  "step": "step-8-screensaver",
+  "third_party": [],
+  "tool": {
+    "commit": "47d3bc49f696706361398a44a287fc63e0a4448e",
+    "name": "rsvg-convert",
+    "renderer": "rsvg-convert version 2.62.0",
+    "source": "saver-drift-dark-16x10.svg",
+    "source_sha256": "9cf63de9e656213acb93b8fca3c04750b4f2311218280ceb0894dbda4334ee3a",
+    "tools_dirty": true
+  }
+}

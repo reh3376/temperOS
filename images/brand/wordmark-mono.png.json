@@ -1,0 +1,31 @@
+{
+  "ai_generated": false,
+  "brief": "PNG of wordmark-mono at 1200 px wide, true aspect.",
+  "bytes": 18684,
+  "created": "2026-12-13",
+  "file": "wordmark-mono.png",
+  "item": "ART-2.3",
+  "method": "svg-export",
+  "review": {
+    "date": "2026-12-13",
+    "note": "Owner approved the wordmark and lockups on 2026-12-13.",
+    "state": "approved"
+  },
+  "schema": 1,
+  "seed": null,
+  "sha256": "3a1e1de14965797196d8225c949e2c921ace2d3045e2ec9713059bbcba2fc0de",
+  "size": {
+    "height": 253,
+    "width": 1200
+  },
+  "step": "step-2-identity",
+  "third_party": [],
+  "tool": {
+    "commit": "47d3bc49f696706361398a44a287fc63e0a4448e",
+    "name": "rsvg-convert",
+    "renderer": "rsvg-convert version 2.62.0",
+    "source": "wordmark-mono.svg",
+    "source_sha256": "001b8cc0c5508157849ece694df4c5b789b6823fa5b19ff5694ea02d547e6b1f",
+    "tools_dirty": true
+  }
+}

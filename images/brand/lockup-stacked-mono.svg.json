@@ -1,0 +1,38 @@
+{
+  "ai_generated": false,
+  "brief": "Lockup, stacked, one colour, set as outlines, no tile.",
+  "bytes": 6579,
+  "created": "2026-12-13",
+  "file": "lockup-stacked-mono.svg",
+  "item": "ART-2.3",
+  "method": "script",
+  "review": {
+    "date": "2026-12-13",
+    "note": "Owner approved the wordmark and lockups on 2026-12-13.",
+    "state": "approved"
+  },
+  "schema": 1,
+  "seed": null,
+  "sha256": "778e3a43e051136fb1111a4b512708a152c2e5c5a549d86be675a1109e847e2f",
+  "size": {
+    "height": 265.11,
+    "width": 406.65
+  },
+  "step": "step-2-identity",
+  "third_party": [
+    {
+      "licence": "SIL Open Font License 1.1, copy kept in images/tools/fonts/inter/LICENSE.txt",
+      "what": "Inter 4.1, SemiBold, by The Inter Project Authors, set as outlines (github.com/rsms/inter, release v4.1)"
+    }
+  ],
+  "tool": {
+    "commit": "47d3bc49f696706361398a44a287fc63e0a4448e",
+    "name": "temperart.gen.wordmark",
+    "params": {
+      "kind": "stacked",
+      "mode": "mono"
+    },
+    "script_sha256": "b8110fd0f96dc4a45f38f8c01fddfa18bc4f8385cb9f8392066e0da984b66f76",
+    "tools_dirty": true
+  }
+}

@@ -1,0 +1,31 @@
+{
+  "ai_generated": false,
+  "brief": "PNG of kiosk waiting screen light 5x4.",
+  "bytes": 320999,
+  "created": "2026-12-13",
+  "file": "waiting-light-5x4.png",
+  "item": "ART-5.2",
+  "method": "svg-export",
+  "review": {
+    "date": "2026-12-13",
+    "note": "Owner approved kiosk idle and waiting screens on 2026-12-13.",
+    "state": "approved"
+  },
+  "schema": 1,
+  "seed": null,
+  "sha256": "6a4fdd613aa9cc291a4cd26fa07fe800da244838e9b5cc06d076b1c71c63120e",
+  "size": {
+    "height": 3072,
+    "width": 3840
+  },
+  "step": "step-5-kiosk",
+  "third_party": [],
+  "tool": {
+    "commit": "47d3bc49f696706361398a44a287fc63e0a4448e",
+    "name": "rsvg-convert",
+    "renderer": "rsvg-convert version 2.62.0",
+    "source": "waiting-light-5x4.svg",
+    "source_sha256": "9076e72986437c65e8a1e96c9f27cfd7fca039c065c36f264376ba81ae257e5c",
+    "tools_dirty": true
+  }
+}

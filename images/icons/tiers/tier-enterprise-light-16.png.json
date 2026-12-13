@@ -1,0 +1,31 @@
+{
+  "ai_generated": false,
+  "brief": "Exports of icon tier-enterprise light at 16 to 512 px.",
+  "bytes": 405,
+  "created": "2026-12-13",
+  "file": "tier-enterprise-light-16.png",
+  "item": "ART-6.5",
+  "method": "svg-export",
+  "review": {
+    "date": "2026-12-13",
+    "note": "Owner approved the icons on 2026-12-13.",
+    "state": "approved"
+  },
+  "schema": 1,
+  "seed": null,
+  "sha256": "97e3216b0765f72165a5338740e07a770b2799932ad24c493f4336d26282d0f7",
+  "size": {
+    "height": 16,
+    "width": 16
+  },
+  "step": "step-6-icons",
+  "third_party": [],
+  "tool": {
+    "commit": "47d3bc49f696706361398a44a287fc63e0a4448e",
+    "name": "rsvg-convert",
+    "renderer": "rsvg-convert version 2.62.0",
+    "source": "tier-enterprise-light.svg",
+    "source_sha256": "e6aaadf8e8b2f8c3672d381f5187163221a32b63eb8de0d9f0b07569d0842fb5",
+    "tools_dirty": true
+  }
+}

@@ -1,0 +1,32 @@
+{
+  "ai_generated": false,
+  "brief": "Platform-state glyph time-locked, single colour, 24-unit grid; state shown by shape.",
+  "bytes": 317,
+  "created": "2026-12-13",
+  "file": "time-locked.svg",
+  "item": "ART-5.3",
+  "method": "script",
+  "review": {
+    "date": "2026-12-13",
+    "note": "Owner approved the 18 platform-state glyphs on 2026-12-13. Durability and link groups: 24 px minimum.",
+    "state": "approved"
+  },
+  "schema": 1,
+  "seed": null,
+  "sha256": "fc78138866f58d88879c9b22bc6cac53add024b96a4801cc26cd736bb90f48cd",
+  "size": {
+    "height": 24.0,
+    "width": 24.0
+  },
+  "step": "step-5-glyphs",
+  "third_party": [],
+  "tool": {
+    "commit": "47d3bc49f696706361398a44a287fc63e0a4448e",
+    "name": "temperart.gen.glyphs",
+    "params": {
+      "name": "time-locked"
+    },
+    "script_sha256": "256fbbfba5551f7464c8c313ff3bcf0eea6573861f801383eb1411e3572c1258",
+    "tools_dirty": true
+  }
+}

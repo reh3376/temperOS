@@ -1,0 +1,31 @@
+{
+  "ai_generated": false,
+  "brief": "Favicon exports: ICO at 16, 32 and 48, and PNGs at 192 and 512.",
+  "bytes": 3102,
+  "created": "2026-12-13",
+  "file": "favicon.ico",
+  "item": "ART-7.1",
+  "method": "svg-export",
+  "review": {
+    "date": "2026-12-13",
+    "note": "Owner approved the web art and tagline on 2026-12-13.",
+    "state": "approved"
+  },
+  "schema": 1,
+  "seed": null,
+  "sha256": "aecfcf0d11a02c94b07d030121a1464f7f335a36619b662ff244831f502cb192",
+  "size": {
+    "height": 48,
+    "width": 48
+  },
+  "step": "step-7-web",
+  "third_party": [],
+  "tool": {
+    "commit": "47d3bc49f696706361398a44a287fc63e0a4448e",
+    "name": "pillow-ico",
+    "renderer": "rsvg-convert version 2.62.0",
+    "source": "favicon.svg",
+    "source_sha256": "ec4f1fc182756c25f55d02bab8e591b5acc6eb62c12ef8baa7aac12d31ce223c",
+    "tools_dirty": true
+  }
+}

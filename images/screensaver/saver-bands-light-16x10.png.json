@@ -1,0 +1,31 @@
+{
+  "ai_generated": false,
+  "brief": "PNG of idle still bands light 16x10.",
+  "bytes": 266188,
+  "created": "2026-12-13",
+  "file": "saver-bands-light-16x10.png",
+  "item": "ART-8.1",
+  "method": "svg-export",
+  "review": {
+    "date": "2026-12-13",
+    "note": "Owner approved the idle stills on 2026-12-13.",
+    "state": "approved"
+  },
+  "schema": 1,
+  "seed": null,
+  "sha256": "c481e37effe374217a808182e7f9a2cf83e12a2a6a0a31c1572d803aec2500f3",
+  "size": {
+    "height": 2400,
+    "width": 3840
+  },
+  "step": "step-8-screensaver",
+  "third_party": [],
+  "tool": {
+    "commit": "47d3bc49f696706361398a44a287fc63e0a4448e",
+    "name": "rsvg-convert",
+    "renderer": "rsvg-convert version 2.62.0",
+    "source": "saver-bands-light-16x10.svg",
+    "source_sha256": "2a58a081dd8bf7d8f882c3da56435760941a6d84f0e202ed22f5e5519db7979b",
+    "tools_dirty": true
+  }
+}

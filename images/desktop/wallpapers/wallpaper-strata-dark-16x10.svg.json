@@ -1,0 +1,35 @@
+{
+  "ai_generated": false,
+  "brief": "Wallpaper strata, dark variant, 16x10 at 3840 by 2400.",
+  "bytes": 563,
+  "created": "2026-12-13",
+  "file": "wallpaper-strata-dark-16x10.svg",
+  "item": "ART-4.1",
+  "method": "script",
+  "review": {
+    "date": "2026-12-13",
+    "note": "Owner approved steel and strata wallpapers on 2026-12-13.",
+    "state": "approved"
+  },
+  "schema": 1,
+  "seed": null,
+  "sha256": "c2319d63773148aef9933ba914dcdacff3406fa3893417ab21b11b1e609f4479",
+  "size": {
+    "height": 2400.0,
+    "width": 3840.0
+  },
+  "step": "step-4-desktop",
+  "third_party": [],
+  "tool": {
+    "commit": "47d3bc49f696706361398a44a287fc63e0a4448e",
+    "name": "temperart.gen.wall",
+    "params": {
+      "height": "2400",
+      "kind": "strata",
+      "mode": "dark",
+      "width": "3840"
+    },
+    "script_sha256": "0e6222c2f0faa1df0b9a66cf6cc11b0767ecf7939c818f91b69f42bf4ea450f6",
+    "tools_dirty": true
+  }
+}

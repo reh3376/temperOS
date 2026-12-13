@@ -1,0 +1,31 @@
+{
+  "ai_generated": false,
+  "brief": "Exports of glyph dur-line at 16, 24 and 32 px plus symbolic SVG.",
+  "bytes": 319,
+  "created": "2026-12-13",
+  "file": "dur-line-24.png",
+  "item": "ART-5.3",
+  "method": "svg-export",
+  "review": {
+    "date": "2026-12-13",
+    "note": "Owner approved the 18 platform-state glyphs on 2026-12-13. Durability and link groups: 24 px minimum.",
+    "state": "approved"
+  },
+  "schema": 1,
+  "seed": null,
+  "sha256": "cf5deff1b862611a5df3c07cfe132d2718cdd4974888b2b5013f9bd514545619",
+  "size": {
+    "height": 24,
+    "width": 24
+  },
+  "step": "step-5-glyphs",
+  "third_party": [],
+  "tool": {
+    "commit": "47d3bc49f696706361398a44a287fc63e0a4448e",
+    "name": "rsvg-convert",
+    "renderer": "rsvg-convert version 2.62.0",
+    "source": "dur-line.svg",
+    "source_sha256": "798ca4c63c705f5b0486f5df8df365cf7ff4d2604108fbbd975501ab0ce4c745",
+    "tools_dirty": true
+  }
+}

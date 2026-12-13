@@ -1,0 +1,31 @@
+{
+  "ai_generated": false,
+  "brief": "Exports of glyph link-cut-off at 16, 24 and 32 px plus symbolic SVG.",
+  "bytes": 722,
+  "created": "2026-12-13",
+  "file": "link-cut-off-32.png",
+  "item": "ART-5.3",
+  "method": "svg-export",
+  "review": {
+    "date": "2026-12-13",
+    "note": "Owner approved the 18 platform-state glyphs on 2026-12-13. Durability and link groups: 24 px minimum.",
+    "state": "approved"
+  },
+  "schema": 1,
+  "seed": null,
+  "sha256": "a11ce78f87a295a3ddeab7300319df26cabe7434235d9b2b53110eda1f1e7980",
+  "size": {
+    "height": 32,
+    "width": 32
+  },
+  "step": "step-5-glyphs",
+  "third_party": [],
+  "tool": {
+    "commit": "47d3bc49f696706361398a44a287fc63e0a4448e",
+    "name": "rsvg-convert",
+    "renderer": "rsvg-convert version 2.62.0",
+    "source": "link-cut-off.svg",
+    "source_sha256": "431bbb136446b7615ae56096db13ac2900db86004eef58bd650d3a4f6a17a3c9",
+    "tools_dirty": true
+  }
+}

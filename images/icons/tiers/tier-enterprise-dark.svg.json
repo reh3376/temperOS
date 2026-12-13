@@ -1,0 +1,33 @@
+{
+  "ai_generated": false,
+  "brief": "Icon tier-enterprise, dark colours, outline style with one accent detail.",
+  "bytes": 555,
+  "created": "2026-12-13",
+  "file": "tier-enterprise-dark.svg",
+  "item": "ART-6.2",
+  "method": "script",
+  "review": {
+    "date": "2026-12-13",
+    "note": "Owner approved the icons on 2026-12-13.",
+    "state": "approved"
+  },
+  "schema": 1,
+  "seed": null,
+  "sha256": "8e236c65cf6c76cd80207327ae21932b858e898bfd9115b3b3c42cd513453b0b",
+  "size": {
+    "height": 24.0,
+    "width": 24.0
+  },
+  "step": "step-6-icons",
+  "third_party": [],
+  "tool": {
+    "commit": "47d3bc49f696706361398a44a287fc63e0a4448e",
+    "name": "temperart.gen.icons",
+    "params": {
+      "mode": "dark",
+      "name": "tier-enterprise"
+    },
+    "script_sha256": "ff1a30a595ff72ebd5e0c62a8de7c7c7494cbbde52c124877d7845684f8e56f4",
+    "tools_dirty": true
+  }
+}

@@ -1,0 +1,35 @@
+{
+  "ai_generated": false,
+  "brief": "Kiosk waiting screen, light, 16x9: very quiet field with a faint mark, no text, no motion.",
+  "bytes": 745,
+  "created": "2026-12-13",
+  "file": "waiting-light-16x9.svg",
+  "item": "ART-5.2",
+  "method": "script",
+  "review": {
+    "date": "2026-12-13",
+    "note": "Owner approved kiosk idle and waiting screens on 2026-12-13.",
+    "state": "approved"
+  },
+  "schema": 1,
+  "seed": null,
+  "sha256": "7fd99123d2d5c125157d2fc79166976b83ddfe49df698b1c58b7664d0f5ef3e3",
+  "size": {
+    "height": 2160.0,
+    "width": 3840.0
+  },
+  "step": "step-5-kiosk",
+  "third_party": [],
+  "tool": {
+    "commit": "47d3bc49f696706361398a44a287fc63e0a4448e",
+    "name": "temperart.gen.kiosk",
+    "params": {
+      "height": "2160",
+      "kind": "waiting",
+      "mode": "light",
+      "width": "3840"
+    },
+    "script_sha256": "ddb940c1d7134e1db3d47ea7a5bec8140035469a13320cee23448b60dc730d34",
+    "tools_dirty": true
+  }
+}

@@ -1,0 +1,31 @@
+{
+  "ai_generated": false,
+  "brief": "Exports of icon tier-cell-server dark at 16 to 512 px.",
+  "bytes": 5867,
+  "created": "2026-12-13",
+  "file": "tier-cell-server-dark-256.png",
+  "item": "ART-6.5",
+  "method": "svg-export",
+  "review": {
+    "date": "2026-12-13",
+    "note": "Owner approved the icons on 2026-12-13.",
+    "state": "approved"
+  },
+  "schema": 1,
+  "seed": null,
+  "sha256": "c3d36f4fafef6167f251722f2ba09b11b1b9d39ef479ad834e268ce396fd6191",
+  "size": {
+    "height": 256,
+    "width": 256
+  },
+  "step": "step-6-icons",
+  "third_party": [],
+  "tool": {
+    "commit": "47d3bc49f696706361398a44a287fc63e0a4448e",
+    "name": "rsvg-convert",
+    "renderer": "rsvg-convert version 2.62.0",
+    "source": "tier-cell-server-dark.svg",
+    "source_sha256": "a356b623550ae8112ce9056d3d077371453e34984b782645bcdfb490ae1ec802",
+    "tools_dirty": true
+  }
+}

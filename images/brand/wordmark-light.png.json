@@ -1,0 +1,31 @@
+{
+  "ai_generated": false,
+  "brief": "PNG of wordmark-light at 1200 px wide, true aspect.",
+  "bytes": 28379,
+  "created": "2026-12-13",
+  "file": "wordmark-light.png",
+  "item": "ART-2.3",
+  "method": "svg-export",
+  "review": {
+    "date": "2026-12-13",
+    "note": "Owner approved the wordmark and lockups on 2026-12-13.",
+    "state": "approved"
+  },
+  "schema": 1,
+  "seed": null,
+  "sha256": "75dcf6d5f9fc532e5c82f362280a846adc99d92346c3149d457558e0f6cd5196",
+  "size": {
+    "height": 253,
+    "width": 1200
+  },
+  "step": "step-2-identity",
+  "third_party": [],
+  "tool": {
+    "commit": "47d3bc49f696706361398a44a287fc63e0a4448e",
+    "name": "rsvg-convert",
+    "renderer": "rsvg-convert version 2.62.0",
+    "source": "wordmark-light.svg",
+    "source_sha256": "d2a60ba54fe085b118a131077407b6b672c6a575e598a5afa2493b0fede4bb95",
+    "tools_dirty": true
+  }
+}

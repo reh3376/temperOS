@@ -1,0 +1,31 @@
+{
+  "ai_generated": false,
+  "brief": "Exports of glyph gov-refused at 16, 24 and 32 px plus symbolic SVG.",
+  "bytes": 1076,
+  "created": "2026-12-13",
+  "file": "gov-refused-32.png",
+  "item": "ART-5.3",
+  "method": "svg-export",
+  "review": {
+    "date": "2026-12-13",
+    "note": "Owner approved the 18 platform-state glyphs on 2026-12-13. Durability and link groups: 24 px minimum.",
+    "state": "approved"
+  },
+  "schema": 1,
+  "seed": null,
+  "sha256": "922d0b40f66a03a0c0664da06aeab3df2d5f9a37157bd863c4d0f65611968529",
+  "size": {
+    "height": 32,
+    "width": 32
+  },
+  "step": "step-5-glyphs",
+  "third_party": [],
+  "tool": {
+    "commit": "47d3bc49f696706361398a44a287fc63e0a4448e",
+    "name": "rsvg-convert",
+    "renderer": "rsvg-convert version 2.62.0",
+    "source": "gov-refused.svg",
+    "source_sha256": "f9fc7c7069dc129db7f217b47b9608573858c6e3b460ca8d1f0ab8fb344c1c76",
+    "tools_dirty": true
+  }
+}

@@ -1,0 +1,33 @@
+{
+  "ai_generated": false,
+  "brief": "Icon tier-plant-cluster, light colours, outline style with one accent detail.",
+  "bytes": 667,
+  "created": "2026-12-13",
+  "file": "tier-plant-cluster-light.svg",
+  "item": "ART-6.2",
+  "method": "script",
+  "review": {
+    "date": "2026-12-13",
+    "note": "Owner approved the icons on 2026-12-13.",
+    "state": "approved"
+  },
+  "schema": 1,
+  "seed": null,
+  "sha256": "60cdb24ba9c0e036b2977d584773a421b1c6e5e592e184de05d4b9423c109ea4",
+  "size": {
+    "height": 24.0,
+    "width": 24.0
+  },
+  "step": "step-6-icons",
+  "third_party": [],
+  "tool": {
+    "commit": "47d3bc49f696706361398a44a287fc63e0a4448e",
+    "name": "temperart.gen.icons",
+    "params": {
+      "mode": "light",
+      "name": "tier-plant-cluster"
+    },
+    "script_sha256": "ff1a30a595ff72ebd5e0c62a8de7c7c7494cbbde52c124877d7845684f8e56f4",
+    "tools_dirty": true
+  }
+}

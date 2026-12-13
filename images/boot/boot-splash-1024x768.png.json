@@ -1,0 +1,31 @@
+{
+  "ai_generated": false,
+  "brief": "Boot splash PNG master at 1024x768.",
+  "bytes": 5778,
+  "created": "2026-12-13",
+  "file": "boot-splash-1024x768.png",
+  "item": "ART-3.1",
+  "method": "svg-export",
+  "review": {
+    "date": "2026-12-13",
+    "note": "Owner approved the boot splash on 2026-12-13.",
+    "state": "approved"
+  },
+  "schema": 1,
+  "seed": null,
+  "sha256": "7fb1e111d61b75d8307ed57c3c7d7eac8a1a44588886b083d47f8bbf5efeade6",
+  "size": {
+    "height": 768,
+    "width": 1024
+  },
+  "step": "step-3-boot",
+  "third_party": [],
+  "tool": {
+    "commit": "47d3bc49f696706361398a44a287fc63e0a4448e",
+    "name": "rsvg-convert",
+    "renderer": "rsvg-convert version 2.62.0",
+    "source": "boot-splash-1024x768.svg",
+    "source_sha256": "9caac63f27877b1be9df50eadd2881a6cb39c33c35e53134be98670f2d56dbd1",
+    "tools_dirty": true
+  }
+}

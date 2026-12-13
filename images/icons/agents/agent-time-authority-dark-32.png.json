@@ -1,0 +1,31 @@
+{
+  "ai_generated": false,
+  "brief": "Exports of icon agent-time-authority dark at 16 to 512 px.",
+  "bytes": 1054,
+  "created": "2026-12-13",
+  "file": "agent-time-authority-dark-32.png",
+  "item": "ART-6.5",
+  "method": "svg-export",
+  "review": {
+    "date": "2026-12-13",
+    "note": "Owner approved the icons on 2026-12-13.",
+    "state": "approved"
+  },
+  "schema": 1,
+  "seed": null,
+  "sha256": "bc824570a150961e72eb3882c6213d189a55ca5de7e479927caac13eab09b946",
+  "size": {
+    "height": 32,
+    "width": 32
+  },
+  "step": "step-6-icons",
+  "third_party": [],
+  "tool": {
+    "commit": "47d3bc49f696706361398a44a287fc63e0a4448e",
+    "name": "rsvg-convert",
+    "renderer": "rsvg-convert version 2.62.0",
+    "source": "agent-time-authority-dark.svg",
+    "source_sha256": "3c217a11bd27ec2382dce0432f3affa298f63073773f6fa57cce89cafb5428dc",
+    "tools_dirty": true
+  }
+}

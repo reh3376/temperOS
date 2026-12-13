@@ -1,0 +1,31 @@
+{
+  "ai_generated": false,
+  "brief": "Exports of icon agent-time-authority light at 16 to 512 px.",
+  "bytes": 19228,
+  "created": "2026-12-13",
+  "file": "agent-time-authority-light-512.png",
+  "item": "ART-6.5",
+  "method": "svg-export",
+  "review": {
+    "date": "2026-12-13",
+    "note": "Owner approved the icons on 2026-12-13.",
+    "state": "approved"
+  },
+  "schema": 1,
+  "seed": null,
+  "sha256": "accab89c8349a8fc1472716bef5cb5cb0ec27b900c7c84fc2e8805218c9b6d14",
+  "size": {
+    "height": 512,
+    "width": 512
+  },
+  "step": "step-6-icons",
+  "third_party": [],
+  "tool": {
+    "commit": "47d3bc49f696706361398a44a287fc63e0a4448e",
+    "name": "rsvg-convert",
+    "renderer": "rsvg-convert version 2.62.0",
+    "source": "agent-time-authority-light.svg",
+    "source_sha256": "7bcfa7f6c7677b2e81b0f3fa9592601340a2754894e1427231aa4633e4bec3f6",
+    "tools_dirty": true
+  }
+}

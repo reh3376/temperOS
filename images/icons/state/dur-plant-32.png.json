@@ -1,0 +1,31 @@
+{
+  "ai_generated": false,
+  "brief": "Exports of glyph dur-plant at 16, 24 and 32 px plus symbolic SVG.",
+  "bytes": 412,
+  "created": "2026-12-13",
+  "file": "dur-plant-32.png",
+  "item": "ART-5.3",
+  "method": "svg-export",
+  "review": {
+    "date": "2026-12-13",
+    "note": "Owner approved the 18 platform-state glyphs on 2026-12-13. Durability and link groups: 24 px minimum.",
+    "state": "approved"
+  },
+  "schema": 1,
+  "seed": null,
+  "sha256": "65b4d1e040c11ab2c4718583bbbcff3dccf0b7b34d1f4c9d5f465a7fa8a794bd",
+  "size": {
+    "height": 32,
+    "width": 32
+  },
+  "step": "step-5-glyphs",
+  "third_party": [],
+  "tool": {
+    "commit": "47d3bc49f696706361398a44a287fc63e0a4448e",
+    "name": "rsvg-convert",
+    "renderer": "rsvg-convert version 2.62.0",
+    "source": "dur-plant.svg",
+    "source_sha256": "3bed6ef33de0e79d378d066bc33fa115497fecff22eed394b2da263975a81c5e",
+    "tools_dirty": true
+  }
+}

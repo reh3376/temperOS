@@ -1,0 +1,33 @@
+{
+  "ai_generated": false,
+  "brief": "Icon tier-edge-gateway, dark colours, outline style with one accent detail.",
+  "bytes": 476,
+  "created": "2026-12-13",
+  "file": "tier-edge-gateway-dark.svg",
+  "item": "ART-6.2",
+  "method": "script",
+  "review": {
+    "date": "2026-12-13",
+    "note": "Owner approved the icons on 2026-12-13.",
+    "state": "approved"
+  },
+  "schema": 1,
+  "seed": null,
+  "sha256": "b04ee4ece4a3612bbb064b7964b3642ddb4c9f3cbaf7749a1a41037d40124926",
+  "size": {
+    "height": 24.0,
+    "width": 24.0
+  },
+  "step": "step-6-icons",
+  "third_party": [],
+  "tool": {
+    "commit": "47d3bc49f696706361398a44a287fc63e0a4448e",
+    "name": "temperart.gen.icons",
+    "params": {
+      "mode": "dark",
+      "name": "tier-edge-gateway"
+    },
+    "script_sha256": "ff1a30a595ff72ebd5e0c62a8de7c7c7494cbbde52c124877d7845684f8e56f4",
+    "tools_dirty": true
+  }
+}

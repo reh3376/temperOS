@@ -1,0 +1,35 @@
+{
+  "ai_generated": false,
+  "brief": "Kiosk idle screen, light, 16x10: very quiet field with a faint mark, no text, no motion.",
+  "bytes": 649,
+  "created": "2026-12-13",
+  "file": "idle-light-16x10.svg",
+  "item": "ART-5.1",
+  "method": "script",
+  "review": {
+    "date": "2026-12-13",
+    "note": "Owner approved kiosk idle and waiting screens on 2026-12-13.",
+    "state": "approved"
+  },
+  "schema": 1,
+  "seed": null,
+  "sha256": "4883803c4b4a251d562aed6a8e84461ccb11a35a8f1f7fff81fe9aa3dbf4f855",
+  "size": {
+    "height": 2400.0,
+    "width": 3840.0
+  },
+  "step": "step-5-kiosk",
+  "third_party": [],
+  "tool": {
+    "commit": "47d3bc49f696706361398a44a287fc63e0a4448e",
+    "name": "temperart.gen.kiosk",
+    "params": {
+      "height": "2400",
+      "kind": "idle",
+      "mode": "light",
+      "width": "3840"
+    },
+    "script_sha256": "ddb940c1d7134e1db3d47ea7a5bec8140035469a13320cee23448b60dc730d34",
+    "tools_dirty": true
+  }
+}

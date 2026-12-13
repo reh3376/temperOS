@@ -1,0 +1,31 @@
+{
+  "ai_generated": false,
+  "brief": "Exports of icon tier-operator-station dark at 16 to 512 px.",
+  "bytes": 3620,
+  "created": "2026-12-13",
+  "file": "tier-operator-station-dark-256.png",
+  "item": "ART-6.5",
+  "method": "svg-export",
+  "review": {
+    "date": "2026-12-13",
+    "note": "Owner approved the icons on 2026-12-13.",
+    "state": "approved"
+  },
+  "schema": 1,
+  "seed": null,
+  "sha256": "22b4a9bdcc169b9be39b1b28488dbb877b7bb7447b0eb01f9177d1dec7c745fb",
+  "size": {
+    "height": 256,
+    "width": 256
+  },
+  "step": "step-6-icons",
+  "third_party": [],
+  "tool": {
+    "commit": "47d3bc49f696706361398a44a287fc63e0a4448e",
+    "name": "rsvg-convert",
+    "renderer": "rsvg-convert version 2.62.0",
+    "source": "tier-operator-station-dark.svg",
+    "source_sha256": "c2dd9b7b9e14f8548fce8895b8b57801f8ea5eb5ef33b43a17f84152e1572a35",
+    "tools_dirty": true
+  }
+}

@@ -1,0 +1,31 @@
+{
+  "ai_generated": false,
+  "brief": "PNG of idle still rings light 5x4.",
+  "bytes": 710217,
+  "created": "2026-12-13",
+  "file": "saver-rings-light-5x4.png",
+  "item": "ART-8.1",
+  "method": "svg-export",
+  "review": {
+    "date": "2026-12-13",
+    "note": "Owner approved the idle stills on 2026-12-13.",
+    "state": "approved"
+  },
+  "schema": 1,
+  "seed": null,
+  "sha256": "1f6a528cdb16c75fa11664aef41797c708cfd699d458ceba962691117e2ea299",
+  "size": {
+    "height": 3072,
+    "width": 3840
+  },
+  "step": "step-8-screensaver",
+  "third_party": [],
+  "tool": {
+    "commit": "47d3bc49f696706361398a44a287fc63e0a4448e",
+    "name": "rsvg-convert",
+    "renderer": "rsvg-convert version 2.62.0",
+    "source": "saver-rings-light-5x4.svg",
+    "source_sha256": "951aaa4e83fa94d52b2f52a44f05885a490183e445b5ba4f6ef2398f42b4d1dc",
+    "tools_dirty": true
+  }
+}

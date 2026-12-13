@@ -1,0 +1,31 @@
+{
+  "ai_generated": false,
+  "brief": "Exports of icon tier-edge-gateway dark at 16 to 512 px.",
+  "bytes": 1408,
+  "created": "2026-12-13",
+  "file": "tier-edge-gateway-dark-64.png",
+  "item": "ART-6.5",
+  "method": "svg-export",
+  "review": {
+    "date": "2026-12-13",
+    "note": "Owner approved the icons on 2026-12-13.",
+    "state": "approved"
+  },
+  "schema": 1,
+  "seed": null,
+  "sha256": "5eb215c945b7f80a88545b954d73ed70630a94fd03077b18091074eea04eb43e",
+  "size": {
+    "height": 64,
+    "width": 64
+  },
+  "step": "step-6-icons",
+  "third_party": [],
+  "tool": {
+    "commit": "47d3bc49f696706361398a44a287fc63e0a4448e",
+    "name": "rsvg-convert",
+    "renderer": "rsvg-convert version 2.62.0",
+    "source": "tier-edge-gateway-dark.svg",
+    "source_sha256": "b04ee4ece4a3612bbb064b7964b3642ddb4c9f3cbaf7749a1a41037d40124926",
+    "tools_dirty": true
+  }
+}

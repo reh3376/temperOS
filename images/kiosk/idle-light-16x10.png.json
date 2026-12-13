@@ -1,0 +1,31 @@
+{
+  "ai_generated": false,
+  "brief": "PNG of kiosk idle screen light 16x10.",
+  "bytes": 268047,
+  "created": "2026-12-13",
+  "file": "idle-light-16x10.png",
+  "item": "ART-5.1",
+  "method": "svg-export",
+  "review": {
+    "date": "2026-12-13",
+    "note": "Owner approved kiosk idle and waiting screens on 2026-12-13.",
+    "state": "approved"
+  },
+  "schema": 1,
+  "seed": null,
+  "sha256": "39f063032c5375afd5fa204ecf42f01046f9b7dfdaef8d18e0f4fd70079cc74a",
+  "size": {
+    "height": 2400,
+    "width": 3840
+  },
+  "step": "step-5-kiosk",
+  "third_party": [],
+  "tool": {
+    "commit": "47d3bc49f696706361398a44a287fc63e0a4448e",
+    "name": "rsvg-convert",
+    "renderer": "rsvg-convert version 2.62.0",
+    "source": "idle-light-16x10.svg",
+    "source_sha256": "4883803c4b4a251d562aed6a8e84461ccb11a35a8f1f7fff81fe9aa3dbf4f855",
+    "tools_dirty": true
+  }
+}

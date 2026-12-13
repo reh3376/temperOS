@@ -1,0 +1,31 @@
+{
+  "ai_generated": false,
+  "brief": "Exports of glyph upd-pending at 16, 24 and 32 px plus symbolic SVG.",
+  "bytes": 521,
+  "created": "2026-12-13",
+  "file": "upd-pending-symbolic.svg",
+  "item": "ART-5.3",
+  "method": "svg-export",
+  "review": {
+    "date": "2026-12-13",
+    "note": "Owner approved the 18 platform-state glyphs on 2026-12-13. Durability and link groups: 24 px minimum.",
+    "state": "approved"
+  },
+  "schema": 1,
+  "seed": null,
+  "sha256": "b733450b7e41d3974d5f5ccdea02fdf8d4f4b07a77e7834468a86f4444484236",
+  "size": {
+    "height": 24.0,
+    "width": 24.0
+  },
+  "step": "step-5-glyphs",
+  "third_party": [],
+  "tool": {
+    "commit": "47d3bc49f696706361398a44a287fc63e0a4448e",
+    "name": "symbolic-svg",
+    "renderer": "rsvg-convert version 2.62.0",
+    "source": "upd-pending.svg",
+    "source_sha256": "b1d5a017e09f1b87801fc84e9c08326e9fa2e9c813bf17391564383cf44a6cf5",
+    "tools_dirty": true
+  }
+}

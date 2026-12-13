@@ -1,0 +1,31 @@
+{
+  "ai_generated": false,
+  "brief": "Light mark exported as PNGs and an ICO.",
+  "bytes": 7081,
+  "created": "2026-12-13",
+  "file": "mark-light.ico",
+  "item": "ART-2.1",
+  "method": "svg-export",
+  "review": {
+    "date": "2026-12-13",
+    "note": "Owner approved the mark and its exports on 2026-12-13.",
+    "state": "approved"
+  },
+  "schema": 1,
+  "seed": null,
+  "sha256": "809abf414279ca6803da4e160d2fedebbb62abfad9105e2cb8e3c8ae43099cd6",
+  "size": {
+    "height": 256,
+    "width": 256
+  },
+  "step": "step-2-identity",
+  "third_party": [],
+  "tool": {
+    "commit": "47d3bc49f696706361398a44a287fc63e0a4448e",
+    "name": "pillow-ico",
+    "renderer": "rsvg-convert version 2.62.0",
+    "source": "mark-light.svg",
+    "source_sha256": "391cd8992923e26f942f1a0d71f35d4bd77eb4615763a2d2f9faae95183ab57b",
+    "tools_dirty": true
+  }
+}

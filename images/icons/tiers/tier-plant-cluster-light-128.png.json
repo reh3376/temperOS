@@ -1,0 +1,31 @@
+{
+  "ai_generated": false,
+  "brief": "Exports of icon tier-plant-cluster light at 16 to 512 px.",
+  "bytes": 2528,
+  "created": "2026-12-13",
+  "file": "tier-plant-cluster-light-128.png",
+  "item": "ART-6.5",
+  "method": "svg-export",
+  "review": {
+    "date": "2026-12-13",
+    "note": "Owner approved the icons on 2026-12-13.",
+    "state": "approved"
+  },
+  "schema": 1,
+  "seed": null,
+  "sha256": "50c836225e7d3b8cb8463e55dc744f3451b9989504524f8448fd4b601906c09c",
+  "size": {
+    "height": 128,
+    "width": 128
+  },
+  "step": "step-6-icons",
+  "third_party": [],
+  "tool": {
+    "commit": "47d3bc49f696706361398a44a287fc63e0a4448e",
+    "name": "rsvg-convert",
+    "renderer": "rsvg-convert version 2.62.0",
+    "source": "tier-plant-cluster-light.svg",
+    "source_sha256": "60cdb24ba9c0e036b2977d584773a421b1c6e5e592e184de05d4b9423c109ea4",
+    "tools_dirty": true
+  }
+}

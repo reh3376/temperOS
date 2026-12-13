@@ -1,0 +1,38 @@
+{
+  "ai_generated": false,
+  "brief": "Lockup or wordmark, horizontal, dark colours, set as outlines.",
+  "bytes": 6631,
+  "created": "2026-12-13",
+  "file": "lockup-horizontal-dark.svg",
+  "item": "ART-2.3",
+  "method": "script",
+  "review": {
+    "date": "2026-12-13",
+    "note": "Owner approved the wordmark and lockups on 2026-12-13.",
+    "state": "approved"
+  },
+  "schema": 1,
+  "seed": null,
+  "sha256": "619861be14126f81fb6520b541c03559fd24fda9cd99b7a5bf6cf906c9f4284e",
+  "size": {
+    "height": 200.0,
+    "width": 556.65
+  },
+  "step": "step-2-identity",
+  "third_party": [
+    {
+      "licence": "SIL Open Font License 1.1, copy kept in images/tools/fonts/inter/LICENSE.txt",
+      "what": "Inter 4.1, SemiBold, by The Inter Project Authors, set as outlines (github.com/rsms/inter, release v4.1)"
+    }
+  ],
+  "tool": {
+    "commit": "47d3bc49f696706361398a44a287fc63e0a4448e",
+    "name": "temperart.gen.wordmark",
+    "params": {
+      "kind": "horizontal",
+      "mode": "dark"
+    },
+    "script_sha256": "46015598c0731dbc9259825c30c07a78bcebf9601eabc545bb85d3bd2cc2f8f0",
+    "tools_dirty": true
+  }
+}

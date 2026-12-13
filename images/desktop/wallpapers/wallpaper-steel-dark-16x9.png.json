@@ -1,0 +1,31 @@
+{
+  "ai_generated": false,
+  "brief": "PNG master of wallpaper steel dark, 16:9.",
+  "bytes": 852400,
+  "created": "2026-12-13",
+  "file": "wallpaper-steel-dark-16x9.png",
+  "item": "ART-4.1",
+  "method": "svg-export",
+  "review": {
+    "date": "2026-12-13",
+    "note": "Owner approved steel and strata wallpapers on 2026-12-13.",
+    "state": "approved"
+  },
+  "schema": 1,
+  "seed": null,
+  "sha256": "081de15b22010acc297cdc28a3fab11893ff36d72895e25f904fd653b8698e49",
+  "size": {
+    "height": 2160,
+    "width": 3840
+  },
+  "step": "step-4-desktop",
+  "third_party": [],
+  "tool": {
+    "commit": "47d3bc49f696706361398a44a287fc63e0a4448e",
+    "name": "rsvg-convert",
+    "renderer": "rsvg-convert version 2.62.0",
+    "source": "wallpaper-steel-dark-16x9.svg",
+    "source_sha256": "452667580c60080a869b16c233ca80cb0d2349e9746603acf55e62193185b99f",
+    "tools_dirty": true
+  }
+}

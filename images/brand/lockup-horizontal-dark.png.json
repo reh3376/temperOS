@@ -1,0 +1,31 @@
+{
+  "ai_generated": false,
+  "brief": "PNG of lockup-horizontal-dark at 1200 px wide, true aspect.",
+  "bytes": 23364,
+  "created": "2026-12-13",
+  "file": "lockup-horizontal-dark.png",
+  "item": "ART-2.3",
+  "method": "svg-export",
+  "review": {
+    "date": "2026-12-13",
+    "note": "Owner approved the wordmark and lockups on 2026-12-13.",
+    "state": "approved"
+  },
+  "schema": 1,
+  "seed": null,
+  "sha256": "1274944cf9da05e76344b67a21f136c21958913b16356d327b3b37cd92b51b98",
+  "size": {
+    "height": 431,
+    "width": 1200
+  },
+  "step": "step-2-identity",
+  "third_party": [],
+  "tool": {
+    "commit": "47d3bc49f696706361398a44a287fc63e0a4448e",
+    "name": "rsvg-convert",
+    "renderer": "rsvg-convert version 2.62.0",
+    "source": "lockup-horizontal-dark.svg",
+    "source_sha256": "619861be14126f81fb6520b541c03559fd24fda9cd99b7a5bf6cf906c9f4284e",
+    "tools_dirty": true
+  }
+}

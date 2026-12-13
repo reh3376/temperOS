@@ -1,0 +1,31 @@
+{
+  "ai_generated": false,
+  "brief": "Exports of the distributor logo dark.",
+  "bytes": 9604,
+  "created": "2026-12-13",
+  "file": "distributor-logo-dark-512.png",
+  "item": "ART-6.5",
+  "method": "svg-export",
+  "review": {
+    "date": "2026-12-13",
+    "note": "Owner approved the icons on 2026-12-13.",
+    "state": "approved"
+  },
+  "schema": 1,
+  "seed": null,
+  "sha256": "9f4a1aac94a8ef90108abe597997bb6dac1a4a8e69ed8e0f683a3a3d888ac333",
+  "size": {
+    "height": 512,
+    "width": 512
+  },
+  "step": "step-6-icons",
+  "third_party": [],
+  "tool": {
+    "commit": "47d3bc49f696706361398a44a287fc63e0a4448e",
+    "name": "rsvg-convert",
+    "renderer": "rsvg-convert version 2.62.0",
+    "source": "distributor-logo-dark.svg",
+    "source_sha256": "89f4a46085d93ba547dc8db71f045e8960290ac55ee2748f0f4db0cb87756b9b",
+    "tools_dirty": true
+  }
+}

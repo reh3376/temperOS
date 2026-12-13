@@ -45,3 +45,8 @@ mkosi.tools/
 
 # Unapproved artwork candidates (images/temper_images.md). Only approved images are committed.
 /images/temp/
+
+# Python environment and caches for images/tools
+/images/tools/.venv/
+__pycache__/
+*.pyc

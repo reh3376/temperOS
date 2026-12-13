@@ -1,0 +1,33 @@
+{
+  "ai_generated": false,
+  "brief": "Icon agent-data-plane, dark colours, outline style with one accent detail.",
+  "bytes": 473,
+  "created": "2026-12-13",
+  "file": "agent-data-plane-dark.svg",
+  "item": "ART-6.3",
+  "method": "script",
+  "review": {
+    "date": "2026-12-13",
+    "note": "Owner approved the icons on 2026-12-13.",
+    "state": "approved"
+  },
+  "schema": 1,
+  "seed": null,
+  "sha256": "71b1b01c29d6b3a9f4f2033fc277380061c7396f3f8dc04aafb6451963e1ebff",
+  "size": {
+    "height": 24.0,
+    "width": 24.0
+  },
+  "step": "step-6-icons",
+  "third_party": [],
+  "tool": {
+    "commit": "47d3bc49f696706361398a44a287fc63e0a4448e",
+    "name": "temperart.gen.icons",
+    "params": {
+      "mode": "dark",
+      "name": "agent-data-plane"
+    },
+    "script_sha256": "ff1a30a595ff72ebd5e0c62a8de7c7c7494cbbde52c124877d7845684f8e56f4",
+    "tools_dirty": true
+  }
+}

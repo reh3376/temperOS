@@ -1,0 +1,31 @@
+{
+  "ai_generated": false,
+  "brief": "Exports of icon tier-enterprise dark at 16 to 512 px.",
+  "bytes": 555,
+  "created": "2026-12-13",
+  "file": "tier-enterprise-dark-symbolic.svg",
+  "item": "ART-6.5",
+  "method": "svg-export",
+  "review": {
+    "date": "2026-12-13",
+    "note": "Owner approved the icons on 2026-12-13.",
+    "state": "approved"
+  },
+  "schema": 1,
+  "seed": null,
+  "sha256": "f64da43aba774c6473576f5c61b2e9d44a0633dc1744464f782ee2f1fef0a056",
+  "size": {
+    "height": 24.0,
+    "width": 24.0
+  },
+  "step": "step-6-icons",
+  "third_party": [],
+  "tool": {
+    "commit": "47d3bc49f696706361398a44a287fc63e0a4448e",
+    "name": "symbolic-svg",
+    "renderer": "rsvg-convert version 2.62.0",
+    "source": "tier-enterprise-dark.svg",
+    "source_sha256": "8e236c65cf6c76cd80207327ae21932b858e898bfd9115b3b3c42cd513453b0b",
+    "tools_dirty": true
+  }
+}

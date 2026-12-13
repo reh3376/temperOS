@@ -1,0 +1,146 @@
+{
+  "version": "0.1",
+  "status": "candidate: chosen 2026-12-13 from style directions A (dark) and C (light); the owner approves it with the rest of Step 2",
+  "note": "Colour is a signal on plant screens (ISA-101). Brand colours are for chrome and artwork, never for alarm or state.",
+  "dark": {
+    "background": "#20262c",
+    "surface": "#29313a",
+    "text": "#e4e8ec",
+    "text-muted": "#8c97a2",
+    "line": "#d3d9e0",
+    "accent": "#e2c58c",
+    "accent-cool": "#4f7fb5",
+    "accent-strong": "#e2c58c"
+  },
+  "light": {
+    "background": "#e3e7ea",
+    "surface": "#d3d9de",
+    "text": "#1f2830",
+    "text-muted": "#566570",
+    "line": "#2d3842",
+    "accent": "#a8895f",
+    "accent-cool": "#3b6ea5",
+    "accent-strong": "#7d6038"
+  },
+  "gradient": {
+    "name": "temper",
+    "stops": [
+      [
+        0,
+        "#e8d19e"
+      ],
+      [
+        0.35,
+        "#c0894d"
+      ],
+      [
+        0.7,
+        "#7b5d8e"
+      ],
+      [
+        1,
+        "#4f7fb5"
+      ]
+    ],
+    "use": "dark accent line only, never as an alarm colour"
+  },
+  "contrast": [
+    {
+      "mode": "dark",
+      "fg": "text",
+      "bg": "background",
+      "ratio": 12.4,
+      "needs": 4.5,
+      "pass": true
+    },
+    {
+      "mode": "dark",
+      "fg": "text-muted",
+      "bg": "background",
+      "ratio": 5.14,
+      "needs": 4.5,
+      "pass": true
+    },
+    {
+      "mode": "dark",
+      "fg": "line",
+      "bg": "background",
+      "ratio": 10.74,
+      "needs": 3.0,
+      "pass": true
+    },
+    {
+      "mode": "dark",
+      "fg": "accent-strong",
+      "bg": "background",
+      "ratio": 9.16,
+      "needs": 4.5,
+      "pass": true
+    },
+    {
+      "mode": "dark",
+      "fg": "accent-cool",
+      "bg": "background",
+      "ratio": 3.66,
+      "needs": 3.0,
+      "pass": true
+    },
+    {
+      "mode": "dark",
+      "fg": "accent",
+      "bg": "background",
+      "ratio": 9.16,
+      "needs": 3.0,
+      "pass": true
+    },
+    {
+      "mode": "light",
+      "fg": "text",
+      "bg": "background",
+      "ratio": 12.02,
+      "needs": 4.5,
+      "pass": true
+    },
+    {
+      "mode": "light",
+      "fg": "text-muted",
+      "bg": "background",
+      "ratio": 4.84,
+      "needs": 4.5,
+      "pass": true
+    },
+    {
+      "mode": "light",
+      "fg": "line",
+      "bg": "background",
+      "ratio": 9.62,
+      "needs": 3.0,
+      "pass": true
+    },
+    {
+      "mode": "light",
+      "fg": "accent-strong",
+      "bg": "background",
+      "ratio": 4.69,
+      "needs": 4.5,
+      "pass": true
+    },
+    {
+      "mode": "light",
+      "fg": "accent-cool",
+      "bg": "background",
+      "ratio": 4.26,
+      "needs": 3.0,
+      "pass": true
+    },
+    {
+      "mode": "light",
+      "fg": "accent",
+      "bg": "background",
+      "ratio": 2.63,
+      "needs": 3.0,
+      "pass": false
+    }
+  ],
+  "known_gap": "The light mark's bronze (accent, #a8895f) is 2.63:1 on the light background, below 3:1. The mark is a logo, which WCAG exempts, but use accent-strong for any text or thin lines."
+}

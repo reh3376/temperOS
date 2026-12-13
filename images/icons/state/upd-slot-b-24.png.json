@@ -1,0 +1,31 @@
+{
+  "ai_generated": false,
+  "brief": "Exports of glyph upd-slot-b at 16, 24 and 32 px plus symbolic SVG.",
+  "bytes": 302,
+  "created": "2026-12-13",
+  "file": "upd-slot-b-24.png",
+  "item": "ART-5.3",
+  "method": "svg-export",
+  "review": {
+    "date": "2026-12-13",
+    "note": "Owner approved the 18 platform-state glyphs on 2026-12-13. Durability and link groups: 24 px minimum.",
+    "state": "approved"
+  },
+  "schema": 1,
+  "seed": null,
+  "sha256": "e17dd047de15a4a57f5d01a8de271186d3de02260f1ea33ffe7b973c6d9d086a",
+  "size": {
+    "height": 24,
+    "width": 24
+  },
+  "step": "step-5-glyphs",
+  "third_party": [],
+  "tool": {
+    "commit": "47d3bc49f696706361398a44a287fc63e0a4448e",
+    "name": "rsvg-convert",
+    "renderer": "rsvg-convert version 2.62.0",
+    "source": "upd-slot-b.svg",
+    "source_sha256": "3a7aee568a2a735ed20b6065d3455767776dc6540456316f9753dbb75c274d60",
+    "tools_dirty": true
+  }
+}

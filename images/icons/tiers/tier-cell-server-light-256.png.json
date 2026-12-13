@@ -1,0 +1,31 @@
+{
+  "ai_generated": false,
+  "brief": "Exports of icon tier-cell-server light at 16 to 512 px.",
+  "bytes": 5996,
+  "created": "2026-12-13",
+  "file": "tier-cell-server-light-256.png",
+  "item": "ART-6.5",
+  "method": "svg-export",
+  "review": {
+    "date": "2026-12-13",
+    "note": "Owner approved the icons on 2026-12-13.",
+    "state": "approved"
+  },
+  "schema": 1,
+  "seed": null,
+  "sha256": "b32d552fb72b7367f35acfd39acd2da2a8693a9a56b9fc567e5ae4295e95ad7d",
+  "size": {
+    "height": 256,
+    "width": 256
+  },
+  "step": "step-6-icons",
+  "third_party": [],
+  "tool": {
+    "commit": "47d3bc49f696706361398a44a287fc63e0a4448e",
+    "name": "rsvg-convert",
+    "renderer": "rsvg-convert version 2.62.0",
+    "source": "tier-cell-server-light.svg",
+    "source_sha256": "ef0397db3b0a4c163b3e3eb4e5caf21e22ea450272a1a7ce143eb359523f386a",
+    "tools_dirty": true
+  }
+}

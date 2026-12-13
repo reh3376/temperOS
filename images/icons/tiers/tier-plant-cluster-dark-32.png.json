@@ -1,0 +1,31 @@
+{
+  "ai_generated": false,
+  "brief": "Exports of icon tier-plant-cluster dark at 16 to 512 px.",
+  "bytes": 809,
+  "created": "2026-12-13",
+  "file": "tier-plant-cluster-dark-32.png",
+  "item": "ART-6.5",
+  "method": "svg-export",
+  "review": {
+    "date": "2026-12-13",
+    "note": "Owner approved the icons on 2026-12-13.",
+    "state": "approved"
+  },
+  "schema": 1,
+  "seed": null,
+  "sha256": "e24cdc93c4fa3e2e9c78ae53ae83b6a0c9e8b5f6531989ba9eaf09dba400fe94",
+  "size": {
+    "height": 32,
+    "width": 32
+  },
+  "step": "step-6-icons",
+  "third_party": [],
+  "tool": {
+    "commit": "47d3bc49f696706361398a44a287fc63e0a4448e",
+    "name": "rsvg-convert",
+    "renderer": "rsvg-convert version 2.62.0",
+    "source": "tier-plant-cluster-dark.svg",
+    "source_sha256": "8bcf8d01d458045f0a73557b0920fcb1b3d05adad3145070900aa57f9989b293",
+    "tools_dirty": true
+  }
+}

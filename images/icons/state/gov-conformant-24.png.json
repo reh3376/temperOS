@@ -1,0 +1,31 @@
+{
+  "ai_generated": false,
+  "brief": "Exports of glyph gov-conformant at 16, 24 and 32 px plus symbolic SVG.",
+  "bytes": 784,
+  "created": "2026-12-13",
+  "file": "gov-conformant-24.png",
+  "item": "ART-5.3",
+  "method": "svg-export",
+  "review": {
+    "date": "2026-12-13",
+    "note": "Owner approved the 18 platform-state glyphs on 2026-12-13. Durability and link groups: 24 px minimum.",
+    "state": "approved"
+  },
+  "schema": 1,
+  "seed": null,
+  "sha256": "586bc5d8ab7b59a4ce046020af1797af9fafc8e3a9aac87bc23ff986f33c1d8c",
+  "size": {
+    "height": 24,
+    "width": 24
+  },
+  "step": "step-5-glyphs",
+  "third_party": [],
+  "tool": {
+    "commit": "47d3bc49f696706361398a44a287fc63e0a4448e",
+    "name": "rsvg-convert",
+    "renderer": "rsvg-convert version 2.62.0",
+    "source": "gov-conformant.svg",
+    "source_sha256": "a8e8d5809578c189bf7b570d106cfb1822d208e9150a539664e84efbabb2ad49",
+    "tools_dirty": true
+  }
+}

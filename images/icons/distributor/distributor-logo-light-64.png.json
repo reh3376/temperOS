@@ -1,0 +1,31 @@
+{
+  "ai_generated": false,
+  "brief": "Exports of the distributor logo light.",
+  "bytes": 995,
+  "created": "2026-12-13",
+  "file": "distributor-logo-light-64.png",
+  "item": "ART-6.5",
+  "method": "svg-export",
+  "review": {
+    "date": "2026-12-13",
+    "note": "Owner approved the icons on 2026-12-13.",
+    "state": "approved"
+  },
+  "schema": 1,
+  "seed": null,
+  "sha256": "875f0e5d60b8f05e378c039ccd3414565814d7291323b68262daa3242842c507",
+  "size": {
+    "height": 64,
+    "width": 64
+  },
+  "step": "step-6-icons",
+  "third_party": [],
+  "tool": {
+    "commit": "47d3bc49f696706361398a44a287fc63e0a4448e",
+    "name": "rsvg-convert",
+    "renderer": "rsvg-convert version 2.62.0",
+    "source": "distributor-logo-light.svg",
+    "source_sha256": "391cd8992923e26f942f1a0d71f35d4bd77eb4615763a2d2f9faae95183ab57b",
+    "tools_dirty": true
+  }
+}

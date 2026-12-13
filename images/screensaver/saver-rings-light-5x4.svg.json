@@ -1,0 +1,35 @@
+{
+  "ai_generated": false,
+  "brief": "Idle still rings, light, 5x4: low luminance, greys and one cool blue.",
+  "bytes": 1095,
+  "created": "2026-12-13",
+  "file": "saver-rings-light-5x4.svg",
+  "item": "ART-8.1",
+  "method": "script",
+  "review": {
+    "date": "2026-12-13",
+    "note": "Owner approved the idle stills on 2026-12-13.",
+    "state": "approved"
+  },
+  "schema": 1,
+  "seed": null,
+  "sha256": "951aaa4e83fa94d52b2f52a44f05885a490183e445b5ba4f6ef2398f42b4d1dc",
+  "size": {
+    "height": 3072.0,
+    "width": 3840.0
+  },
+  "step": "step-8-screensaver",
+  "third_party": [],
+  "tool": {
+    "commit": "47d3bc49f696706361398a44a287fc63e0a4448e",
+    "name": "temperart.gen.saver",
+    "params": {
+      "height": "3072",
+      "kind": "rings",
+      "mode": "light",
+      "width": "3840"
+    },
+    "script_sha256": "07d52cf1ccc797d724f0cba28d146cd31fcbec6cb2fb38e9813b68c1b36a07a8",
+    "tools_dirty": true
+  }
+}

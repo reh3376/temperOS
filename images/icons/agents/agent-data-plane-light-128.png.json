@@ -1,0 +1,31 @@
+{
+  "ai_generated": false,
+  "brief": "Exports of icon agent-data-plane light at 16 to 512 px.",
+  "bytes": 2171,
+  "created": "2026-12-13",
+  "file": "agent-data-plane-light-128.png",
+  "item": "ART-6.5",
+  "method": "svg-export",
+  "review": {
+    "date": "2026-12-13",
+    "note": "Owner approved the icons on 2026-12-13.",
+    "state": "approved"
+  },
+  "schema": 1,
+  "seed": null,
+  "sha256": "815bbc0d5dc519e9bb61e60f23c1c9a51abb96f2fc683e86137c171a7100449b",
+  "size": {
+    "height": 128,
+    "width": 128
+  },
+  "step": "step-6-icons",
+  "third_party": [],
+  "tool": {
+    "commit": "47d3bc49f696706361398a44a287fc63e0a4448e",
+    "name": "rsvg-convert",
+    "renderer": "rsvg-convert version 2.62.0",
+    "source": "agent-data-plane-light.svg",
+    "source_sha256": "924423cd50c82e898e4bb87b4b39ac5039de2fd9426f18cf9efb64a72c97c3a8",
+    "tools_dirty": true
+  }
+}

@@ -1,0 +1,31 @@
+{
+  "ai_generated": false,
+  "brief": "PNG of login background dark 5x4.",
+  "bytes": 372349,
+  "created": "2026-12-13",
+  "file": "login-dark-5x4.png",
+  "item": "ART-4.2",
+  "method": "svg-export",
+  "review": {
+    "date": "2026-12-13",
+    "note": "Owner approved login and lock backgrounds on 2026-12-13.",
+    "state": "approved"
+  },
+  "schema": 1,
+  "seed": null,
+  "sha256": "c111ae2f4509825d37d3cf69e09f16657fb0f4455e0308728dd4f2057b1b737f",
+  "size": {
+    "height": 3072,
+    "width": 3840
+  },
+  "step": "step-4-desktop",
+  "third_party": [],
+  "tool": {
+    "commit": "47d3bc49f696706361398a44a287fc63e0a4448e",
+    "name": "rsvg-convert",
+    "renderer": "rsvg-convert version 2.62.0",
+    "source": "login-dark-5x4.svg",
+    "source_sha256": "2c37e53c1604741adca59b2b4fd0bdfc292e16a2933ddb6f060aacc6d0842e90",
+    "tools_dirty": true
+  }
+}

@@ -1,0 +1,33 @@
+{
+  "ai_generated": false,
+  "brief": "Boot splash: the mark centred on a flat dark field at 1920x1080.",
+  "bytes": 476,
+  "created": "2026-12-13",
+  "file": "boot-splash-1920x1080.svg",
+  "item": "ART-3.1",
+  "method": "script",
+  "review": {
+    "date": "2026-12-13",
+    "note": "Owner approved the boot splash on 2026-12-13.",
+    "state": "approved"
+  },
+  "schema": 1,
+  "seed": null,
+  "sha256": "c903d5417e00235474c1f4c9f84f80a67a487085ff1740d1f1245bd0b452e435",
+  "size": {
+    "height": 1080.0,
+    "width": 1920.0
+  },
+  "step": "step-3-boot",
+  "third_party": [],
+  "tool": {
+    "commit": "47d3bc49f696706361398a44a287fc63e0a4448e",
+    "name": "temperart.gen.splash",
+    "params": {
+      "height": "1080",
+      "width": "1920"
+    },
+    "script_sha256": "34c4aaff6dad486bb251cb198b4b8d4d0c8288dca71e7f8db4139a1140d26650",
+    "tools_dirty": true
+  }
+}

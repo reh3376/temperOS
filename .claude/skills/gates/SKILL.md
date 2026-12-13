@@ -15,7 +15,7 @@ When this skill is invoked with no keyword, print the two tables and the chainin
 | Gate | When the agent stops | What it says |
 |---|---|---|
 | **Gate 1: before building** | before starting any roadmap item or any change that is not purely mechanical | what is about to be built, the size it judges it to be, and the checks it recommends |
-| **Gate 2: before pushing** | when everything is ready to push to `claude_dev01` and nothing has been pushed | what is ready, the checks it recommends, and why |
+| **Gate 2: before pushing** | when everything is ready to push to the agent's own branch (`claude_dev01` or `claude_dev02`) and nothing has been pushed | what is ready, the checks it recommends, and why |
 
 **A gate reopens.** If a design question appears while building that the record did not settle, the agent stops and opens gate 1 again. It does not decide it alone and carry on. A subagent never opens a gate itself; it reports the question to the agent that started it, which opens the gate.
 

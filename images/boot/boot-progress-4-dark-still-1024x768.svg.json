@@ -1,0 +1,36 @@
+{
+  "ai_generated": false,
+  "brief": "Boot progress option 1, dark, still at 60 percent, 1024x768. rail: the splash mark with one hairline rail under it.",
+  "bytes": 749,
+  "created": "2026-12-13",
+  "file": "boot-progress-4-dark-still-1024x768.svg",
+  "item": "ART-3.2",
+  "method": "script",
+  "review": {
+    "date": "2026-12-14",
+    "note": "Owner approved BP-01 to BP-04 on 2026-12-14.",
+    "state": "approved"
+  },
+  "schema": 1,
+  "seed": null,
+  "sha256": "12795110bb7896b5dfd3e9ea46d5e26a1e76f44732e2177869c5d40061d87e81",
+  "size": {
+    "height": 768.0,
+    "width": 1024.0
+  },
+  "step": "step-3-final",
+  "third_party": [],
+  "tool": {
+    "commit": "1a167e28cef3adc6a5a2a90592668d21e8d2bc14",
+    "name": "temperart.gen.boot_3",
+    "params": {
+      "height": "768",
+      "kind": "still",
+      "mode": "dark",
+      "option": "1",
+      "width": "1024"
+    },
+    "script_sha256": "ed3fd0d565210a07d4ce005db955f9eae08808671b9484a863dac2fe287a6ddc",
+    "tools_dirty": true
+  }
+}

@@ -1,0 +1,31 @@
+{
+  "ai_generated": false,
+  "brief": "Installer art option 1, dark, installing, PNG 1920x1080.",
+  "bytes": 15052,
+  "created": "2026-12-13",
+  "file": "installer-4-dark-installing.png",
+  "item": "ART-3.3",
+  "method": "svg-export",
+  "review": {
+    "date": "2026-12-14",
+    "note": "Owner approved IN-01 to IN-04 on 2026-12-14.",
+    "state": "approved"
+  },
+  "schema": 1,
+  "seed": null,
+  "sha256": "cc6ee72cf2ec42780e11bcb4714effcdf9f01f8d28519891bd57c7563ac801a4",
+  "size": {
+    "height": 1080,
+    "width": 1920
+  },
+  "step": "step-3-final",
+  "third_party": [],
+  "tool": {
+    "commit": "1a167e28cef3adc6a5a2a90592668d21e8d2bc14",
+    "name": "rsvg-convert",
+    "renderer": "rsvg-convert version 2.62.0",
+    "source": "in1-dark-installing.svg",
+    "source_sha256": "b2b60ee3a1461c2c438f87017bf828a44da21059f41459552692bebdb237caba",
+    "tools_dirty": true
+  }
+}

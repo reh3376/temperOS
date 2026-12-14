@@ -1,0 +1,31 @@
+{
+  "ai_generated": false,
+  "brief": "Boot progress option 1, light, still at 60 percent, PNG 1920x1080.",
+  "bytes": 11071,
+  "created": "2026-12-13",
+  "file": "boot-progress-4-light-still-1920x1080.png",
+  "item": "ART-3.2",
+  "method": "svg-export",
+  "review": {
+    "date": "2026-12-14",
+    "note": "Owner approved BP-01 to BP-04 on 2026-12-14.",
+    "state": "approved"
+  },
+  "schema": 1,
+  "seed": null,
+  "sha256": "0933c85ade195c82f757e510148b63bc66bcb7ddded8fc383eca484360f2d85a",
+  "size": {
+    "height": 1080,
+    "width": 1920
+  },
+  "step": "step-3-final",
+  "third_party": [],
+  "tool": {
+    "commit": "1a167e28cef3adc6a5a2a90592668d21e8d2bc14",
+    "name": "rsvg-convert",
+    "renderer": "rsvg-convert version 2.62.0",
+    "source": "bp1-light-still-1920x1080.svg",
+    "source_sha256": "b8b06ac5e4459328cee702166f9ef60a97c809425b15b6aa54efac4e0d6fcd8f",
+    "tools_dirty": true
+  }
+}

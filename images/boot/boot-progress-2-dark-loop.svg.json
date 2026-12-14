@@ -1,0 +1,34 @@
+{
+  "ai_generated": false,
+  "brief": "Boot progress option 1, dark, seamless loop: two thin rails under the mark, the lower offset and lagging",
+  "bytes": 1465,
+  "created": "2026-12-13",
+  "file": "boot-progress-2-dark-loop.svg",
+  "item": "ART-3.2",
+  "method": "script",
+  "review": {
+    "date": "2026-12-14",
+    "note": "Owner approved BP-01 to BP-04 on 2026-12-14.",
+    "state": "approved"
+  },
+  "schema": 1,
+  "seed": null,
+  "sha256": "0b768a7bcdf32801fb33341303d48d1f7fa046346dea84b245abe06cfdc48297",
+  "size": {
+    "height": 1080.0,
+    "width": 1920.0
+  },
+  "step": "step-3-final",
+  "third_party": [],
+  "tool": {
+    "commit": "1a167e28cef3adc6a5a2a90592668d21e8d2bc14",
+    "name": "temperart.gen.boot_1",
+    "params": {
+      "kind": "loop",
+      "mode": "dark",
+      "opt": "1"
+    },
+    "script_sha256": "0732927699be27974f9c81e564e0178dc11c707bd2893f04be76b2e2bb9afd7a",
+    "tools_dirty": true
+  }
+}

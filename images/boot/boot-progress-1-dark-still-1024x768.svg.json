@@ -1,0 +1,35 @@
+{
+  "ai_generated": false,
+  "brief": "Boot progress option 1, dark: twin stepped traces under the mark, the ink trace ahead and the accent trace following; still at 60 percent, 1024x768",
+  "bytes": 1368,
+  "created": "2026-12-13",
+  "file": "boot-progress-1-dark-still-1024x768.svg",
+  "item": "ART-3.2",
+  "method": "script",
+  "review": {
+    "date": "2026-12-14",
+    "note": "Owner approved BP-01 to BP-04 on 2026-12-14.",
+    "state": "approved"
+  },
+  "schema": 1,
+  "seed": null,
+  "sha256": "c2288e51fcbf1e0a82035008005e45cfe76137a0b490403427779ad75e72b708",
+  "size": {
+    "height": 768.0,
+    "width": 1024.0
+  },
+  "step": "step-3-final",
+  "third_party": [],
+  "tool": {
+    "commit": "1a167e28cef3adc6a5a2a90592668d21e8d2bc14",
+    "name": "temperart.gen.boot_2",
+    "params": {
+      "height": "768",
+      "mode": "dark",
+      "option": "1",
+      "width": "1024"
+    },
+    "script_sha256": "9d08a2f4cb2b42a347a7e6aaacebfe7f421ab0e695108bcc36e194905fca3af1",
+    "tools_dirty": true
+  }
+}

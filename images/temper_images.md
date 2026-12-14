@@ -2,7 +2,7 @@
 
 | | |
 |---|---|
-| Version | 0.4 |
+| Version | 0.5 |
 | Date | 2026-12-14 |
 | Status | Approved by the owner on 2026-12-12 (version 0.1), with the owner's answers to Q1 to Q8 recorded in version 0.2. No image has been made. |
 | Place | Off the [main roadmap](../docs/temperOS-design-package/90-roadmap.md). The owner asked for it on 2026-12-10 as a separate roadmap. |
@@ -33,7 +33,7 @@
 | 0 Workspace and tools | The folders, the record, the scripts and the agent exist, and a test image of each kind has gone from `temp/` to approved | Before Step 1 | Done |
 | 1 Direction | The owner chooses the look | Before Step 2 | Done |
 | 2 Identity | The mark, wordmark, palette and type that every later step uses | Before Steps 3 to 8 | Done: mark, wordmark, lockups, palette and type notes approved or recorded 2026-12-13 |
-| 3 Boot and install | What shows from power-on to the first screen | Phase 0, Part B, as a placeholder for the boot proofs | In review: ART-3.1 done, 3.2 and 3.3 held |
+| 3 Boot and install | What shows from power-on to the first screen | Phase 0, Part B, as a placeholder for the boot proofs | Done: splash, boot progress and installer art approved (the boot stack and install media are still open) |
 | 4 Engineering station | Wallpapers, login and lock backgrounds | Phase 4 (engineering stations) | Done: wallpapers (two designs) and login backgrounds approved 2026-12-13 |
 | 5 Operator kiosk | Idle and waiting screens, platform-state glyphs | Phase 2 (read-only operator kiosk) | Done: idle, waiting and 15 state glyphs approved 2026-12-13; the three durability glyphs were replaced by the ten ISA-95 hierarchy glyphs on 2026-12-14 |
 | 6 Icons | Distributor logo, tier icons, core-agent icons, application icons | With the first station that shows them | Done: distributor logo, six tier icons and four core-agent icons approved 2026-12-13 (application icons held) |
@@ -206,8 +206,8 @@ How the art is shown depends on the boot stack (a splash in the unified kernel i
 | ID | Item | Files | How made | Status |
 |---|---|---|---|---|
 | ART-3.1 | Boot splash: the mark centred on a flat field, light on dark, built to fit any screen shape. PNG masters; the format the boot stack needs is exported when S5 decides. | `boot/` at 1920 by 1080 and 1024 by 768 | Code | Done: approved 2026-12-13, filed in `boot/`. |
-| ART-3.2 | Boot progress: a still, and an optional short loop | `boot/` | Code | Held until the boot stack is known |
-| ART-3.3 | Installer art: a banner and slides, only if install media exists | `boot/` | Code and SVG | Held until S5 decides |
+| ART-3.2 | Boot progress: a still, and an optional short loop | `boot/` | Code | Done: four options (`boot-progress-1` to `-4`), each with a loop and stills at 1920x1080, 1280x720 and 1024x768, dark and light, all approved 2026-12-14 (the owner kept all four; none is chosen over the others). The boot stack is still not decided, so whether it can play an animated file is open. |
+| ART-3.3 | Installer art: a banner and slides, only if install media exists | `boot/` | Code and SVG | Done: four options (`installer-1` to `-4`), each a banner and welcome, installing, done and error slides with no words, dark and light, all approved 2026-12-14. Whether install media exists is still open (S5). |
 
 **Review:** the owner sees the splash on a dark and a light display model (simulated), and at the smallest size.
 

@@ -1,0 +1,34 @@
+{
+  "ai_generated": false,
+  "brief": "Installer art option 1, light, installing, no words: the two stepped traces of the mark running on as a staircase of stages",
+  "bytes": 2358,
+  "created": "2026-12-13",
+  "file": "installer-1-light-installing.svg",
+  "item": "ART-3.3",
+  "method": "script",
+  "review": {
+    "date": "2026-12-14",
+    "note": "Owner approved IN-01 to IN-04 on 2026-12-14.",
+    "state": "approved"
+  },
+  "schema": 1,
+  "seed": null,
+  "sha256": "f4a3357b7669bc2035b8708fe8b0f8ac68c34040add3fa599a9e80d8b79e0dd9",
+  "size": {
+    "height": 1080.0,
+    "width": 1920.0
+  },
+  "step": "step-3-final",
+  "third_party": [],
+  "tool": {
+    "commit": "1a167e28cef3adc6a5a2a90592668d21e8d2bc14",
+    "name": "temperart.gen.inst_2",
+    "params": {
+      "kind": "installing",
+      "mode": "light",
+      "option": "1"
+    },
+    "script_sha256": "8c6bf71861650bab2696b958aa0f8b890ef517011f52d2c681522243cdeddb62",
+    "tools_dirty": true
+  }
+}

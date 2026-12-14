@@ -1,0 +1,31 @@
+{
+  "ai_generated": false,
+  "brief": "Installer art option 1, light, error, 1920x1080",
+  "bytes": 32621,
+  "created": "2026-12-13",
+  "file": "installer-3-light-error.png",
+  "item": "ART-3.3",
+  "method": "svg-export",
+  "review": {
+    "date": "2026-12-14",
+    "note": "Owner approved IN-01 to IN-04 on 2026-12-14.",
+    "state": "approved"
+  },
+  "schema": 1,
+  "seed": null,
+  "sha256": "75ec005f426e6766facb11bc8d46075c9dbf1516774477adcd10eb7d76af899f",
+  "size": {
+    "height": 1080,
+    "width": 1920
+  },
+  "step": "step-3-final",
+  "third_party": [],
+  "tool": {
+    "commit": "1a167e28cef3adc6a5a2a90592668d21e8d2bc14",
+    "name": "rsvg-convert",
+    "renderer": "rsvg-convert version 2.62.0",
+    "source": "in1-light-error.svg",
+    "source_sha256": "5daa46e93df8eb5e0ae999d969971aaf63b7f00aed5e0992424e590ac0c5329b",
+    "tools_dirty": true
+  }
+}

@@ -1,0 +1,37 @@
+{
+  "ai_generated": false,
+  "brief": "Boot progress option 1, light, still at 60 percent: two thin rails under the mark, the lower offset and lagging",
+  "bytes": 999,
+  "created": "2026-12-13",
+  "file": "boot-progress-2-light-still-1280x720.svg",
+  "item": "ART-3.2",
+  "method": "script",
+  "review": {
+    "date": "2026-12-14",
+    "note": "Owner approved BP-01 to BP-04 on 2026-12-14.",
+    "state": "approved"
+  },
+  "schema": 1,
+  "seed": null,
+  "sha256": "3e8f1843f5c337fa96ba344f3fb2aa1634e4c46e3b4d7c74a40a3653746fe561",
+  "size": {
+    "height": 720.0,
+    "width": 1280.0
+  },
+  "step": "step-3-final",
+  "third_party": [],
+  "tool": {
+    "commit": "1a167e28cef3adc6a5a2a90592668d21e8d2bc14",
+    "name": "temperart.gen.boot_1",
+    "params": {
+      "height": "720",
+      "kind": "still",
+      "mode": "light",
+      "opt": "1",
+      "pct": "60",
+      "width": "1280"
+    },
+    "script_sha256": "0732927699be27974f9c81e564e0178dc11c707bd2893f04be76b2e2bb9afd7a",
+    "tools_dirty": true
+  }
+}

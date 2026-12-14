@@ -50,16 +50,25 @@ SOURCES
 rm -rf /var/lib/apt/lists/*
 quiet snapshot apt-get update
 
-# 3. What came from the live archive is put at the snapshot's version, up or down. Everything
-#    else is brought up to the snapshot. A base image newer than the snapshot is not put back:
-#    tm.pins fails on it, and the two pins are moved together.
+# 3. What came from the live archive is put at the snapshot's version, up or down. apt never
+#    names a version older than the installed one as its candidate, and the live archive moves on
+#    while the snapshot does not. So these two commands, and no other, read a preferences file
+#    that puts the snapshot above what is installed. Everything else is brought up to the
+#    snapshot. A base image newer than the snapshot is not put back: tm.pins fails on it, and the
+#    two pins are moved together.
+# shellcheck disable=SC2059
+origin=$(printf "$ARCHIVE_URL" "$SNAPSHOT"); origin=${origin#*://}; origin=${origin%%/*}
+printf 'Package: *\nPin: origin "%s"\nPin-Priority: 1001\n' "$origin" > /opt/workshop/snapshot-first.pref
+snapshot_first="-o Dir::Etc::Preferences=/opt/workshop/snapshot-first.pref"
 want=()
 for p in $live; do
-  v=$(apt-cache policy "$p" | sed -n 's/^  Candidate: //p')
+  # shellcheck disable=SC2086
+  v=$(apt-cache $snapshot_first policy "$p" | sed -n 's/^  Candidate: //p')
   [ -n "$v" ] && [ "$v" != "(none)" ] || fail "the snapshot has no $p"
   want+=("$p=$v")
 done
-quiet pin-live apt-get install -y --allow-downgrades "${want[@]}"
+# shellcheck disable=SC2086
+quiet pin-live apt-get $snapshot_first install -y --allow-downgrades "${want[@]}"
 quiet upgrade apt-get dist-upgrade -y
 
 # 4. The tools.

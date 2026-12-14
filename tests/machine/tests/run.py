@@ -104,6 +104,16 @@ class Run(unittest.TestCase):
         self.assertIn("docker build --no-cache ", " ".join(commands()))
         for line in ('docker volume rm -f "$volume" >/dev/null 2>&1', 'docker image rm -f "$tag" >/dev/null 2>&1', "trap cleanup EXIT"):
             self.assertIn(f"\n  {line}\n" if line.startswith("docker") else f"\n{line}\n", text)
+        # Docker's builder keeps each step of a build, also of one made with --no-cache. The script
+        # finds those records by words, and every step of the workshop's recipe holds one of them.
+        words = re.findall(r"""^kept_by_the_builder='description~="([^"]+)"'$""", text, re.M)
+        self.assertEqual(len(words), 1)
+        self.assertIn('\n  docker buildx prune --all --force --filter "$kept_by_the_builder" >/dev/null 2>&1\n', text)
+        recipe = (names.HOME / "workshop" / "Dockerfile").read_text()
+        steps = [line for line in recipe.split("\n") if line.startswith(("COPY ", "RUN ", "WORKDIR ", "ADD "))]
+        self.assertEqual(len(steps), 5)
+        for step in steps:
+            self.assertTrue(any(word in step for word in words[0].split("|")), step)
         # The script ends with the stages' own result, and nothing after them turns a failure into a pass.
         self.assertTrue(text.endswith('exit "$status"\n'))
         self.assertEqual(text.count("status=0"), 1)
@@ -118,10 +128,12 @@ class Run(unittest.TestCase):
             # A build that failed is not booted.
             ran = ["build" if "stage.py build" in line else "boot" for line in told if line.startswith("run ")]
             self.assertEqual(ran, stages, fails)
-            # The workshop is built first and from nothing. The last things asked of docker remove the run.
+            # The workshop is built first and from nothing. The last things asked of docker remove the run,
+            # and what the builder kept of the workshop's build.
             self.assertTrue(told[0].startswith("build --no-cache "), fails)
-            self.assertRegex("\n".join(told[-3:]),
-                             r"^rm -f (\S+)-build \1-boot \1-out\nvolume rm -f \S+\nimage rm -f temperos-test-machine:\S+$", fails)
+            self.assertRegex("\n".join(told[-4:]),
+                             r"^rm -f (\S+)-build \1-boot \1-out\nvolume rm -f \S+\nimage rm -f temperos-test-machine:\S+\n"
+                             r"buildx prune --all --force --filter description~=\S+ pins\"$", fails)
             self.assertEqual("test machine: no problems" in done.stdout, ending == 0, fails)
             self.assertEqual("PROBLEM" in done.stderr, ending != 0, fails)
 

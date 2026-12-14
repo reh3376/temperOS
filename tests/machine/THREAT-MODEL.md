@@ -17,7 +17,7 @@
 2. **The machine under test is not trusted, and one limit of that is put to the owner.** The judge takes how a run ended, who signed each boot file, the key store, the boot partition and the disk header from the host, not from the image. What the image saw it says itself, on its console. An image built to deceive could say what a sound image says (accepted risk A-01).
 3. **The build stage is root with the right to mount.** mkosi needs it. On CI that is GitHub's throwaway runner, also for a pull request from a fork, with a token that can only read. On a developer's machine it is that machine's Docker host (accepted risk A-03, and duty 1 of section 9).
 4. **The inputs are pinned and checked after use, and they are not audited.** The base image is named by digest and the archive by a dated snapshot. After each build the sources apt read and every package's version are compared with the snapshot and printed. Nothing looks inside the packages (gap G-05, accepted risk A-02).
-5. **Six gaps are open and four risks are put to the owner for acceptance.** The first gap closes with the first run of the CI job, which has not run when this version is written.
+5. **Seven gaps are open and four risks are put to the owner for acceptance.** The first gap closes with the first run of the CI job, which has not run when this version is written.
 
 ## 1. Scope
 
@@ -170,7 +170,7 @@ Left out: denial of service. An image that cannot be fetched stops the run with 
 
 | Id | Threat | Score | What stops it | Held by |
 |---|---|---|---|---|
-| T-02 | A package comes from somewhere other than the snapshot, or in another version: the live archive, an older snapshot, or an update apt holds back by machine id | 9.2 Critical | One source, the snapshot. Phased updates are always taken. After each build every index apt read and every package's version and origin are compared with the snapshot, and printed | `tests::pins::every_index_apt_holds_is_the_snapshots`, `tests::pins::a_package_is_the_snapshots_candidate_and_offered_by_it`, `tests::pins::apts_own_account_of_a_package_is_read`, G-06 |
+| T-02 | A package comes from somewhere other than the snapshot, or in another version: the live archive, an older snapshot, or an update apt holds back by machine id | 9.2 Critical | One source, the snapshot. Phased updates are always taken. The four packages fetched from the live archive before the snapshot can be read are put at the snapshot's versions, up or down. After each build every index apt read and every package's version and origin are compared with the snapshot, and printed | `tests::pins::what_came_from_the_live_archive_is_put_at_the_snapshots_version_up_or_down`, `tests::pins::every_index_apt_holds_is_the_snapshots`, `tests::pins::a_package_is_the_snapshots_candidate_and_offered_by_it`, `tests::pins::apts_own_account_of_a_package_is_read`, G-06 |
 | T-03 | A fetch fails and the build goes on with what it had. mkosi's own `apt-get update` ends with success after a failed fetch | 8.3 High | A failed fetch is an error for apt everywhere, and mkosi's output is read for a failed or foreign fetch after the build | `tests::pins::what_mkosis_apt_fetched_is_read_from_its_output` |
 | T-04 | The snapshot date is mistyped or lies in the future. The service serves such a date as today, with no error, so the pin pins nothing | 8.3 High | The date has one form and must be past, checked before anything is fetched | `tests::pins::a_snapshot_date_is_written_one_way_and_lies_in_the_past` |
 | T-05 | A package of the snapshot, or the base image, holds hostile code. Install scripts run as root in the build | 9.5 Critical | apt accepts only what Ubuntu's archive key signs. Nothing looks further | A-02, G-05 |
@@ -183,7 +183,7 @@ Left out: a snapshot that is withdrawn. The run stops with a problem, and the pi
 |---|---|---|---|---|
 | T-06 | A private test key outlives the build stage: left in the work folder, or written into an image or a log | 2.0 Low | The keys folder is deleted whatever happens. Then every file of the work folder is searched for the marker of a private key, for a line of each key's text and for a run of each key's bytes. The boot stage refuses a work folder that holds a key | `tests::laws::a_private_key_left_in_the_work_folder_is_found`, `tests::laws::the_boot_stage_refuses_a_work_folder_that_holds_a_private_key`, G-02 |
 | T-07 | Something else signs: mkosi with a key of its own, or a second call of a signing tool. The keys of the key ceremony would replace one path and leave the other | 4.9 Medium | One function signs boot files and one signs modules, in one module. mkosi builds unsigned boot files | `tests::laws::only_the_signing_module_starts_a_signing_tool` |
-| T-08 | The build stage finds images of an earlier run in its work folder and judges those | 8.9 High | The build stage refuses a folder that is not empty, and `run` makes a new volume for every run and removes it, however the run ended | `tests::laws::the_build_stage_starts_from_an_empty_folder`, `tests::run::nothing_of_a_run_is_kept`, `tests::run::the_script_ends_as_its_stages_did_and_removes_the_run_whatever_happened` |
+| T-08 | The build stage finds images of an earlier run in its work folder and judges those | 8.9 High | The build stage refuses a folder that is not empty. `run` makes a new volume for every run and removes it, however the run ended, with the workshop and what Docker's builder kept of its build | `tests::laws::the_build_stage_starts_from_an_empty_folder`, `tests::run::nothing_of_a_run_is_kept`, `tests::run::the_script_ends_as_its_stages_did_and_removes_the_run_whatever_happened` |
 
 Left out: disclosure of the public certificates. They are public.
 
@@ -233,6 +233,7 @@ Left out: denying a verdict afterwards. Every run prints its pins and every pack
 | T-27 | The same code is run on a developer's machine, where the build stage's container can do what root can do on the Docker host | 7.5 High | Nothing here. It is a duty of whoever runs it | A-03 |
 | T-28 | The runner image, its Docker or its hardware virtualisation is replaced upstream | 8.3 High | The runner's label is fixed. Nothing checks the image behind it | A-04 |
 | T-29 | A run holds the runner for hours | 6.9 Medium | The job has a time limit, and so has every scenario | `ci: timeout-minutes: 45` |
+| T-31 | The emulator fails a sound image. The run reports a problem the image does not have, and whoever learns to run again until it passes also runs away a real fault that shows only now and then | 2.1 Low | Where the machine is emulated, one thread runs all of its processors. With a thread for each, 4 of 600 boots of a sound image went wrong and one whole run of five failed. With one thread none of 660 boots did (section 10). CI uses hardware virtualisation and emulates nothing. The judge does not tell an emulator's fault from an image's and does not try: a run is not repeated for the user | `tests::machine::an_emulated_machine_runs_its_processors_on_one_thread`, G-07 |
 
 Left out: a secret taken from the job. It has none.
 
@@ -254,6 +255,7 @@ Left out: the recorded run under [tests/recorded/](tests/recorded/). It was read
 | G-04 | Whether a pull request can be merged while the `machine` check fails or is absent is a setting of the repository, which this model does not read. A change that removes the job removes the test that guards it | Part of T-25 | 2026-12-13 | Open |
 | G-05 | Nothing audits the packages of the snapshot or checks them against known vulnerabilities | T-05 | 2026-12-13 | Open |
 | G-06 | The functions that ask apt what is installed, and the host's readers of a disk and a key store, run in every build and every boot and stop it on a problem. No test of their own breaks them. The pins were broken by hand (section 10), and the build stage draws each of the four answers of the reader of signatures on every run | Part of T-02 | 2026-12-13 | Open |
+| G-07 | How often an emulated boot goes wrong for the emulator's own reasons is known only as a limit: none of 660 single-threaded boots of one small image did, which still allows about 1 boot in 220. The full stand-in was booted far fewer times, and hardware virtualisation was not measured at all. A problem that is gone on a second run is recorded nowhere but by the person who saw it (duty 6 of section 9) | Part of T-31 | 2026-12-14 | Open |
 
 ## 8. Accepted risks
 
@@ -273,16 +275,17 @@ Put to the owner, who accepts them by merging this version.
 3. Keep a run's records out of the repository, and read them before they are shown to anyone: a console holds whatever the image printed.
 4. Move the two pins together, read what the next run prints about the packages, and read this model again.
 5. When an image prints its own fact lines, from step S5 on, treat the code that prints them as part of what is reviewed: the judge believes what it says about what the image saw (A-01).
+6. Read the record of a run that reports a problem before running it again. The record names the scenario and holds its console. A problem that is gone on the second run is a finding about the test machine: say so where the run is reported (G-07).
 
-Duties 1 to 4 are held by nothing but this list. Duty 5 has no code to hold yet.
+Duties 1 to 4 and 6 are held by nothing but this list. Duty 5 has no code to hold yet.
 
 ## 10. What was observed
 
-These were seen by hand on 2026-12-13, on an arm64 laptop where the virtual machine is emulated. They are not tests.
+These were seen by hand on 2026-12-13 and 2026-12-14, on an arm64 laptop where the virtual machine is emulated. They are not tests.
 
 ### A whole run
 
-`tests/machine/run --out` a folder outside the repository, from nothing, ended with 0 after 11 minutes: the workshop in under 3 minutes, the build stage in about 2.5 and the boot stage in about 5.5. All 22 scenarios ran. The 14 checks held, and each of the 24 controls reported the problem it names. The longest scenario, an update that crashes on each of its three tries, took under 4 minutes. Afterwards no container, volume or image of the run was left in Docker, and the folder held the 22 records, the verdicts and the two build logs.
+`tests/machine/run --out` a folder outside the repository, from nothing, ended with 0 after 16 minutes: the workshop in under 4 minutes, the build stage in about 3 and the boot stage in about 8.5. All 22 scenarios ran. The 14 checks held, and each of the 24 controls reported the problem it names. The longest scenario, an update that crashes on each of its three tries, took 6 minutes. The five runs before it, emulated with a thread for each processor, took 11 minutes each, and the last of them failed for a reason that was not the image's (the emulator, below). Afterwards no container, volume or image of the run was left in Docker, and the folder held the 22 records, the verdicts and the two build logs.
 
 ### The x86-64 path, rehearsed
 
@@ -298,9 +301,34 @@ The workshop was built three times with its pins broken. Each build failed.
 | The date written as `latest` | Refused the same way: `the snapshot date 'latest' is not written as 20261212T000000Z` |
 | The snapshot set to 1 November 2026, six weeks older than the base image | apt could not install the tools, because the base image's own apt is newer than the one that snapshot offers. The two pins move together |
 
+The same build showed what happens when the live archive is ahead of the snapshot, as it will be once Ubuntu publishes an update after the pinned date. The four packages fetched from the live archive were newer than that snapshot's, and the step meant to put them back did nothing: apt does not name an older version as its candidate. The check of the pins would then have failed every build until the pins were moved. The step now gives the snapshot a priority above what is installed, for its two commands only. With the same older snapshot, apt then put all four back (`openssl` from `3.5.5-1ubuntu3.8` to `3.5.5-1ubuntu3.7`, `ca-certificates` from `20261130` to `20260816`).
+
 ### The judge's own tests, broken by hand
 
-A copy of this folder was broken in 60 ways, one at a time, and the judge's own tests were run on each copy: a second place that signs, a boot stage with the network, a reset read as a power-off, a control taken off a check, a pin with no digest, a skipped test, a model that names a test that is not there, and so on through the laws of ADR-066. The first pass found three faults in the tests, and no fault in what they test. Two breaks were not caught: a cleanup that ends the script with 0 after a stage failed, and a boot stage started after a failed build. One test now runs the script with a stand-in for Docker and holds both. One break made the tests wait without end where they should fail, because a refusal that is gone let the boot stage go on to run the tests inside themselves. Those tests now fail at once. After that, each of the 60 breaks failed the tests. The script that does this is not in the repository.
+A copy of this folder was broken in 67 ways, one at a time, and the judge's own tests were run on each copy: a second place that signs, a boot stage with the network, a reset read as a power-off, a control taken off a check, a pin with no digest, a skipped test, a model that names a test that is not there, and so on through the laws of ADR-066. The first pass found three faults in the tests, and no fault in what they test. Two breaks were not caught: a cleanup that ends the script with 0 after a stage failed, and a boot stage started after a failed build. One test now runs the script with a stand-in for Docker and holds both. One break made the tests wait without end where they should fail, because a refusal that is gone let the boot stage go on to run the tests inside themselves. Those tests now fail at once. After that, and after the three corrections below, each of the 67 breaks failed the tests. The script that does this is not in the repository.
+
+### What the change did elsewhere
+
+Before the push the change was read for what it breaks outside this folder. Three things were found, each was shown by a run, and each is corrected in the same change.
+
+1. **The reader's model test.** The new job holds three lines the `agents` job also holds. The reader's test took a line its model names from either job, so with the `agents` job moved off its pinned runner the test still passed. Both models' tests now look in the component's own job and at the top of the workflow only.
+2. **Docker's build cache.** A build with `--no-cache` reads no cache and still writes one. Each run left about 2 GB of it on the machine, which the script's cleanup did not name. The script now removes those records, found by the words of the workshop's own steps, and a test holds that every step of the recipe carries one of those words.
+3. **The live archive.** It is the paragraph above, under the pins.
+
+### The emulator, booted many times
+
+The fifth whole run ended with a problem in one check. A control that must boot, the altered disk with an empty key store, did not: its kernel stopped 1.3 s into the boot with `Oops: int3` and a panic, on a disk that had booted in the four runs before. The judge read the run as a reset and not as a boot, as T-12 requires, and the suite failed. The image was sound.
+
+One small image was then booted many times in each of the two ways QEMU can emulate several processors, on the same laptop.
+
+| How the processors are emulated | Boots of the one image | Went wrong | Whole runs | Failed with a sound image |
+|---|---|---|---|---|
+| A thread for each, which is QEMU's default and what the suite used | 600 | 4. One crashed with `Oops: int3`. Three did not power off in 180 s, and the one whose console was kept stopped where the firmware starts the boot file | 5 | 1, with `Oops: int3` |
+| One thread for all | 660 | 0 | 2 | 0 |
+
+If the way of emulating made no difference, the four of the first row landing on one side would happen about 1 time in 20. The kernel's mailing list holds the same crash from July 2023, under the subject "qemu-x86_64 booting with 8.0.0 stil see int3": only where QEMU emulates, only with several processors, gone when QEMU is built without a thread for each, and seen once in hundreds or thousands of boots. Both crashes here were a breakpoint taken at an instruction the kernel rewrites while it runs, which is where that report looks for its cause.
+
+The suite now emulates with one thread, and the image still sees the same number of processors. Where there is hardware virtualisation, as on CI, nothing changed. What is not known stays with gap G-07.
 
 ### The design's adversarial review
 
@@ -313,7 +341,7 @@ The scores of the appendix were computed with the `cvss` library, version 3.6. T
 ## 11. Security issues found while writing this model
 
 1. No vulnerability was found in a component of temperOS. The test machine ships in none.
-2. Six gaps were found (section 7). One, G-04, is about the repository's settings and is the owner's.
+2. Seven gaps were found (section 7). One, G-04, is about the repository's settings and is the owner's.
 3. One fact about Ubuntu's kernel was found during the design and matters beyond this folder: under Secure Boot it trusts five keys of its own, whatever is enrolled in the firmware. "Only our key" can therefore mean the keys taken from the firmware and never every key the kernel holds. ADR-066 records it, and step S5 inherits it.
 
 ## 12. Changes
@@ -356,3 +384,4 @@ An id begins a row only where it is defined, so here the score comes first.
 | 8.3 High | T-28 | `CVSS:4.0/AV:N/AC:H/AT:P/PR:N/UI:N/VC:L/VI:H/VA:L/SC:N/SI:N/SA:N` |
 | 6.9 Medium | T-29 | `CVSS:4.0/AV:N/AC:L/AT:N/PR:N/UI:N/VC:N/VI:N/VA:L/SC:N/SI:N/SA:N` |
 | 2.1 Low | T-30 | `CVSS:4.0/AV:N/AC:L/AT:P/PR:N/UI:A/VC:L/VI:N/VA:N/SC:N/SI:N/SA:N` |
+| 2.1 Low | T-31 | `CVSS:4.0/AV:L/AC:H/AT:P/PR:N/UI:N/VC:N/VI:L/VA:L/SC:N/SI:N/SA:N` |

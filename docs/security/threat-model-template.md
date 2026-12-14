@@ -39,7 +39,7 @@ Each threat gets a CVSS 4.0 base score: how bad it is if what stops it fails. Th
 | Written as | Means | Checked by the test |
 |---|---|---|
 | `tests::module::name` in backticks | A test of the component that fails when the mitigation is removed | The test binary lists it, and does not ignore it |
-| `ci:` and a space, then text, in backticks | A line of the CI workflow that holds the mitigation | The text is a whole line of the workflow, or the whole of what a step runs or uses, comments aside |
+| `ci:` and a space, then text, in backticks | A line of the CI workflow that holds the mitigation | The text is a whole line of the workflow, or the whole of what a step runs or uses, comments aside. It stands in the component's own job or at the top of the workflow: the same words in another job do not count |
 | `G-` and a number | An open gap | The model defines it, and it is not closed |
 | `A-` and a number | An accepted risk | The model defines it |
 
@@ -131,3 +131,4 @@ IEC 62443-4-1 asks for a threat model in its requirement SR-2. The list below is
 ## Changes
 
 - 2026-12-13: version 1.
+- 2026-12-13: a line of CI counts only in the component's own job or at the top of the workflow. The workflow gained a second job that holds some of the same lines, and a model's test took a line from either. No model written by version 1 changes, so the version stays 1.

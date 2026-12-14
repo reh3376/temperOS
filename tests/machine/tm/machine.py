@@ -71,7 +71,10 @@ def new_tpm(folder):
 
 
 def command(boot, folder):
-    accel = ["-accel", "kvm", "-cpu", "host"] if has_kvm() else ["-accel", "tcg,thread=multi", "-cpu", "max"]
+    # Emulated, one thread runs all of the machine's processors. With a thread for each, QEMU's
+    # default, a sound image's kernel now and then crashed or stopped early in its boot while it
+    # patched its own code, and the run reported a problem the image did not have (the model, 10).
+    accel = ["-accel", "kvm", "-cpu", "host"] if has_kvm() else ["-accel", "tcg,thread=single", "-cpu", "max"]
     line = ["qemu-system-x86_64", "-machine", "q35,smm=on", *accel, "-smp", str(processors()), "-m", "2048",
             "-global", "driver=cfi.pflash01,property=secure,value=on",
             "-drive", f"if=pflash,format=raw,unit=0,readonly=on,file={FIRMWARE_CODE}",

@@ -72,8 +72,10 @@ snapshot=$(sed -n 's/^snapshot=//p' "$here/workshop.pin")
 id=$(date -u +%Y%m%dt%H%M%S)-$$
 tag=temperos-test-machine:$id
 volume=temperos-test-machine-$id
+kept_by_the_builder='description~="/opt/workshop/|/opt/test-machine|stage.py pins"'
 
-# Nothing of a run is kept: its containers, its work folder and its workshop are removed.
+# Nothing of a run is kept: its containers, its work folder, its workshop and what Docker's
+# builder kept of the workshop's build are removed.
 cleanup() {
   local status=$?
   trap - EXIT
@@ -81,6 +83,10 @@ cleanup() {
   docker rm -f "$volume-build" "$volume-boot" "$volume-out" >/dev/null 2>&1
   docker volume rm -f "$volume" >/dev/null 2>&1
   docker image rm -f "$tag" >/dev/null 2>&1
+  # Docker's builder keeps every step of the workshop's build, about 2 GB a run, though
+  # --no-cache never reads it. Its records are found by the words of the workshop's own steps,
+  # and --all takes those too that an image shared a moment ago.
+  docker buildx prune --all --force --filter "$kept_by_the_builder" >/dev/null 2>&1
   exit "$status"
 }
 trap cleanup EXIT

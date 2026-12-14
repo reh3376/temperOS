@@ -14,7 +14,7 @@ tests/machine/run --out ~/tm-records # keep each scenario's record and the build
 
 It needs Docker and nothing else. It ends with 0 only when every check held and every control reported its problem, with 2 for an argument it does not know, and with another number for any problem. Nothing skips: a missing tool, a scenario that did not run and a test that did not run are problems.
 
-A run starts from nothing and keeps nothing: it builds its workshop without a cache, makes a new work folder, and removes both at the end. The folder for `--out` is refused inside a git work tree. On an arm64 laptop, where the machine is emulated, a run takes about 11 minutes.
+A run starts from nothing and keeps nothing: it builds its workshop without a cache, makes a new work folder, and removes both at the end, with what Docker's builder kept of the build. The folder for `--out` is refused inside a git work tree. On an arm64 laptop, where the machine is emulated, a run takes about 16 minutes.
 
 **Run it only on code you would run as root on that machine.** The build stage is a root container with the right to mount, because mkosi builds a disk image ([THREAT-MODEL.md](THREAT-MODEL.md), A-03).
 

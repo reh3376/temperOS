@@ -110,6 +110,18 @@ class Pins(unittest.TestCase):
             self.assertEqual((done.returncode, done.stderr), (0, ""), suffix)
             self.assertEqual(done.stdout.split(), ["linux-image-7.0.0-48-generic", "linux-modules-7.0.0-48-generic"], suffix)
 
+    def test_what_came_from_the_live_archive_is_put_at_the_snapshots_version_up_or_down(self):
+        # apt goes down to an older version only for a source with a priority above 1000. The two
+        # commands of that step are given it, and apt's own settings are left as they were.
+        setup = (names.HOME / "workshop" / "setup.sh").read_text()
+        self.assertEqual(setup.count("Pin-Priority: 1001"), 1)
+        self.assertEqual(setup.count('snapshot_first="-o Dir::Etc::Preferences=/opt/workshop/snapshot-first.pref"'), 1)
+        given = [line.strip() for line in setup.split("\n") if "$snapshot_first" in line]
+        self.assertEqual(len(given), 2)
+        self.assertTrue(given[0].startswith('v=$(apt-cache $snapshot_first policy "$p" '), given[0])
+        self.assertEqual(given[1], 'quiet pin-live apt-get $snapshot_first install -y --allow-downgrades "${want[@]}"')
+        self.assertNotIn("/etc/apt/preferences", setup)
+
     def test_ubuntus_names_are_in_one_file(self):
         # A name of Ubuntu's in the code would have to change with the release. They are in ubuntu.conf.
         words = {"resolute", "snapshot.ubuntu.com", "linux-image", "OVMF", "archive.ubuntu.com", "ubuntu:2"}

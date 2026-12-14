@@ -106,6 +106,27 @@ def workflow_lines(workflow):
     return lines
 
 
+JOB = "machine"
+
+
+def lines_of(workflow, job):
+    """The workflow's lines without those of any job but `job`. Two jobs can hold the same words,
+    so a line that the model names stands in the test machine's own job or at the top of the workflow."""
+    lines, in_jobs, another = [], False, False
+    for line in workflow.split("\n"):
+        text = line.split(" #")[0].strip()
+        if not text or text.startswith("#"):
+            continue
+        indent = len(line) - len(line.lstrip())
+        if indent == 0:
+            in_jobs, another = text == "jobs:", False
+        elif in_jobs and indent == 2:
+            another = text != f"{job}:"
+        if not another:
+            lines.append(text.removeprefix("- ").strip())
+    return lines
+
+
 def in_workflow(lines, wanted):
     return bool(wanted) and any(line in (wanted, f"run: {wanted}", f"uses: {wanted}") for line in lines)
 
@@ -128,7 +149,7 @@ def read(model):
 
 def check(model, snapshot, workflow, tests):
     """What the model names, and what is wrong with it: (threats, tests named, CI lines named, problems)."""
-    (found, ignored), lines = tests, workflow_lines(workflow)
+    (found, ignored), lines = tests, lines_of(workflow, JOB)
     rows, spans = read(model)
     problems, named, ci_lines = [], 0, 0
     for span in spans:
@@ -269,6 +290,10 @@ class Model(unittest.TestCase):
         # And the workflow, changed under a sound model.
         broken = workflow.replace("tests/machine/run --require-kvm", "tests/machine/run")
         self.assertIn("no line of ci.yml is this", check(sound, snapshot, broken, tests)[3][0])
+        # A line that only another job holds is not this job's.
+        self.assertEqual(workflow.count("\n  machine:\n"), 1)
+        moved = workflow.replace("\n  machine:\n", "\n  engine:\n")
+        self.assertIn("no line of ci.yml is this", check(sound, snapshot, moved, tests)[3][0])
 
     def test_markdown_is_read_as_github_draws_it(self):
         self.assertEqual(code_spans("a `one` and ``two ` inside`` and `open"), ["one", "two ` inside"])
@@ -280,3 +305,6 @@ class Model(unittest.TestCase):
         self.assertEqual((rows, spans), ([["T-01", "`tests::a::b`"]], ["tests::a::b"]))
         self.assertEqual(workflow_lines("jobs: # all\n  # a comment\n      - run: x --y\n"), ["jobs:", "run: x --y"])
         self.assertTrue(in_workflow(["run: x --y"], "x --y") and not in_workflow(["run: x --y"], "x") and not in_workflow(["run: x"], ""))
+        two_jobs = "on: push\njobs:\n  a:\n    steps:\n      - run: x\n  # b\n  b:\n    steps:\n      - run: y # z\npermissions:\n  contents: read\n"
+        self.assertEqual(lines_of(two_jobs, "b"), ["on: push", "jobs:", "b:", "steps:", "run: y", "permissions:", "contents: read"])
+        self.assertEqual(lines_of(two_jobs, "c"), ["on: push", "jobs:", "permissions:", "contents: read"])

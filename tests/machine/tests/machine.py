@@ -2,6 +2,7 @@
 
 import pathlib
 import unittest
+from unittest import mock
 
 from tm import machine
 
@@ -53,6 +54,14 @@ class Machine(unittest.TestCase):
         self.assertIn("secboot", machine.FIRMWARE_CODE)
         self.assertEqual(given(command, "-machine"), ["q35,smm=on"])
         self.assertEqual(given(command, "-global"), ["driver=cfi.pflash01,property=secure,value=on"])
+
+    def test_an_emulated_machine_runs_its_processors_on_one_thread(self):
+        for kvm, accel, cpu in ((False, "tcg,thread=single", "max"), (True, "kvm", "host")):
+            with mock.patch.object(machine, "has_kvm", return_value=kvm):
+                command = machine.command(BOOT, pathlib.Path("/w/run"))
+            self.assertEqual((given(command, "-accel"), given(command, "-cpu")), ([accel], [cpu]))
+            # The image sees the same number of processors either way.
+            self.assertEqual(given(command, "-smp"), [str(machine.processors())])
 
     def test_a_reset_ends_the_run_unless_the_scenario_allows_it(self):
         self.assertIn("-no-reboot", machine.command(BOOT, pathlib.Path("/w/run")))

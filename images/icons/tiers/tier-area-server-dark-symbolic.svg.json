@@ -1,0 +1,31 @@
+{
+  "ai_generated": false,
+  "brief": "Sizes of tier icon tier-area-server dark.",
+  "bytes": 652,
+  "created": "2026-12-13",
+  "file": "tier-area-server-dark-symbolic.svg",
+  "item": "ART-10.3",
+  "method": "svg-export",
+  "review": {
+    "date": "2026-12-13",
+    "note": "Owner approved on 2026-12-14 after review rounds 1 to 5.",
+    "state": "approved"
+  },
+  "schema": 1,
+  "seed": null,
+  "sha256": "6d48042c6f2c78f948fde3fc3f666fa935c3d57cd1c977c8adc69425d7663adf",
+  "size": {
+    "height": 24.0,
+    "width": 24.0
+  },
+  "step": "step-10-revisions",
+  "third_party": [],
+  "tool": {
+    "commit": "5bdf6177d39bbc760860b5f53d169c77cd23e941",
+    "name": "symbolic-svg",
+    "renderer": "rsvg-convert version 2.62.0",
+    "source": "tier-area-server-dark.svg",
+    "source_sha256": "3b2bc923fd7d095203a83880c002d24e70a0a63c9075fbcae4a238fb94cab31f",
+    "tools_dirty": true
+  }
+}

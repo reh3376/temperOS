@@ -1,31 +1,31 @@
 {
   "ai_generated": false,
-  "brief": "Exports of icon agent-identity light at 16 to 512 px.",
-  "bytes": 898,
+  "brief": "Sizes of agent icon agent-identity light.",
+  "bytes": 1406,
   "created": "2026-12-13",
   "file": "agent-identity-light-48.png",
-  "item": "ART-6.5",
+  "item": "ART-10.3",
   "method": "svg-export",
   "review": {
     "date": "2026-12-13",
-    "note": "Owner approved the icons on 2026-12-13.",
+    "note": "Owner approved on 2026-12-14 after review rounds 1 to 5.",
     "state": "approved"
   },
   "schema": 1,
   "seed": null,
-  "sha256": "7dd05d1b3026143e27a728b870819746db642856d783008b36635ba4fb17b36e",
+  "sha256": "71944f6f9456bdb337655bbd4ba6e1213b22ac9bdbccba10a37ddec06e21c17f",
   "size": {
     "height": 48,
     "width": 48
   },
-  "step": "step-6-icons",
+  "step": "step-10-revisions",
   "third_party": [],
   "tool": {
-    "commit": "47d3bc49f696706361398a44a287fc63e0a4448e",
+    "commit": "5bdf6177d39bbc760860b5f53d169c77cd23e941",
     "name": "rsvg-convert",
     "renderer": "rsvg-convert version 2.62.0",
     "source": "agent-identity-light.svg",
-    "source_sha256": "a5fb2eef60bfa39cfa257d0148a80d1d7725f9da449a5d604491fcb286a1ac87",
+    "source_sha256": "d36e417aa6bab409c5728355a6b4695bddd7ea0bcc02602ff14289f0ac62f148",
     "tools_dirty": true
   }
 }

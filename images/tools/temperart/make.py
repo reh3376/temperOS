@@ -141,6 +141,7 @@ def symbolic_svg(text: str) -> str:
             return match.group(0)
         return f'{match.group(1)}="#000000"'
 
+    text = re.sub(r'<rect width="[\d.]+" height="[\d.]+"(?: rx="[\d.]+")? fill="[^"]*"/>', '', text)  # a full-size background tile would hide everything
     return re.sub(r'\b(fill|stroke)="([^"]*)"', repl, text)
 
 

@@ -1,13 +1,13 @@
 """Step 7 web art (ART-7.1 to 7.3): favicon, touch icon, social card and repository banner.
 
-svg(kind, name, tagline): kind is favicon | touch | social | banner. Text is set from Inter as outlines (see wordmark.py).
+svg(kind, name, tagline): kind is favicon | touch | social | banner. Cards carry the lockup only, in the drawn lettering of letters.py; the tagline was dropped on 2026-12-13.
 """
 
 from __future__ import annotations
 
-from . import marks, wordmark
+from . import letters, marks, wordmark
 
-THIRD_PARTY = wordmark.THIRD_PARTY
+THIRD_PARTY: list = []
 
 
 def _mark(x: float, y: float, size: float, rx: float = 8) -> str:
@@ -16,22 +16,18 @@ def _mark(x: float, y: float, size: float, rx: float = 8) -> str:
             f'{marks._shapes(4, c["main"], c["accent"])}</g>')
 
 
-def _text(text: str, x: float, y: float, size: float, fill: str) -> str:
-    d, _, _, _ = wordmark.outlines(text, size)
-    return f'<path transform="translate({x:.2f} {y:.2f})" d="{d}" fill="{fill}"/>'
-
-
-def _card(w: int, h: int, name: str, tagline: str, unit: float, word: float, tag: float) -> str:
+def _card(w: int, h: int, name: str, unit: float) -> str:
+    """The horizontal lockup on the dark field, centred. No tagline: the drawn lettering is only the name."""
     c = marks.MODES["dark"]
-    x0 = w * 0.09
-    ymid = h / 2
-    _, ww, cap, _ = wordmark.outlines(name, word)
+    cap = unit * 0.50
+    g, ww, _ = letters.text(name, cap, c["ink"])
+    gap = unit * 0.36
+    x0 = (w - (unit + gap + ww)) / 2
+    ymid = h / 2 - h * 0.01
     return (f'<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 {w} {h}" width="{w}" height="{h}">'
             f'<rect width="{w}" height="{h}" fill="{c["tile"]}"/>'
             f'<rect x="0" y="{h - h * 0.012:.1f}" width="{w}" height="{h * 0.012:.1f}" fill="{c["accent"]}"/>'
-            f'{_mark(x0, ymid - unit / 2 - h * 0.04, unit)}'
-            f'{_text(name, x0 + unit + w * 0.04, ymid - h * 0.04 + cap / 2 - h * 0.02, word, c["ink"])}'
-            f'{_text(tagline, x0, ymid + unit / 2 + h * 0.10, tag, c["mute"])}</svg>')
+            f'{_mark(x0, ymid - unit / 2, unit)}<g transform="translate({x0 + unit + gap:.2f} {ymid + cap / 2:.2f})">{g}</g></svg>')
 
 
 def svg(kind: str = "favicon", name: str = "temperOS", tagline: str = "Reliable, temporally correct data on every tier of a plant.") -> str:
@@ -43,5 +39,5 @@ def svg(kind: str = "favicon", name: str = "temperOS", tagline: str = "Reliable,
         return (f'<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 64 64" width="64" height="64"><rect width="64" height="64" fill="{c["tile"]}"/>'
                 f'<g transform="translate(6.4 6.4) scale(0.8)">{marks._shapes(4, c["main"], c["accent"])}</g></svg>')
     if kind == "social":
-        return _card(1200, 630, name, tagline, 190, 120, 34)
-    return _card(1280, 640, name, tagline, 200, 128, 36)
+        return _card(1200, 630, name, 190)
+    return _card(1280, 640, name, 200)

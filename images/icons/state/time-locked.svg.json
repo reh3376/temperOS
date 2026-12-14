@@ -1,32 +1,32 @@
 {
   "ai_generated": false,
-  "brief": "Platform-state glyph time-locked, single colour, 24-unit grid; state shown by shape.",
-  "bytes": 317,
+  "brief": "Platform glyph time-locked.",
+  "bytes": 368,
   "created": "2026-12-13",
   "file": "time-locked.svg",
-  "item": "ART-5.3",
+  "item": "ART-10.4",
   "method": "script",
   "review": {
     "date": "2026-12-13",
-    "note": "Owner approved the 18 platform-state glyphs on 2026-12-13. Durability and link groups: 24 px minimum.",
+    "note": "Owner approved on 2026-12-14 after review rounds 1 to 5.",
     "state": "approved"
   },
   "schema": 1,
   "seed": null,
-  "sha256": "fc78138866f58d88879c9b22bc6cac53add024b96a4801cc26cd736bb90f48cd",
+  "sha256": "e3bd2b95e37659fbd281d9f679d4c2efb618311bd1a9b7a41024182447926d15",
   "size": {
     "height": 24.0,
     "width": 24.0
   },
-  "step": "step-5-glyphs",
+  "step": "step-10-revisions",
   "third_party": [],
   "tool": {
-    "commit": "47d3bc49f696706361398a44a287fc63e0a4448e",
+    "commit": "5bdf6177d39bbc760860b5f53d169c77cd23e941",
     "name": "temperart.gen.glyphs",
     "params": {
       "name": "time-locked"
     },
-    "script_sha256": "256fbbfba5551f7464c8c313ff3bcf0eea6573861f801383eb1411e3572c1258",
+    "script_sha256": "2094276bbca5d068c9b06eaf44492a62210c3f66c4057997a93779519c150934",
     "tools_dirty": true
   }
 }

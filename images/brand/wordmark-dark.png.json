@@ -1,31 +1,31 @@
 {
   "ai_generated": false,
-  "brief": "PNG of wordmark-dark at 1200 px wide, true aspect.",
-  "bytes": 28120,
+  "brief": "PNG of wordmark dark.",
+  "bytes": 46475,
   "created": "2026-12-13",
   "file": "wordmark-dark.png",
-  "item": "ART-2.3",
+  "item": "ART-10.1",
   "method": "svg-export",
   "review": {
     "date": "2026-12-13",
-    "note": "Owner approved the wordmark and lockups on 2026-12-13.",
+    "note": "Owner approved on 2026-12-14 after review rounds 1 to 5.",
     "state": "approved"
   },
   "schema": 1,
   "seed": null,
-  "sha256": "6a7f75e0a470beaffaf1b3080d1e446b50febf6658c824d06d74b70dcfecf95f",
+  "sha256": "e6d155e5475e771d93e4d28f1ac68fc1398b4b49386a11503302496ca75dbe5c",
   "size": {
-    "height": 253,
-    "width": 1200
+    "height": 478,
+    "width": 1600
   },
-  "step": "step-2-identity",
+  "step": "step-10-revisions",
   "third_party": [],
   "tool": {
-    "commit": "47d3bc49f696706361398a44a287fc63e0a4448e",
+    "commit": "5bdf6177d39bbc760860b5f53d169c77cd23e941",
     "name": "rsvg-convert",
     "renderer": "rsvg-convert version 2.62.0",
     "source": "wordmark-dark.svg",
-    "source_sha256": "c53c111c278e834d0b3f2f9e9963ce305201abe5ed0d93a8bc63e75fdd48165a",
+    "source_sha256": "58e79bf5c6d2850143a4e041a1e3470d5a5e12f1e94d26255981daa68b8dd51d",
     "tools_dirty": true
   }
 }

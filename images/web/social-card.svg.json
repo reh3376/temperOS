@@ -1,37 +1,32 @@
 {
   "ai_generated": false,
-  "brief": "Social card 1200 by 630: lockup and tagline on dark.",
-  "bytes": 39456,
+  "brief": "Social card with the chosen spacing.",
+  "bytes": 1863,
   "created": "2026-12-13",
   "file": "social-card.svg",
-  "item": "ART-7.2",
+  "item": "ART-10.2",
   "method": "script",
   "review": {
     "date": "2026-12-13",
-    "note": "Owner approved the web art and tagline on 2026-12-13.",
+    "note": "Owner approved on 2026-12-14 after review rounds 1 to 5.",
     "state": "approved"
   },
   "schema": 1,
   "seed": null,
-  "sha256": "61c9958b213d494535f411517bd757d0c1c8dff612799ee3dc7776c9ba1d2082",
+  "sha256": "422963d124f650970966a18c88041b4c6fa575698efe7eaa0408d6b7d04b6341",
   "size": {
     "height": 630.0,
     "width": 1200.0
   },
-  "step": "step-7-web",
-  "third_party": [
-    {
-      "licence": "SIL Open Font License 1.1, copy kept in images/tools/fonts/inter/LICENSE.txt",
-      "what": "Inter 4.1, SemiBold, by The Inter Project Authors, set as outlines (github.com/rsms/inter, release v4.1)"
-    }
-  ],
+  "step": "step-10-revisions",
+  "third_party": [],
   "tool": {
-    "commit": "47d3bc49f696706361398a44a287fc63e0a4448e",
+    "commit": "5bdf6177d39bbc760860b5f53d169c77cd23e941",
     "name": "temperart.gen.web",
     "params": {
       "kind": "social"
     },
-    "script_sha256": "de5ce25b2ad81ec44f5c7324e6b1d68a560103962579ea6866ee59551267c08e",
+    "script_sha256": "6e8747bbecee5471336edf569d90b1a45fb6cf1ef427bb8a5eeec55ab7b6ce91",
     "tools_dirty": true
   }
 }

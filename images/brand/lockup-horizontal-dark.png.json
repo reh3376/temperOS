@@ -1,31 +1,31 @@
 {
   "ai_generated": false,
-  "brief": "PNG of lockup-horizontal-dark at 1200 px wide, true aspect.",
-  "bytes": 23364,
+  "brief": "PNG of lockup horizontal dark.",
+  "bytes": 36781,
   "created": "2026-12-13",
   "file": "lockup-horizontal-dark.png",
-  "item": "ART-2.3",
+  "item": "ART-10.1",
   "method": "svg-export",
   "review": {
     "date": "2026-12-13",
-    "note": "Owner approved the wordmark and lockups on 2026-12-13.",
+    "note": "Owner approved on 2026-12-14 after review rounds 1 to 5.",
     "state": "approved"
   },
   "schema": 1,
   "seed": null,
-  "sha256": "1274944cf9da05e76344b67a21f136c21958913b16356d327b3b37cd92b51b98",
+  "sha256": "748e9ea791d6d3804fe319bfb3efa4a86d7b3333cf15123fb9c89c0688967a83",
   "size": {
-    "height": 431,
-    "width": 1200
+    "height": 593,
+    "width": 1600
   },
-  "step": "step-2-identity",
+  "step": "step-10-revisions",
   "third_party": [],
   "tool": {
-    "commit": "47d3bc49f696706361398a44a287fc63e0a4448e",
+    "commit": "5bdf6177d39bbc760860b5f53d169c77cd23e941",
     "name": "rsvg-convert",
     "renderer": "rsvg-convert version 2.62.0",
     "source": "lockup-horizontal-dark.svg",
-    "source_sha256": "619861be14126f81fb6520b541c03559fd24fda9cd99b7a5bf6cf906c9f4284e",
+    "source_sha256": "f37deba76f171fde096987a202ad0279016dd8dda5526a986f12588f627c0d6d",
     "tools_dirty": true
   }
 }

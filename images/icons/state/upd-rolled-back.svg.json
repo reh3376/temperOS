@@ -1,32 +1,32 @@
 {
   "ai_generated": false,
-  "brief": "Platform-state glyph upd-rolled-back, single colour, 24-unit grid; state shown by shape.",
-  "bytes": 514,
+  "brief": "Platform glyph upd-rolled-back.",
+  "bytes": 647,
   "created": "2026-12-13",
   "file": "upd-rolled-back.svg",
-  "item": "ART-5.3",
+  "item": "ART-10.4",
   "method": "script",
   "review": {
     "date": "2026-12-13",
-    "note": "Owner approved the 18 platform-state glyphs on 2026-12-13. Durability and link groups: 24 px minimum.",
+    "note": "Owner approved on 2026-12-14 after review rounds 1 to 5.",
     "state": "approved"
   },
   "schema": 1,
   "seed": null,
-  "sha256": "8402cc6fcc37acecf6059b7ec45ced0144ab5db9d4c11de8e660415fb392b8a9",
+  "sha256": "3547f9c68118c4e2448b96c2483d2c22b86a33d90923828552b1392c4a36f0b2",
   "size": {
     "height": 24.0,
     "width": 24.0
   },
-  "step": "step-5-glyphs",
+  "step": "step-10-revisions",
   "third_party": [],
   "tool": {
-    "commit": "47d3bc49f696706361398a44a287fc63e0a4448e",
+    "commit": "5bdf6177d39bbc760860b5f53d169c77cd23e941",
     "name": "temperart.gen.glyphs",
     "params": {
       "name": "upd-rolled-back"
     },
-    "script_sha256": "256fbbfba5551f7464c8c313ff3bcf0eea6573861f801383eb1411e3572c1258",
+    "script_sha256": "7187c135fa978718c500225b1867e0bfed41fdfd756eb9bc1de9894f4167e820",
     "tools_dirty": true
   }
 }

@@ -35,7 +35,7 @@
 | 2 Identity | The mark, wordmark, palette and type that every later step uses | Before Steps 3 to 8 | Done: mark, wordmark, lockups, palette and type notes approved or recorded 2026-12-13 |
 | 3 Boot and install | What shows from power-on to the first screen | Phase 0, Part B, as a placeholder for the boot proofs | In review: ART-3.1 done, 3.2 and 3.3 held |
 | 4 Engineering station | Wallpapers, login and lock backgrounds | Phase 4 (engineering stations) | Done: wallpapers (two designs) and login backgrounds approved 2026-12-13 |
-| 5 Operator kiosk | Idle and waiting screens, platform-state glyphs | Phase 2 (read-only operator kiosk) | Done: idle, waiting and 18 glyphs approved 2026-12-13 |
+| 5 Operator kiosk | Idle and waiting screens, platform-state glyphs | Phase 2 (read-only operator kiosk) | Done: idle, waiting and 15 state glyphs approved 2026-12-13; the three durability glyphs were replaced by the ten ISA-95 hierarchy glyphs on 2026-12-14 |
 | 6 Icons | Distributor logo, tier icons, core-agent icons, application icons | With the first station that shows them | Done: distributor logo, six tier icons and four core-agent icons approved 2026-12-13 (application icons held) |
 | 7 Web and docs | Favicon set, social card, repository banner, diagram colours | Public launch, after trademark clearance | Done: favicon set, social card, banner and Mermaid theme approved 2026-12-13 (not to be published before trademark clearance) |
 | 8 Screen savers | A small set of calm stills for engineering stations ([Q4](#open-questions)) | After Step 4 | Done: three idle stills approved 2026-12-13 |
@@ -189,7 +189,7 @@ The directions are starting points. The owner may add, drop or combine them.
 | ID | Item | Files | How made | Status |
 |---|---|---|---|---|
 | ART-2.1 | The mark: three candidates, then one. Drawn on a 64-unit grid and checked at 16 px, in one colour, and on light and dark. No letters. | `brand/mark.svg` and PNG sizes | Hand-built SVG | Done: candidate 4 (simplified offset traces), approved 2026-12-13, filed in `brand/mark/`. Not committed yet. |
-| ART-2.2 | The wordmark: the name set in an open-licence typeface and converted to outlines, with a script that sets it again for another name (the rename kit) | `brand/wordmark.svg` | Script | Done: Inter SemiBold outlines, approved 2026-12-13, filed in `brand/`. The generator is `images/tools/temperart/gen/wordmark.py`; another name gives the same set. |
+| ART-2.2 | The wordmark: the name set in an open-licence typeface and converted to outlines, with a script that sets it again for another name (the rename kit) | `brand/wordmark.svg` | Script | Done: drawn monoline lettering with the owner's chosen spacing, approved 2026-12-14, filed in `brand/`. The first set (Inter SemiBold) was rejected. The letters are in `images/tools/temperart/gen/letters.py`; another name needs its letters drawn first. |
 | ART-2.3 | Lockups: the mark beside the wordmark, and above it, with clear space and a smallest size | `brand/` | SVG | Done: horizontal and stacked lockups, approved 2026-12-13, filed in `brand/`. |
 | ART-2.4 | The colour set: names, values and uses, in light and dark, with the tempering gradient defined as data and every pair checked for contrast | `brand/palette.json` and a table | By hand | Done: `brand/palette.json`, contrast checked, one gap noted in the file. |
 | ART-2.5 | One-colour versions: black, white and a single brand colour | `brand/` | Script, from the SVG | Done: one-colour lockups and mark, filed in `brand/`. |
@@ -243,8 +243,8 @@ The kiosk runs forge-display full-screen ([ADR-035](../docs/temperOS-design-pack
 | ID | Item | Files | How made | Status |
 |---|---|---|---|---|
 | ART-6.1 | The distributor logo: the mark as the icon that os-release names, with a symbolic version, shown on About screens | `icons/distributor/` | Hand-built SVG | Done: approved 2026-12-13, filed in `icons/distributor/`. |
-| ART-6.2 | Tier icons (6): edge gateway, line or cell server, plant cluster, operator station, engineering station, enterprise ([executive summary](../docs/temperOS-design-package/00-executive-summary.md)) | `icons/tiers/` | Hand-built SVG | Done: approved 2026-12-13, filed in `icons/tiers/`. |
-| ART-6.3 | Core-agent icons (4): time authority, data plane, governance, identity ([ADR-004](../docs/temperOS-design-package/adr/ADR-004-core-agent-scope.md)) | `icons/agents/` | Hand-built SVG | Done: approved 2026-12-13, filed in `icons/agents/`. |
+| ART-6.2 | Tier icons (6): edge gateway, area server, plant cluster (site, as a hub and spokes), operator station, engineering station, enterprise (with tOS). There is no cell server ([executive summary](../docs/temperOS-design-package/00-executive-summary.md)) | `icons/tiers/` | Hand-built SVG | Done: approved 2026-12-14 after review, filed in `icons/tiers/`. |
+| ART-6.3 | Core-agent icons (4): time authority, data plane, governance, identity ([ADR-004](../docs/temperOS-design-package/adr/ADR-004-core-agent-scope.md)) | `icons/agents/` | Hand-built SVG | Done: approved 2026-12-14 after review (check mark added to governance, id added to identity), filed in `icons/agents/`. |
 | ART-6.4 | Application icons for temperOS's own graphical programs | `icons/apps/` | Hand-built SVG | Held: none is named in the design, and forge-display and Velocitty bring their own ([Q3](#open-questions)) |
 | ART-6.5 | The export set for every icon: SVG, PNG at 16, 24, 32, 48, 64, 128, 256 and 512, and a one-colour symbolic SVG | Next to each icon | Script | Done: SVG, eight PNG sizes and a symbolic SVG for each icon, approved 2026-12-13. |
 

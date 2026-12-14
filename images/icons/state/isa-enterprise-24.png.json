@@ -1,0 +1,31 @@
+{
+  "ai_generated": false,
+  "brief": "Sizes of glyph isa-enterprise.",
+  "bytes": 944,
+  "created": "2026-12-13",
+  "file": "isa-enterprise-24.png",
+  "item": "ART-10.4",
+  "method": "svg-export",
+  "review": {
+    "date": "2026-12-13",
+    "note": "Owner approved on 2026-12-14 after review rounds 1 to 5.",
+    "state": "approved"
+  },
+  "schema": 1,
+  "seed": null,
+  "sha256": "56905d82338361f6041668eaf83e5143b67924eb448ac4d881b1e8be3a0c7863",
+  "size": {
+    "height": 24,
+    "width": 24
+  },
+  "step": "step-10-revisions",
+  "third_party": [],
+  "tool": {
+    "commit": "5bdf6177d39bbc760860b5f53d169c77cd23e941",
+    "name": "rsvg-convert",
+    "renderer": "rsvg-convert version 2.62.0",
+    "source": "isa-enterprise.svg",
+    "source_sha256": "ccb6e0e220a489c11ed8e172af9d1ca97a53f527cc34523e8fbf48f643af5fe5",
+    "tools_dirty": true
+  }
+}

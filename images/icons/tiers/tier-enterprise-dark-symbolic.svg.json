@@ -1,31 +1,31 @@
 {
   "ai_generated": false,
-  "brief": "Exports of icon tier-enterprise dark at 16 to 512 px.",
-  "bytes": 555,
+  "brief": "Sizes of tier icon enterprise dark.",
+  "bytes": 1036,
   "created": "2026-12-13",
   "file": "tier-enterprise-dark-symbolic.svg",
-  "item": "ART-6.5",
+  "item": "ART-10.3",
   "method": "svg-export",
   "review": {
     "date": "2026-12-13",
-    "note": "Owner approved the icons on 2026-12-13.",
+    "note": "Owner approved on 2026-12-14 after review rounds 1 to 5.",
     "state": "approved"
   },
   "schema": 1,
   "seed": null,
-  "sha256": "f64da43aba774c6473576f5c61b2e9d44a0633dc1744464f782ee2f1fef0a056",
+  "sha256": "31d644aacc1b6ee23a6d7648b987defc839eb9f870575a3c9c73017360c055cb",
   "size": {
     "height": 24.0,
     "width": 24.0
   },
-  "step": "step-6-icons",
+  "step": "step-10-revisions",
   "third_party": [],
   "tool": {
-    "commit": "47d3bc49f696706361398a44a287fc63e0a4448e",
+    "commit": "5bdf6177d39bbc760860b5f53d169c77cd23e941",
     "name": "symbolic-svg",
     "renderer": "rsvg-convert version 2.62.0",
     "source": "tier-enterprise-dark.svg",
-    "source_sha256": "8e236c65cf6c76cd80207327ae21932b858e898bfd9115b3b3c42cd513453b0b",
+    "source_sha256": "c074010abd46b83e67ee7b0757be357b9828ea92960a668c200d7197c46f0e0b",
     "tools_dirty": true
   }
 }

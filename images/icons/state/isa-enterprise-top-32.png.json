@@ -1,0 +1,31 @@
+{
+  "ai_generated": false,
+  "brief": "Sizes of glyph isa-enterprise-top.",
+  "bytes": 1454,
+  "created": "2026-12-13",
+  "file": "isa-enterprise-top-32.png",
+  "item": "ART-10.4",
+  "method": "svg-export",
+  "review": {
+    "date": "2026-12-13",
+    "note": "Owner approved on 2026-12-14 after review rounds 1 to 5.",
+    "state": "approved"
+  },
+  "schema": 1,
+  "seed": null,
+  "sha256": "1aef841803addbfaef746ec53ac562a4a7c0a962e6a2d75558eb88382b17d4db",
+  "size": {
+    "height": 32,
+    "width": 32
+  },
+  "step": "step-10-revisions",
+  "third_party": [],
+  "tool": {
+    "commit": "5bdf6177d39bbc760860b5f53d169c77cd23e941",
+    "name": "rsvg-convert",
+    "renderer": "rsvg-convert version 2.62.0",
+    "source": "isa-enterprise-top.svg",
+    "source_sha256": "5d2a3fc3dd925df259f93f9731a8de5ee9df24e25db3ac042b18e014a9762fec",
+    "tools_dirty": true
+  }
+}

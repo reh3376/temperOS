@@ -1,31 +1,31 @@
 {
   "ai_generated": false,
-  "brief": "Exports of glyph time-holdover at 16, 24 and 32 px plus symbolic SVG.",
-  "bytes": 940,
+  "brief": "Sizes of glyph time-holdover.",
+  "bytes": 932,
   "created": "2026-12-13",
   "file": "time-holdover-24.png",
-  "item": "ART-5.3",
+  "item": "ART-10.4",
   "method": "svg-export",
   "review": {
     "date": "2026-12-13",
-    "note": "Owner approved the 18 platform-state glyphs on 2026-12-13. Durability and link groups: 24 px minimum.",
+    "note": "Owner approved on 2026-12-14 after review rounds 1 to 5.",
     "state": "approved"
   },
   "schema": 1,
   "seed": null,
-  "sha256": "0df668a40356513a5cb0beefcc2a72d7ced48304a4a7060ea992f9afac979a41",
+  "sha256": "38bc13aeca068a41f4ca370843797c442ac2d5210ad67e3e0a7d0b9f95799ede",
   "size": {
     "height": 24,
     "width": 24
   },
-  "step": "step-5-glyphs",
+  "step": "step-10-revisions",
   "third_party": [],
   "tool": {
-    "commit": "47d3bc49f696706361398a44a287fc63e0a4448e",
+    "commit": "5bdf6177d39bbc760860b5f53d169c77cd23e941",
     "name": "rsvg-convert",
     "renderer": "rsvg-convert version 2.62.0",
     "source": "time-holdover.svg",
-    "source_sha256": "5fb5a1df16e6638694142cf1221f641c70bb61d6787cb7855157ad1f0f81d3bd",
+    "source_sha256": "5d8abba37f0660ab01d74edd0e22e7d12e3c73e0e4b7b5fcec16867f9e18f983",
     "tools_dirty": true
   }
 }

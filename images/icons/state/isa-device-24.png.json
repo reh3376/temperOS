@@ -1,0 +1,31 @@
+{
+  "ai_generated": false,
+  "brief": "Sizes of glyph isa-device.",
+  "bytes": 650,
+  "created": "2026-12-13",
+  "file": "isa-device-24.png",
+  "item": "ART-10.4",
+  "method": "svg-export",
+  "review": {
+    "date": "2026-12-13",
+    "note": "Owner approved on 2026-12-14 after review rounds 1 to 5.",
+    "state": "approved"
+  },
+  "schema": 1,
+  "seed": null,
+  "sha256": "40545fc8d682efc684a3165c096e5c6bcc092b93336f2629f1541a15e1e6959e",
+  "size": {
+    "height": 24,
+    "width": 24
+  },
+  "step": "step-10-revisions",
+  "third_party": [],
+  "tool": {
+    "commit": "5bdf6177d39bbc760860b5f53d169c77cd23e941",
+    "name": "rsvg-convert",
+    "renderer": "rsvg-convert version 2.62.0",
+    "source": "isa-device.svg",
+    "source_sha256": "4f872c3caea460921fb62d383d02129c00964d14e1457a2a37ef3ece6846804a",
+    "tools_dirty": true
+  }
+}

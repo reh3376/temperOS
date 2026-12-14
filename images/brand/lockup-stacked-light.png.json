@@ -1,31 +1,31 @@
 {
   "ai_generated": false,
-  "brief": "PNG of lockup-stacked-light at 1200 px wide, true aspect.",
-  "bytes": 31485,
+  "brief": "PNG of lockup stacked light.",
+  "bytes": 50730,
   "created": "2026-12-13",
   "file": "lockup-stacked-light.png",
-  "item": "ART-2.3",
+  "item": "ART-10.1",
   "method": "svg-export",
   "review": {
     "date": "2026-12-13",
-    "note": "Owner approved the wordmark and lockups on 2026-12-13.",
+    "note": "Owner approved on 2026-12-14 after review rounds 1 to 5.",
     "state": "approved"
   },
   "schema": 1,
   "seed": null,
-  "sha256": "f471c1a456fcfb4bd18e930feea97e085952110d4dd130e39e966d48beafdd56",
+  "sha256": "9a54795aae9ed211d487ef6d1c76331812c92961a09532831bcf3245fb3f63db",
   "size": {
-    "height": 782,
-    "width": 1200
+    "height": 1399,
+    "width": 1600
   },
-  "step": "step-2-identity",
+  "step": "step-10-revisions",
   "third_party": [],
   "tool": {
-    "commit": "47d3bc49f696706361398a44a287fc63e0a4448e",
+    "commit": "5bdf6177d39bbc760860b5f53d169c77cd23e941",
     "name": "rsvg-convert",
     "renderer": "rsvg-convert version 2.62.0",
     "source": "lockup-stacked-light.svg",
-    "source_sha256": "b1ff84dd4507c0e6bcf8c077d6cf8141d5f030a5a3ad187d6c50fd8100eb63ae",
+    "source_sha256": "650a018e96d93d285da33fe272146418efbd180dc18428a597a8f0f2024420a9",
     "tools_dirty": true
   }
 }

@@ -1,0 +1,31 @@
+{
+  "ai_generated": false,
+  "brief": "Sizes of glyph isa-site-top.",
+  "bytes": 604,
+  "created": "2026-12-13",
+  "file": "isa-site-top-16.png",
+  "item": "ART-10.4",
+  "method": "svg-export",
+  "review": {
+    "date": "2026-12-13",
+    "note": "Owner approved on 2026-12-14 after review rounds 1 to 5.",
+    "state": "approved"
+  },
+  "schema": 1,
+  "seed": null,
+  "sha256": "ae229eb3ff81808a25b349abc35b9f13432d512a777d0401f0cc5f7157db431b",
+  "size": {
+    "height": 16,
+    "width": 16
+  },
+  "step": "step-10-revisions",
+  "third_party": [],
+  "tool": {
+    "commit": "5bdf6177d39bbc760860b5f53d169c77cd23e941",
+    "name": "rsvg-convert",
+    "renderer": "rsvg-convert version 2.62.0",
+    "source": "isa-site-top.svg",
+    "source_sha256": "4a3e4e0de1d2054c38fb5568511dc853b3f4106177270d005319c22f987c2c54",
+    "tools_dirty": true
+  }
+}

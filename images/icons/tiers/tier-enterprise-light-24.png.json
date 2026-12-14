@@ -1,31 +1,31 @@
 {
   "ai_generated": false,
-  "brief": "Exports of icon tier-enterprise light at 16 to 512 px.",
-  "bytes": 437,
+  "brief": "Sizes of tier icon enterprise light.",
+  "bytes": 761,
   "created": "2026-12-13",
   "file": "tier-enterprise-light-24.png",
-  "item": "ART-6.5",
+  "item": "ART-10.3",
   "method": "svg-export",
   "review": {
     "date": "2026-12-13",
-    "note": "Owner approved the icons on 2026-12-13.",
+    "note": "Owner approved on 2026-12-14 after review rounds 1 to 5.",
     "state": "approved"
   },
   "schema": 1,
   "seed": null,
-  "sha256": "9af217a7e0cbeb61f2bd5ec5146b3c845ef6bb3db6c8d169ca63bb8a46d518b4",
+  "sha256": "7f80e8ae09382b3869e2d13c81d09c8c5ab5d57585d93aa5298afedcd11efbb8",
   "size": {
     "height": 24,
     "width": 24
   },
-  "step": "step-6-icons",
+  "step": "step-10-revisions",
   "third_party": [],
   "tool": {
-    "commit": "47d3bc49f696706361398a44a287fc63e0a4448e",
+    "commit": "5bdf6177d39bbc760860b5f53d169c77cd23e941",
     "name": "rsvg-convert",
     "renderer": "rsvg-convert version 2.62.0",
     "source": "tier-enterprise-light.svg",
-    "source_sha256": "e6aaadf8e8b2f8c3672d381f5187163221a32b63eb8de0d9f0b07569d0842fb5",
+    "source_sha256": "0f196dd2bb5e4d29cb7586a1a2fe00c39ab966b2beafa22982e2062c3c7664be",
     "tools_dirty": true
   }
 }

@@ -1,0 +1,31 @@
+{
+  "ai_generated": false,
+  "brief": "Sizes of glyph isa-site.",
+  "bytes": 1281,
+  "created": "2026-12-13",
+  "file": "isa-site-32.png",
+  "item": "ART-10.4",
+  "method": "svg-export",
+  "review": {
+    "date": "2026-12-13",
+    "note": "Owner approved on 2026-12-14 after review rounds 1 to 5.",
+    "state": "approved"
+  },
+  "schema": 1,
+  "seed": null,
+  "sha256": "6e56df862c27c828c7761aa46b91836571e0c81ccb528e24b28dac79cc6c2f65",
+  "size": {
+    "height": 32,
+    "width": 32
+  },
+  "step": "step-10-revisions",
+  "third_party": [],
+  "tool": {
+    "commit": "5bdf6177d39bbc760860b5f53d169c77cd23e941",
+    "name": "rsvg-convert",
+    "renderer": "rsvg-convert version 2.62.0",
+    "source": "isa-site.svg",
+    "source_sha256": "2ce94cdc1b67a98cc663ccce4e533400623356dd824dc65b2b788264f978dbf7",
+    "tools_dirty": true
+  }
+}

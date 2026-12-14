@@ -1,32 +1,32 @@
 {
   "ai_generated": false,
-  "brief": "Platform-state glyph time-lost, single colour, 24-unit grid; state shown by shape.",
-  "bytes": 337,
+  "brief": "Platform glyph time-lost.",
+  "bytes": 492,
   "created": "2026-12-13",
   "file": "time-lost.svg",
-  "item": "ART-5.3",
+  "item": "ART-10.4",
   "method": "script",
   "review": {
     "date": "2026-12-13",
-    "note": "Owner approved the 18 platform-state glyphs on 2026-12-13. Durability and link groups: 24 px minimum.",
+    "note": "Owner approved on 2026-12-14 after review rounds 1 to 5.",
     "state": "approved"
   },
   "schema": 1,
   "seed": null,
-  "sha256": "d729343aa6887da5d4e2df2637d59cf33452e5508d1956f6621510253800d50d",
+  "sha256": "f56e99ff298d80706df6210b1a82db8204a74b8111ce0a3e7d04c761f6187b59",
   "size": {
     "height": 24.0,
     "width": 24.0
   },
-  "step": "step-5-glyphs",
+  "step": "step-10-revisions",
   "third_party": [],
   "tool": {
-    "commit": "47d3bc49f696706361398a44a287fc63e0a4448e",
+    "commit": "5bdf6177d39bbc760860b5f53d169c77cd23e941",
     "name": "temperart.gen.glyphs",
     "params": {
       "name": "time-lost"
     },
-    "script_sha256": "256fbbfba5551f7464c8c313ff3bcf0eea6573861f801383eb1411e3572c1258",
+    "script_sha256": "2094276bbca5d068c9b06eaf44492a62210c3f66c4057997a93779519c150934",
     "tools_dirty": true
   }
 }

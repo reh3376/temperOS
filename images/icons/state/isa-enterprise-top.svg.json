@@ -1,0 +1,32 @@
+{
+  "ai_generated": false,
+  "brief": "Platform glyph isa-enterprise-top, smaller star.",
+  "bytes": 1576,
+  "created": "2026-12-13",
+  "file": "isa-enterprise-top.svg",
+  "item": "ART-10.4",
+  "method": "script",
+  "review": {
+    "date": "2026-12-13",
+    "note": "Owner approved on 2026-12-14 after review rounds 1 to 5.",
+    "state": "approved"
+  },
+  "schema": 1,
+  "seed": null,
+  "sha256": "5d2a3fc3dd925df259f93f9731a8de5ee9df24e25db3ac042b18e014a9762fec",
+  "size": {
+    "height": 24.0,
+    "width": 24.0
+  },
+  "step": "step-10-revisions",
+  "third_party": [],
+  "tool": {
+    "commit": "5bdf6177d39bbc760860b5f53d169c77cd23e941",
+    "name": "temperart.gen.glyphs",
+    "params": {
+      "name": "isa-enterprise-top"
+    },
+    "script_sha256": "04a0cae1e5643fb3215e637d1aafaefe0b080fccc807518e7a9bb1289945ddbf",
+    "tools_dirty": true
+  }
+}

@@ -1,32 +1,32 @@
 {
   "ai_generated": false,
-  "brief": "Platform-state glyph time-holdover, single colour, 24-unit grid; state shown by shape.",
-  "bytes": 364,
+  "brief": "Platform glyph time-holdover.",
+  "bytes": 393,
   "created": "2026-12-13",
   "file": "time-holdover.svg",
-  "item": "ART-5.3",
+  "item": "ART-10.4",
   "method": "script",
   "review": {
     "date": "2026-12-13",
-    "note": "Owner approved the 18 platform-state glyphs on 2026-12-13. Durability and link groups: 24 px minimum.",
+    "note": "Owner approved on 2026-12-14 after review rounds 1 to 5.",
     "state": "approved"
   },
   "schema": 1,
   "seed": null,
-  "sha256": "5fb5a1df16e6638694142cf1221f641c70bb61d6787cb7855157ad1f0f81d3bd",
+  "sha256": "5d8abba37f0660ab01d74edd0e22e7d12e3c73e0e4b7b5fcec16867f9e18f983",
   "size": {
     "height": 24.0,
     "width": 24.0
   },
-  "step": "step-5-glyphs",
+  "step": "step-10-revisions",
   "third_party": [],
   "tool": {
-    "commit": "47d3bc49f696706361398a44a287fc63e0a4448e",
+    "commit": "5bdf6177d39bbc760860b5f53d169c77cd23e941",
     "name": "temperart.gen.glyphs",
     "params": {
       "name": "time-holdover"
     },
-    "script_sha256": "256fbbfba5551f7464c8c313ff3bcf0eea6573861f801383eb1411e3572c1258",
+    "script_sha256": "2094276bbca5d068c9b06eaf44492a62210c3f66c4057997a93779519c150934",
     "tools_dirty": true
   }
 }

@@ -1,0 +1,128 @@
+#!/usr/bin/env bash
+# The test machine (ADR-066): builds stand-in images signed with throwaway keys, boots them in a
+# virtual machine with Secure Boot firmware and a software TPM, and judges what they did.
+#
+#   tests/machine/run [--require-kvm] [--out FOLDER]
+#
+#   --require-kvm   the absence of hardware virtualisation is a problem. CI runs with this.
+#   --out FOLDER    keep the run's records and build logs there. The folder is never inside a
+#                   git work tree.
+#
+# It needs Docker and nothing else. It ends with 0 only when every check held and every control
+# reported its problem. A pass here is preparation: an exit criterion is met on the bench.
+set -euo pipefail
+
+usage() {
+  echo "usage: tests/machine/run [--require-kvm] [--out FOLDER]" >&2
+  exit 2
+}
+
+problem() {
+  echo "PROBLEM $*" >&2
+  exit 1
+}
+
+# True when the path, or the nearest folder above it that exists, is inside a git work tree.
+inside_a_work_tree() {
+  local path=$1
+  while [ ! -d "$path" ]; do path=$(dirname "$path"); done
+  path=$(cd "$path" && pwd -P)
+  while :; do
+    if [ -e "$path/.git" ]; then return 0; fi
+    if [ "$path" = / ]; then return 1; fi
+    path=$(dirname "$path")
+  done
+}
+
+here=$(cd "$(dirname "${BASH_SOURCE[0]}")" && pwd -P)
+require_kvm=""
+out=""
+while [ $# -gt 0 ]; do
+  case "$1" in
+    --require-kvm) require_kvm="--require-kvm" ;;
+    --out) [ $# -ge 2 ] || usage; out=$2; shift ;;
+    *) usage ;;
+  esac
+  shift
+done
+
+# The folder for the records is checked before anything is made, and again once it exists.
+if [ -n "$out" ]; then
+  case "$out" in /*) ;; *) out=$PWD/$out ;; esac
+  case "/$out/" in */../*) problem "the folder for the records is written without '..': $out" ;; esac
+  if inside_a_work_tree "$out"; then
+    problem "the folder for the records is inside a git work tree: $out"
+  fi
+  mkdir -p "$out"
+  out=$(cd "$out" && pwd -P)
+  if inside_a_work_tree "$out"; then
+    problem "the folder for the records is inside a git work tree: $out"
+  fi
+fi
+
+command -v docker >/dev/null || problem "docker is not found, and the test machine runs in containers"
+workflow=$here/../../.github/workflows/ci.yml
+[ -f "$workflow" ] || problem "the CI workflow is not at $workflow, and the judge's own tests read it"
+
+# The two pins: the workshop's base image by digest, and the date of the archive snapshot.
+image=$(sed -n 's/^image=//p' "$here/workshop.pin")
+snapshot=$(sed -n 's/^snapshot=//p' "$here/workshop.pin")
+[ -n "$image" ] && [ -n "$snapshot" ] || problem "workshop.pin does not name an image and a snapshot"
+
+id=$(date -u +%Y%m%dt%H%M%S)-$$
+tag=temperos-test-machine:$id
+volume=temperos-test-machine-$id
+
+# Nothing of a run is kept: its containers, its work folder and its workshop are removed.
+cleanup() {
+  local status=$?
+  trap - EXIT
+  set +e
+  docker rm -f "$volume-build" "$volume-boot" "$volume-out" >/dev/null 2>&1
+  docker volume rm -f "$volume" >/dev/null 2>&1
+  docker image rm -f "$tag" >/dev/null 2>&1
+  exit "$status"
+}
+trap cleanup EXIT
+trap 'exit 130' INT TERM
+
+echo "test machine: the workshop, from $image at the snapshot of $snapshot"
+docker build --no-cache --build-arg "BASE=$image" --build-arg "SNAPSHOT=$snapshot" \
+  --file "$here/workshop/Dockerfile" --tag "$tag" "$here" \
+  || problem "the workshop was not built"
+docker volume create "$volume" >/dev/null
+
+status=0
+
+# The build stage. mkosi needs the right to mount, and the network for the archive snapshot. The
+# private test keys are made here and deleted here.
+docker run --rm --name "$volume-build" \
+  --cap-add SYS_ADMIN --security-opt seccomp=unconfined --security-opt apparmor=unconfined \
+  --volume "$volume:/work" "$tag" python3 -I stage.py build /work \
+  || status=$?
+
+# The boot stage. No privilege, no network and no private key. It is given the CI workflow's
+# text, because the workshop holds this folder and not the whole repository.
+if [ "$status" -eq 0 ]; then
+  kvm=""
+  if [ -e /dev/kvm ]; then kvm="--device /dev/kvm"; fi
+  # shellcheck disable=SC2086
+  docker run --rm --interactive --name "$volume-boot" \
+    --network none --cap-drop ALL --security-opt no-new-privileges $kvm \
+    --volume "$volume:/work" "$tag" python3 -I stage.py boot /work $require_kvm < "$workflow" \
+    || status=$?
+fi
+
+if [ -n "$out" ]; then
+  docker run --rm --name "$volume-out" --network none --cap-drop ALL --security-opt no-new-privileges \
+    --volume "$volume:/work:ro" "$tag" tar -C /work/out -cf - . | tar -C "$out" -xf - \
+    || problem "the records were not copied to $out"
+  echo "test machine: the records are in $out"
+fi
+
+if [ "$status" -eq 0 ]; then
+  echo "test machine: no problems, in $SECONDS s"
+else
+  echo "test machine: PROBLEMS, in $SECONDS s" >&2
+fi
+exit "$status"

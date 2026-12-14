@@ -1,0 +1,8 @@
+[Unit]
+Description=The scenario's sequence: install the update it names, or end the run
+After=standin-agent.service standin-report.service
+
+[Service]
+Type=oneshot
+ExecStart=/usr/local/bin/standin-driver
+StandardOutput=journal

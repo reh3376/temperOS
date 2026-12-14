@@ -1,0 +1,11 @@
+[Unit]
+Description=Stand-in for a version whose boot never completes: it crashes before boot-complete.target
+ConditionKernelCommandLine=standin.boot=crash
+Wants=data.mount
+After=data.mount local-fs.target systemd-cryptsetup@data.service
+Before=boot-complete.target systemd-bless-boot.service
+
+[Service]
+Type=oneshot
+ExecStart=/usr/local/bin/standin-crash
+StandardOutput=journal

@@ -33,6 +33,11 @@ mkosi.tools/
 *.raw
 *.efi
 
+# What a virtual machine leaves: firmware variable stores and software TPM state. A run of
+# tests/machine keeps its work in a Docker volume, and these are for whatever escapes one.
+*.fd
+*.permall
+
 # Local Claude Code settings
 .claude/settings.local.json
 

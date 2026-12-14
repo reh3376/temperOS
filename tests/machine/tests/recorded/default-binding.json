@@ -1,0 +1,276 @@
+{
+ "scenario": "default-binding",
+ "ending": "POWER_OFF",
+ "detail": "guest-shutdown",
+ "resets": 0,
+ "seconds": 64.7,
+ "given": {
+  "disk": "standin:default",
+  "store": "own",
+  "tpm": "new",
+  "from": "",
+  "witness": false,
+  "word": "none",
+  "files": {
+   "/EFI/BOOT/BOOTX64.EFI": {
+    "own": "own",
+    "second": "other"
+   },
+   "/EFI/Linux/standin-7.0.0-48-generic.efi": {
+    "own": "own",
+    "second": "other"
+   },
+   "/EFI/systemd/systemd-bootx64.efi": {
+    "own": "own",
+    "second": "other"
+   }
+  }
+ },
+ "left": {
+  "store": [
+   {
+    "name": "CustomMode",
+    "guid": "c076ec0c-7028-4399-a072-71ee5c448b9f",
+    "sha256": "6e340b9cffb37a989ca544e6bb780a2c78901d3fb33738768511a30617afa01d"
+   },
+   {
+    "name": "KEK",
+    "guid": "8be4df61-93ca-11d2-aa0d-00e098032b8c",
+    "sha256": "1955fae9bb934795fb1d3bb355f07e3ed473fd9babb0f70cebf9e6606a55fe18"
+   },
+   {
+    "name": "PK",
+    "guid": "8be4df61-93ca-11d2-aa0d-00e098032b8c",
+    "sha256": "1955fae9bb934795fb1d3bb355f07e3ed473fd9babb0f70cebf9e6606a55fe18"
+   },
+   {
+    "name": "SecureBootEnable",
+    "guid": "f0a30bc7-af08-4556-99c4-001009c93a44",
+    "sha256": "4bf5122f344554c53bde2ebb8cd2b7e3d1600ad631c385a5d7cce23c7785459a"
+   },
+   {
+    "name": "db",
+    "guid": "d719b2cb-3d3a-4596-a3bc-dad00e67656f",
+    "sha256": "1955fae9bb934795fb1d3bb355f07e3ed473fd9babb0f70cebf9e6606a55fe18"
+   },
+   {
+    "name": "dbx",
+    "guid": "d719b2cb-3d3a-4596-a3bc-dad00e67656f",
+    "sha256": "6cc1e93b2b3f263e5442e1717348ab721230c33d9f69a7265e8480fd7f087ff9"
+   },
+   {
+    "name": "certdb",
+    "guid": "d9bee56e-75dc-49d9-b4d7-b534210f637a",
+    "sha256": "fb5e512425fc9449316ec95969ebe71e2d576dbab833d61e2a5b9330fd70ee02"
+   },
+   {
+    "name": "VendorKeysNv",
+    "guid": "9073e4e0-60ec-4b6e-9903-4c223c260f3c",
+    "sha256": "4bf5122f344554c53bde2ebb8cd2b7e3d1600ad631c385a5d7cce23c7785459a"
+   },
+   {
+    "name": "FirmwareSecvarUpdaterVersion",
+    "guid": "a2f5da32-9e4c-4f6b-b3a1-7c8d5e6f0a1b",
+    "sha256": "67abdd721024f0ff4e0b3f4c2fc13bc5bad42d0b7851d456d88d203d15aaa450"
+   },
+   {
+    "name": "MTC",
+    "guid": "eb704011-1402-11d3-8e77-00a0c969723b",
+    "sha256": "67abdd721024f0ff4e0b3f4c2fc13bc5bad42d0b7851d456d88d203d15aaa450"
+   },
+   {
+    "name": "MemoryOverwriteRequestControlLock",
+    "guid": "bb983ccf-151d-40e1-a07b-4a17be168292",
+    "sha256": "6e340b9cffb37a989ca544e6bb780a2c78901d3fb33738768511a30617afa01d"
+   },
+   {
+    "name": "TCG2_DEVICE_DETECTION",
+    "guid": "6339d487-26ba-424b-9a5d-687e25d740bc",
+    "sha256": "dbc1b4c900ffe48d575b5da5c638040125f65db0fe3e24494b76ea986457d986"
+   },
+   {
+    "name": "TCG2_CONFIGURATION",
+    "guid": "6339d487-26ba-424b-9a5d-687e25d740bc",
+    "sha256": "dbc1b4c900ffe48d575b5da5c638040125f65db0fe3e24494b76ea986457d986"
+   },
+   {
+    "name": "TCG2_VERSION",
+    "guid": "6339d487-26ba-424b-9a5d-687e25d740bc",
+    "sha256": "711fb9bf224aab917e9a9dae8bb61a6bd382b999f5b421e970f7430d0a26d538"
+   },
+   {
+    "name": "Boot0000",
+    "guid": "8be4df61-93ca-11d2-aa0d-00e098032b8c",
+    "sha256": "7cecd39025081ffa990dbe7078111b2c15102f9da7ac85f25ce54935b9ae0a96"
+   },
+   {
+    "name": "Timeout",
+    "guid": "8be4df61-93ca-11d2-aa0d-00e098032b8c",
+    "sha256": "96a296d224f285c67bee93c30f8a309157f0daa35dc5b87e410b78630a09cfc7"
+   },
+   {
+    "name": "PlatformLang",
+    "guid": "8be4df61-93ca-11d2-aa0d-00e098032b8c",
+    "sha256": "6d045d0432f6e365c8a003ddb3a7721b7a1f66071812090dfe3361305256c2fc"
+   },
+   {
+    "name": "Lang",
+    "guid": "8be4df61-93ca-11d2-aa0d-00e098032b8c",
+    "sha256": "71872dcd42d448e768463ca21f5242b8d9f483497cd4a8c72d35f642a06fb5f6"
+   },
+   {
+    "name": "VarErrorFlag",
+    "guid": "04b37fe8-f6ae-480b-bdd5-37d98c5e89aa",
+    "sha256": "a8100ae6aa1940d0b663bb31cd466142ebbdbd5187131b92d93818987832eb89"
+   },
+   {
+    "name": "Boot0001",
+    "guid": "8be4df61-93ca-11d2-aa0d-00e098032b8c",
+    "sha256": "e52e99d0e07a49d2553de3de65e8da30fa0bddf34002a1fa17e8c79356c2e190"
+   },
+   {
+    "name": "Key0000",
+    "guid": "8be4df61-93ca-11d2-aa0d-00e098032b8c",
+    "sha256": "3667ecc11e3f64db305f28acfed60b853a501b133719305e3a125d9be9179359"
+   },
+   {
+    "name": "Key0001",
+    "guid": "8be4df61-93ca-11d2-aa0d-00e098032b8c",
+    "sha256": "e96920b080838248d3fb883085086b2cf1b619ceab0fc25b2cf6e11a13a4bf58"
+   },
+   {
+    "name": "ConOut",
+    "guid": "8be4df61-93ca-11d2-aa0d-00e098032b8c",
+    "sha256": "a9e5b97da758c830b83d88d9bd056c0e1727179d969874732318cf346afce463"
+   },
+   {
+    "name": "ConIn",
+    "guid": "8be4df61-93ca-11d2-aa0d-00e098032b8c",
+    "sha256": "eab6f5191feca04dc87a3cea98c026d638012e95b70347f31ca9d2811981d710"
+   },
+   {
+    "name": "ErrOut",
+    "guid": "8be4df61-93ca-11d2-aa0d-00e098032b8c",
+    "sha256": "d1abfe68f0f17b45aa6cfade8bfb50d2b62af4e85f954f3ca56f53aa0143068d"
+   },
+   {
+    "name": "Boot0002",
+    "guid": "8be4df61-93ca-11d2-aa0d-00e098032b8c",
+    "sha256": "7fc5e7561af28bcf9e0835f3701da4db53b324b90503fa5fcd94127deaa51c89"
+   },
+   {
+    "name": "BootOrder",
+    "guid": "8be4df61-93ca-11d2-aa0d-00e098032b8c",
+    "sha256": "771042ab19903664f075c65613976a8e20dfa482966ab505d6695e84ade772f5"
+   },
+   {
+    "name": "MemoryTypeInformation",
+    "guid": "4c19049f-4137-4dd3-9c10-8b97a83ffdfa",
+    "sha256": "c5dfe821ad4f0493015cf98cf53a72e52ead2c2917a1b42347fc95b2c9272eeb"
+   },
+   {
+    "name": "MemoryOverwriteRequestControl",
+    "guid": "e20939be-32d4-41be-a150-897f85d49829",
+    "sha256": "4bf5122f344554c53bde2ebb8cd2b7e3d1600ad631c385a5d7cce23c7785459a"
+   },
+   {
+    "name": "LoaderSystemToken",
+    "guid": "4a67b082-0a4c-41cf-b6c7-440b29bb8c4f",
+    "sha256": "3cb42afe1f8687c81ea6b446638fde042853dac42dbf7dfde998eb63df6d8878"
+   }
+  ],
+  "boot_files": [
+   "/EFI/BOOT/BOOTX64.EFI",
+   "/EFI/Linux/standin-7.0.0-48-generic.efi",
+   "/EFI/systemd/systemd-bootx64.efi",
+   "/System.map-7.0.0-48-generic",
+   "/config-7.0.0-48-generic",
+   "/loader/credentials/nvpcr-anchor.standin.cred",
+   "/loader/credentials/pcrlock.standin.cred",
+   "/loader/entries.srel",
+   "/loader/loader.conf",
+   "/loader/random-seed",
+   "/standin/scenario",
+   "/vmlinuz-7.0.0-48-generic"
+  ],
+  "agent_log": "",
+  "header": {
+   "keyslots": {
+    "0": {
+     "type": "luks2",
+     "key_size": 64,
+     "af": {
+      "type": "luks1",
+      "stripes": 4000,
+      "hash": "sha512"
+     },
+     "area": {
+      "type": "raw",
+      "offset": "32768",
+      "size": "258048",
+      "encryption": "aes-xts-plain64",
+      "key_size": 64
+     },
+     "kdf": {
+      "type": "pbkdf2",
+      "hash": "sha512",
+      "iterations": 1000,
+      "salt": "SoUcKragN2GO9W4fBfdkFbYZVDKl4FJ8WpJiYR02Y6c="
+     }
+    }
+   },
+   "tokens": {
+    "0": {
+     "type": "systemd-tpm2",
+     "keyslots": [
+      "0"
+     ],
+     "tpm2-blob": "AJ4AIP4i10jUSRVogr0IYKvxv/P0sma9KftNKtMmMft3bGwqABA0qxmgbJUnDqEsVsVewpr9pNSfKhjicEwxplWbUtoPUkhilKNRJUKz/089Gz3YA6Lf/NvOHtedL7I0/KAdn0Am4SbF1Kt9Ly5muwt939pVjgH94RDJesWTmEXyyNJFDQG5UhLXgepzN6hRkldnzVFcMHr1c2Gq8OrVcgBOAAgACwAABBIAIAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAABAAIDkMMjJH6dAmZbVajsYOLY7S+Vdqop+qJvDtz1FZhhHn",
+     "tpm2-pcrs": [],
+     "tpm2-policy-hash": "0000000000000000000000000000000000000000000000000000000000000000",
+     "tpm2_srk": "gQAAAQAiAAuFZ1Wtjdb2/nw0hG61SpOa9qrcmFrsX1n/6DtXCtx+JAAAAAEAWgAjAAsAAwRyAAAABgCAAEMAEAADABAAIFiAS12LKykU8JgSKFP3eSrtlQhzUJf2xqJa32DCKfn9ACBnZKYsk6bCFXjX/bksBx+XDes9lv79FRPMPBT36H2f0w=="
+    }
+   },
+   "segments": {
+    "0": {
+     "type": "crypt",
+     "offset": "16777216",
+     "size": "dynamic",
+     "iv_tweak": "0",
+     "encryption": "aes-xts-plain64",
+     "sector_size": 512
+    }
+   },
+   "digests": {
+    "0": {
+     "type": "pbkdf2",
+     "keyslots": [
+      "0"
+     ],
+     "segments": [
+      "0"
+     ],
+     "hash": "sha256",
+     "iterations": 19907,
+     "salt": "x16Hv+UVebBR1QL4/xHgq4o09S1D7tA6uaPajv+ZfTE=",
+     "digest": "p+KV8V9gxxHfBygMSl8NzmKZ6uStcYcaYQhIh9dqRGo="
+    }
+   },
+   "config": {
+    "json_size": "12288",
+    "keyslots_size": "16744448"
+   }
+  }
+ },
+ "public": {
+  "own": {
+   "key_id": "d33e46c51ed27e77be2d2708587035d446624a9d",
+   "list_hash": "1955fae9bb934795fb1d3bb355f07e3ed473fd9babb0f70cebf9e6606a55fe18"
+  },
+  "second": {
+   "key_id": "e9c69499fd6b82533b7dcd5b312a6e61978f562c",
+   "list_hash": "bf3faf06a17e0dc5f841b7aed47913415bfe37bc1f8e65da3f5fe04e032149a6"
+  }
+ },
+ "console": "\u001b[2J\u001b[001;001H\u001b[=3h\u001b[2J\u001b[001;001H\u001b[2J\u001b[001;001H\u001b[8;042;160t\u001b[2J\u001b[001;001H\u001b[2J\u001b[001;001H\u001b[8;056;240t\u001b[2J\u001b[001;001HBdsDxe: loading Boot0002 \"UEFI Misc Device\" from PciRoot(0x0)/Pci(0x10,0x0)\r\nBdsDxe: starting Boot0002 \"UEFI Misc Device\" from PciRoot(0x0)/Pci(0x10,0x0)\r\n\u001bP+q6E616D65\u001b\\[    6.857906] systemd[1]: Failed to find module 'autofs4'\r\n\u001b[6n\u001b[32766;32766H\u001b[6n\u001b[!p\u001b]104\u001b\\\u001b[0m\u001b[?7h\u001b[1G\u001b[0J\u001b]3008;start=b189eabae84840328e87e3da55b0b51f;user=root;hostname=standin;machineid=39bb6edfbc444b6588c3cb2703008173;bootid=1d64a737652f4fda8fc6e6d92ab7cf9d;pid=1;pidfdid=1;comm=systemd;type=boot\u001b\\[\u001b[0;1;38:5:185mUNSUPP\u001b[0m] Starting of \u001b[0;1;39mproc-sys-fs-binfmt_mis\u2026\u001b[0mSystem Automount Point unsupported.\r\r\n\u001bP+q6E616D65\u001b\\\u001b[6n\u001b[32766;32766H\u001b[6n\u001b[!p\u001b]104\u001b\\\u001b[0m\u001b[?7h\u001b[1G\u001b[0J\u001b]3008;start=f8da8030d4ec402c9d94082c2dbfc46d;user=root;hostname=standin;machineid=e990eba84ad14165b29d0205458e8ca9;bootid=1d64a737652f4fda8fc6e6d92ab7cf9d;pid=1;pidfdid=1;comm=systemd;type=boot\u001b\\[   19.852463] systemd[1]: Failed to preset all unit: Unit /run/systemd/generator/data.mount is transient or generated\r\n[   19.852561] systemd[1]: Failed to preset all unit: Unit /run/systemd/generator/systemd-cryptsetup@data.service is transient or generated\r\n[   19.852596] systemd[1]: Failed to preset all unit: Unit /usr/lib/systemd/system/cryptdisks-early.service is masked\r\n[   19.852609] systemd[1]: Failed to preset all unit: Unit /usr/lib/systemd/system/cryptdisks.service is masked\r\n[   19.852622] systemd[1]: Failed to preset all unit: Unit /usr/lib/systemd/system/hwclock.service is masked\r\n[   19.852634] systemd[1]: Failed to preset all unit: Unit /usr/lib/systemd/system/x11-common.service is masked\r\n[   19.852646] systemd[1]: Failed to preset all unit: Unit /run/systemd/generator.late/boot.automount is transient or generated\r\n[   19.852658] systemd[1]: Failed to preset all unit: Unit /run/systemd/generator.late/boot.mount is transient or generated\r\n[   19.852670] systemd[1]: Failed to preset all unit: Unit /run/systemd/generator.late/-.mount is transient or generated\r\n\u001b[!p\u001b]104\u001b\\\u001b[0m\u001b[?7h\u001b[1G\u001b[0J\u001b[6n\u001b[32766;32766H\u001b[6n\u001b[!p\u001b]104\u001b\\\u001b[0m\u001b[?7h\u001b[1G\u001b[0J\u001b[6n\u001b[32766;32766H\u001b[6n\u001b]3008;start=233e6ad82779459985d908e1c4502a47;user=root;hostname=standin;machineid=e990eba84ad14165b29d0205458e8ca9;bootid=1d64a737652f4fda8fc6e6d92ab7cf9d;pid=372;pidfdid=8277;comm=(systemd-firstboot);servicename=systemd-firstboot.service;invocationid=322b4bf41bb84ad3a25be61be70af085;type=service\u001b\\REPORT v=1 role=standin phase=facts scenario=none version=1 boot=1 secureboot=1 setupmode=0 tpm=2 pcr7=A607882F01B721AE data=mounted entry=standin-7.0.0-48-generic.efi bootcount=none blessed=clean entries=standin-7.0.0-48-generic.efi rejected=none failed=none up=39.69\r\nREPORT v=1 role=standin phase=keys version=1 boot=1 platform=1 machine=0 secondary=1 builtin=5 mok=none ids=100437bb6de6e469b581e61cd66bce3ef4ed53af,14df34d1a87cf37625abec039ef2bf521249b969,242ade75ac4a15e50d50c84b0d45ff3eae707a03,365188c1d374d6b07c3c8f240f8ef722433d6a8b,4627603d2357a2a3f81006370894c221175893e9,4cf046892d6fd3c9a5b03f98d845f90851dc6a8c,61482aa2830d0ab2ad5af10b7250da9033ddcef0,61c038651aabdcf94bd0ac7ff06c7248db18c600,88f752e560a1e0737e31163a466ad7b70a850c19,a23db256491c2af7fc869785ac46390e41808e9c,a8d54bbb3825cfb94fa13c9f8a594a195c107b8d,c0746fd6c5da3ae827864651ad66ae47fe24b3e8,c1d57b8f6b743f23ee41f4f7ee292f06eecadfb9,d33e46c51ed27e77be2d2708587035d446624a9d,d541cef61dc7e793b7eb7e899970a2eef0b5dc8c\r\nREPORT v=1 role=standin phase=agent version=1 boot=1 health=pass agent=kept entry=standin-7.0.0-48-generic.efi blessed=clean entries=standin-7.0.0-48-generic.efi rejected=none up=40.71\r\nREPORT v=1 role=standin phase=step version=1 boot=1 step=end:report-only entries=standin-7.0.0-48-generic.efi rejected=none\r\n\u001b[!p\u001b]104\u001b\\\u001b[0m\u001b[?7h\u001b[1G\u001b[0J\u001b[6n\u001b[32766;32766H\u001b[6n\u001b]3008;end=fce6e04bdb1941c5bbe4cf8a1db37f51\u001b\\\u001b[!p\u001b]104\u001b\\\u001b[0m\u001b[?7h\u001b[1G\u001b[0J\u001b[6n\u001b[32766;32766H\u001b[6n\u001b]3008;end=233e6ad82779459985d908e1c4502a47\u001b\\\u001b]3008;end=f8da8030d4ec402c9d94082c2dbfc46d\u001b\\[   43.054730] reboot: Power down\r\n"
+}

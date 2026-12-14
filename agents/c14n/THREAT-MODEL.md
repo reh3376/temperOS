@@ -288,6 +288,7 @@ The worst memory found comes from arrays that hold one value each: two bytes of 
 ## 12. Changes
 
 - 2026-12-13: version 1. Before it was merged, three adversaries were set on it and on its test. They found no fault in the reader. They found that the test passed for models and workflows it should have refused, that two crate counts were true on aarch64 only, and that the timings matched no kept record. The test was corrected and extended, the counts now name both processor types, and the timings were measured again.
+- 2026-12-13: read again, because the CI workflow gained a second job, `machine`, which runs the [test machine](../../tests/machine/README.md). Nothing in this model changed. The `agents` job is as it was. The new job is given no right, no secret and no action but the checkout, and `tests::model::the_ci_job_is_as_the_model_says` holds that for the whole workflow. What the new job runs is modelled [beside it](../../tests/machine/THREAT-MODEL.md).
 
 ## Appendix: the CVSS 4.0 vectors
 

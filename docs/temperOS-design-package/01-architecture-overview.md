@@ -8,7 +8,7 @@
 
 ## Summary
 
-temperOS is one read-only core image that runs on every tier of a plant. The core carries four agents that every node needs to produce trustworthy data: time, durability, governance and identity. A node's role (edge gateway, line server, plant server, station, enterprise) comes from signed systemd-sysext layers added at provisioning. Applications and new technology run as OCI containers admitted by FxTS specs. Data moves up through NATS JetStream with end-to-end commit acknowledgement, is stored bitemporally against an ISA-95/88 model, and is served to people, systems and AI services through governed interfaces.
+temperOS is one read-only core image that runs on every tier of a plant. The core carries four agents that every node needs to produce trustworthy data: time, durability, governance and identity. A node's role (edge gateway, area server, plant server, station, enterprise) comes from signed systemd-sysext layers added at provisioning. Applications and new technology run as OCI containers admitted by FxTS specs. Data moves up through NATS JetStream with end-to-end commit acknowledgement, is stored bitemporally against an ISA-95/88 model, and is served to people, systems and AI services through governed interfaces.
 
 ## 1. Design principles
 
@@ -32,9 +32,9 @@ flowchart TB
         P3["Plant node 3"]
         AG["Access gateway (own node or VM)"]
     end
-    subgraph LINE["Line / cell tier"]
-        L1["Line server A (PTP boundary clock)"]
-        L2["Line server B (PTP boundary clock)"]
+    subgraph LINE["Area tier"]
+        L1["Area server A (PTP boundary clock)"]
+        L2["Area server B (PTP boundary clock)"]
     end
     subgraph EDGE["Edge tier"]
         G1["Edge gateway A1"]
@@ -78,9 +78,9 @@ flowchart TB
 | Lost | What keeps working |
 |---|---|
 | Enterprise link | Everything on site. Enterprise copies resume when the link returns. |
-| Plant cluster (all three nodes) | Lines, edges and operator HMIs. Edges keep buffering, and operator kiosks talk to their line server directly. Site-wide services (MES, updates, remote access) are unavailable until recovery. Station sign-in falls back to credentials cached on the station for recently authorized users (detail to be set in the identity contract). |
+| Plant cluster (all three nodes) | Lines, edges and operator HMIs. Edges keep buffering, and operator kiosks talk to their area server directly. Site-wide services (MES, updates, remote access) are unavailable until recovery. Station sign-in falls back to credentials cached on the station for recently authorized users (detail to be set in the identity contract). |
 | Two of the three plant nodes | The remaining node serves reads. The plant stops confirming commits, and lines and edges buffer until a second node returns ([ADR-056](adr/ADR-056-confirmed-commit-durability-level.md)). |
-| Line server | Edges buffer for up to 7 days at rated load. Operator kiosks on that line lose live data from the line store. |
+| Area server | Edges buffer for up to 7 days at rated load. Operator kiosks in that area lose live data from the area store. |
 | GNSS reference | The grandmaster runs on holdover and every value records the degraded clock quality. |
 | Remote access relay | Remote access only. Local operation is unaffected. |
 
@@ -89,7 +89,7 @@ flowchart TB
 ```mermaid
 flowchart TB
     subgraph IMG["Read-only A/B core image (dm-verity, signed UKI)"]
-        K["Kernel: PREEMPT_RT (edge, line) or generic (plant, stations)"]
+        K["Kernel: PREEMPT_RT (edge, area) or generic (plant, stations)"]
         SD["systemd, systemd-sysext, systemd-sysupdate"]
         subgraph CORE["Core agents (Rust)"]
             TA["Time authority"]
@@ -99,7 +99,7 @@ flowchart TB
         end
     end
     subgraph LAY["Signed sysext role layers"]
-        R1["Role: edge | line | plant | operator | engineering | enterprise"]
+        R1["Role: edge | area | plant | operator | engineering | enterprise"]
         R2["Platform layers: drivers, NATS, TimescaleDB, forge-display, forge-mes, access gateway, AI services"]
     end
     subgraph APP["OCI containers under Podman/systemd"]
@@ -126,8 +126,8 @@ sequenceDiagram
     participant Agt as Edge data plane agent
     participant Log as Edge fsync'd log
     participant Bus as NATS JetStream
-    participant Lsv as Line data plane agent
-    participant Sto as Line store (TimescaleDB)
+    participant Lsv as Area data plane agent
+    participant Sto as Area store (TimescaleDB)
     Dev->>Drv: Value (+ device timestamp if available)
     Drv->>Agt: Value, device time, acquisition mode, quality, unit
     Agt->>Agt: Add gateway timestamp (TAI), clock quality, identity, labels
@@ -142,10 +142,10 @@ sequenceDiagram
 
 Key properties:
 
-- **An acknowledged value survives power cuts, partitions and the loss of one plant node.** It stays in the edge log until the upstream store confirms the commit at the level its tier requires, for up to 7 days at rated load ([ADR-016](adr/ADR-016-edge-ride-through.md), [ADR-017](adr/ADR-017-nats-transport-agent-durability.md), [ADR-056](adr/ADR-056-confirmed-commit-durability-level.md)). A dead disk on an edge gateway or a line server can still lose values that the tier above has not confirmed ([ADR-059](adr/ADR-059-scope-of-the-zero-loss-claim.md)).
+- **An acknowledged value survives power cuts, partitions and the loss of one plant node.** It stays in the edge log until the upstream store confirms the commit at the level its tier requires, for up to 7 days at rated load ([ADR-016](adr/ADR-016-edge-ride-through.md), [ADR-017](adr/ADR-017-nats-transport-agent-durability.md), [ADR-056](adr/ADR-056-confirmed-commit-durability-level.md)). A dead disk on an edge gateway or an area server can still lose values that the tier above has not confirmed ([ADR-059](adr/ADR-059-scope-of-the-zero-loss-claim.md)).
 - **Duplicates are harmless.** Each value has a deterministic identity (signal, event time, version), and every store write is idempotent. A second, different payload under the same identity is stored as a recorded conflict and is never dropped ([ADR-055](adr/ADR-055-value-identity-and-conflicts.md)).
 - **Order comes from timestamps, not arrival.** The transport does not need to preserve global order ([ADR-008](adr/ADR-008-dual-timestamps.md)).
-- The same pattern repeats from line to plant and from plant to enterprise.
+- The same pattern repeats from area to plant and from plant to enterprise.
 
 ## 5. The command path
 
@@ -191,3 +191,7 @@ Details are in [specs/30-governance-and-fxts-contracts.md](specs/30-governance-a
 - The layer approach is on proof ([ADR-054](adr/ADR-054-role-layers-on-proof.md)).
 - Nodes boot with temperOS's own keys ([ADR-053](adr/ADR-053-secure-boot-own-keys.md)), and a node that holds CUI runs the generic kernel ([ADR-060](adr/ADR-060-cui-on-generic-kernel-fips-when-validated.md)).
 - The local APIs are defined by contracts, and no generator exists yet ([ADR-050](adr/ADR-050-fxts-work-pulled-forward.md)).
+
+## Changes since version 0.2
+
+- 2026-12-14: the second tier is the area server, and the line store is the area store; the "line or cell server" wording is replaced ([ADR-067](adr/ADR-067-area-server-replaces-line-or-cell-server.md)). No requirement changes.

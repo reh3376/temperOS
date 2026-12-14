@@ -8,7 +8,7 @@ This repository holds the design baseline (version 0.3, 2026-12-13) and its firs
 
 ## What temperOS is
 
-1. One read-only A/B core image runs on every tier, in a real-time or generic kernel variant: edge gateway, line server, plant cluster and stations.
+1. One read-only A/B core image runs on every tier, in a real-time or generic kernel variant: edge gateway, area server, plant cluster and stations.
 2. Four agents live in the core on every node: a time authority, a data plane agent that owns durability, an FxTS governance agent, and hardware-rooted identity.
 3. A node gets its role from signed systemd-sysext layers, an approach that Phase 0 puts on proof. Applications and new technology run as OCI containers admitted by FxTS specs.
 4. Every value carries two timestamps in TAI and is stored bitemporally. Nothing is overwritten.

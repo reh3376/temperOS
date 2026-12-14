@@ -81,7 +81,7 @@ Seven decisions are open. Each has a point by which it must be taken.
 | 3 | The licence line, and the conformity route under the EU Cyber Resilience Act | Before any offer in the EU | [ADR-062](adr/ADR-062-commercial-decisions-held-open.md) |
 | 4 | The long-life support promise | When a release is scoped | [ADR-062](adr/ADR-062-commercial-decisions-held-open.md) |
 | 5 | Who owns the platform key at a site, and how a recovery key is obtained when the plant is cut off | Phase 1, with the identity work | [ADR-053](adr/ADR-053-secure-boot-own-keys.md) |
-| 6 | The remedy for a dead disk on an edge gateway or a line server | Phase 1 exit | [ADR-059](adr/ADR-059-scope-of-the-zero-loss-claim.md) |
+| 6 | The remedy for a dead disk on an edge gateway or an area server | Phase 1 exit | [ADR-059](adr/ADR-059-scope-of-the-zero-loss-claim.md) |
 | 7 | The scope of a first release | After the lab slice passes its power-cut tests | [ADR-048](adr/ADR-048-delivery-solo-no-release-promised.md) |
 
 **Emergency remote access fallback.** When the remote relay or the broker is down during an emergency, the choices are:
@@ -116,3 +116,4 @@ These are not open decisions; they are values and schemas to set during Phases 0
 - 2026-12-09: A11 is done.
 - 2026-12-10: A15 is done. Docker's microVM tooling has no part in booting images. Images are booted and tested in a QEMU virtual machine with a software TPM.
 - 2026-12-13: A15's row is corrected. Its second rollback case was reverted by the boot counter, not by an agent ([ADR-066](adr/ADR-066-images-tested-in-a-virtual-machine-first.md)).
+- 2026-12-14: the second tier is the area server, and the line store is the area store; the "line or cell server" wording is replaced ([ADR-067](adr/ADR-067-area-server-replaces-line-or-cell-server.md)). No requirement changes.

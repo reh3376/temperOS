@@ -6,7 +6,7 @@
 | Acquisition mode | How a driver obtained a value: poll, subscription or report-by-exception. Part of temporal fidelity. |
 | As-of query | A query that returns data as the system knew it at a given record time. |
 | Bitemporal | Storing two times per record: valid time (when it happened) and record time (when the system learned it). |
-| Boundary clock | A PTP clock that receives time from upstream and serves it downstream. Line servers play this role. |
+| Boundary clock | A PTP clock that receives time from upstream and serves it downstream. Area servers play this role. |
 | Boundary contract | The FxTS contract every external integration profile must pass. |
 | Break-glass | A signed, time-limited, recorded override of a governance refusal. |
 | CIP | Common Industrial Protocol, carried by EtherNet/IP. |
@@ -18,7 +18,7 @@
 | CUI | Controlled unclassified information, as defined by the US government. |
 | Data class | A spec-defined classification that sets retention, handling and enclave rules for data. |
 | dm-verity | Linux kernel feature that verifies a read-only filesystem against a hash tree. |
-| Durability level | How many nodes hold a value durably when its commit is confirmed. A spec sets the level each tier requires: one at a line server, two of three at the plant. |
+| Durability level | How many nodes hold a value durably when its commit is confirmed. A spec sets the level each tier requires: one at an area server, two of three at the plant. |
 | Durable-log contract | The contract the edge store meets: append, sync before acknowledging, hold seven days, replay in order, release on a confirmed commit. It answers no history queries. |
 | FIPS 140-3 | US standard for validated cryptographic modules. |
 | FSMTS | Forge's single FxTS framework for machine state and process state. It replaced the working names FmsTS and FpsTS. It is designed and not yet built. |
@@ -54,3 +54,7 @@
 | UKI | Unified kernel image: kernel, initrd and command line in one signed EFI binary. |
 | Valid time | When the event a record describes happened (`t_valid`). |
 | `value_id` | The deterministic identity of a value, used as its idempotency key at every hop: a scheme version, then a hash of the signal key, the authoritative event time and the version. |
+
+## Changes since version 0.2
+
+- 2026-12-14: the second tier is the area server, and the line store is the area store; the "line or cell server" wording is replaced ([ADR-067](adr/ADR-067-area-server-replaces-line-or-cell-server.md)). No requirement changes.

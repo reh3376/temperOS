@@ -16,7 +16,7 @@ MODES = {"dark": ("#dde2e7", "#e2c58c", "#20262c"), "light": ("#2d3842", "#a8895
 TIERS = ["tier-edge-gateway", "tier-area-server", "tier-plant-cluster", "tier-operator-station", "tier-engineering-station", "tier-enterprise"]
 AGENTS = ["agent-time-authority", "agent-data-plane", "agent-governance", "agent-identity"]
 LABELS = {
-    "tier-edge-gateway": "Edge gateway", "tier-area-server": "Line or cell server", "tier-plant-cluster": "Plant cluster",
+    "tier-edge-gateway": "Edge gateway", "tier-area-server": "Area server", "tier-plant-cluster": "Plant cluster",
     "tier-operator-station": "Operator station", "tier-engineering-station": "Engineering station", "tier-enterprise": "Enterprise",
     "agent-time-authority": "Time authority", "agent-data-plane": "Data plane", "agent-governance": "Governance", "agent-identity": "Identity",
 }

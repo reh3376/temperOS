@@ -16,7 +16,7 @@
 
 3. **Temporal correctness is designed in, not bolted on.** A GNSS-locked PTP hierarchy, TAI as the stored time scale, two timestamps on every value, bitemporal append-only history, and a deterministic identity for every value mean the system can always answer "what happened, when, and when did we know it."
 
-4. **Durability belongs to temperOS, not to the message broker.** NATS JetStream carries data between tiers. The Rust data plane agent writes every value to its own fsync'd log first and releases it only when the upstream store confirms the commit at the level its tier requires, which at the plant is two of three nodes. Independent testing of JetStream showed acknowledged writes can be lost on correlated power failure under default settings, which is exactly what a plant experiences. The claim covers power cuts, network partitions and the loss of one plant node. It does not cover a dead disk on an edge gateway or a line server, which can lose values that the tier above has not yet confirmed ([ADR-059](adr/ADR-059-scope-of-the-zero-loss-claim.md)).
+4. **Durability belongs to temperOS, not to the message broker.** NATS JetStream carries data between tiers. The Rust data plane agent writes every value to its own fsync'd log first and releases it only when the upstream store confirms the commit at the level its tier requires, which at the plant is two of three nodes. Independent testing of JetStream showed acknowledged writes can be lost on correlated power failure under default settings, which is exactly what a plant experiences. The claim covers power cuts, network partitions and the loss of one plant node. It does not cover a dead disk on an edge gateway or an area server, which can lose values that the tier above has not yet confirmed ([ADR-059](adr/ADR-059-scope-of-the-zero-loss-claim.md)).
 
 5. **Governance is enforced by specifications, not by hand-maintained tables or tribal knowledge.** FxTS contracts define storage, transport, drivers, boundary profiles, hardware, remote access and the local APIs. Any implementation that passes the contract's conformance suite can plug in. That is the mechanism for adopting new technology quickly. Parts of FxTS that these contracts need are not built yet, and that work comes first ([ADR-050](adr/ADR-050-fxts-work-pulled-forward.md)).
 
@@ -44,7 +44,7 @@ Putting these four into the OS image, identical on every tier, is the design's c
 | Tier | Role | Kernel | Typical workload |
 |---|---|---|---|
 | Edge gateway | Beside the PLCs, CNCs and instruments | PREEMPT_RT | Protocol drivers, 7-day store-and-forward log, PTP slave, TSN scheduling |
-| Line / cell server | One line or cell | PREEMPT_RT | PTP boundary clock, line store (TimescaleDB), line-level state engines |
+| Area server | One area | PREEMPT_RT | PTP boundary clock, area store (TimescaleDB), area-level state engines |
 | Plant server (3-node cluster) | The site hub | Generic | Historian, MES, spec registry, update server, identity, access gateway, AI services |
 | Operator station | HMI | Generic | Locked Wayland kiosk running forge-display |
 | Engineering station | Engineering and design | Generic | GNOME desktop, forge-display designer, Velocitty terminal |
@@ -68,7 +68,7 @@ Every node runs the same read-only A/B core image (in a real-time or generic ker
 | Value identity with recorded conflicts; two of three plant nodes for a confirmed commit; the scope of the zero-loss claim | [ADR-055](adr/ADR-055-value-identity-and-conflicts.md), [ADR-056](adr/ADR-056-confirmed-commit-durability-level.md), [ADR-059](adr/ADR-059-scope-of-the-zero-loss-claim.md) |
 | temperOS's own Secure Boot keys; Ubuntu now, Debian as the fallback | [ADR-053](adr/ADR-053-secure-boot-own-keys.md), [ADR-052](adr/ADR-052-ubuntu-now-debian-fallback.md) |
 
-The full set of 66 decisions is indexed in [adr/README.md](adr/README.md).
+The full set of 67 decisions is indexed in [adr/README.md](adr/README.md).
 
 ## What happens next
 
@@ -95,3 +95,7 @@ The phased plan with exit criteria is in [90-roadmap.md](90-roadmap.md).
 | Default terminal (Velocitty) is weeks old | Pinned, tracked third-party component with a fallback terminal |
 
 The full register is in [91-risks-and-actions.md](91-risks-and-actions.md).
+
+## Changes since version 0.2
+
+- 2026-12-14: the second tier is the area server, and the line store is the area store; the "line or cell server" wording is replaced ([ADR-067](adr/ADR-067-area-server-replaces-line-or-cell-server.md)). No requirement changes.

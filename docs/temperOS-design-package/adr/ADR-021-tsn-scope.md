@@ -2,7 +2,7 @@
 
 | Field | Value |
 |---|---|
-| Status | Accepted; amended by [ADR-048](ADR-048-delivery-solo-no-release-promised.md) |
+| Status | Accepted; amended by [ADR-048](ADR-048-delivery-solo-no-release-promised.md), [ADR-067](ADR-067-area-server-replaces-line-or-cell-server.md) |
 | Date | 2026-12-07 |
 | Decider | Roger Henley |
 | Area | Transport and integration |

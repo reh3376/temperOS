@@ -2,7 +2,7 @@
 
 | Field | Value |
 |---|---|
-| Status | Accepted |
+| Status | Accepted; amended by [ADR-067](ADR-067-area-server-replaces-line-or-cell-server.md) |
 | Date | 2026-12-07 |
 | Decider | Roger Henley |
 | Area | Transport and integration |

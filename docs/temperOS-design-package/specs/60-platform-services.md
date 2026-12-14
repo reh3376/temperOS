@@ -57,7 +57,7 @@ Closed-loop commands use the command path with its validity windows, state preco
 ### 4.1 Operator station
 
 - A locked Wayland kiosk running the forge-display run client full-screen.
-- Talks to its line server directly, so HMIs keep working when the plant tier is down.
+- Talks to its area server directly, so HMIs keep working when the plant tier is down.
 - Badge plus PIN sign-in. No general-purpose shell or terminal.
 
 ### 4.2 Engineering station
@@ -88,7 +88,7 @@ Closed-loop commands use the command path with its validity windows, state preco
 |---|---|
 | Nodes | Three, on separate power feeds |
 | NATS JetStream | Replication factor 3 |
-| Line and plant store | PostgreSQL 18 with TimescaleDB ([ADR-061](../adr/ADR-061-store-edition-for-the-lab-slice.md)), replicated synchronously so that a commit is confirmed only when two of the three nodes hold it ([ADR-056](../adr/ADR-056-confirmed-commit-durability-level.md)). Failover tooling is chosen in Phase 1 |
+| Area and plant store | PostgreSQL 18 with TimescaleDB ([ADR-061](../adr/ADR-061-store-edition-for-the-lab-slice.md)), replicated synchronously so that a commit is confirmed only when two of the three nodes hold it ([ADR-056](../adr/ADR-056-confirmed-commit-durability-level.md)). Failover tooling is chosen in Phase 1 |
 | Identity service | Replicated |
 | Spec registry and update server | Replicated |
 | Access gateway | Its own node or VM, not on the cluster nodes |
@@ -120,3 +120,7 @@ The store never falls back to single-node confirmation on its own. With one node
 - Recorded conflicts join the health data ([ADR-055](../adr/ADR-055-value-identity-and-conflicts.md)).
 - Health data travelling its own pipeline is named as a risk (R19).
 - Local API bindings come from standard protobuf tools until a generator exists ([ADR-050](../adr/ADR-050-fxts-work-pulled-forward.md)).
+
+## Changes since version 0.2
+
+- 2026-12-14: the second tier is the area server, and the line store is the area store; the "line or cell server" wording is replaced ([ADR-067](../adr/ADR-067-area-server-replaces-line-or-cell-server.md)). No requirement changes.

@@ -29,7 +29,7 @@ FxTS today is a working Python framework in Forge. Signed approvals, a working r
 | Canonical model | ISA-95 hierarchy, signal classes, ISA-88 context, timestamp authority rules | Forge model specs | Binding completeness, authority rule coverage | [ADR-013](../adr/ADR-013-isa95-88-canonical-model.md) |
 | State framework (FSMTS) | Machine and process state engines and their bindings | Forge's state engine, designed and not yet built | State transition validity, binding rules | [ADR-025](../adr/ADR-025-state-gated-activation.md), [ADR-051](../adr/ADR-051-fsmts-and-forge-as-it-stands.md) |
 | Quality and units | Quality mapping and derivation per protocol; UCUM units | Mapping specs per driver | Mapping correctness, derived-quality rules | [ADR-014](../adr/ADR-014-quality-and-units.md) |
-| Storage | Bitemporal store semantics at line and plant | TimescaleDB; the archive's Apache-only build for the lab slice | Idempotency, recorded conflicts, as-of queries, durability level, power cuts | [ADR-012](../adr/ADR-012-storage-contract.md), [ADR-061](../adr/ADR-061-store-edition-for-the-lab-slice.md) |
+| Storage | Bitemporal store semantics at area and plant | TimescaleDB; the archive's Apache-only build for the lab slice | Idempotency, recorded conflicts, as-of queries, durability level, power cuts | [ADR-012](../adr/ADR-012-storage-contract.md), [ADR-061](../adr/ADR-061-store-edition-for-the-lab-slice.md) |
 | Edge durable log | Append, sync, hold, replay and release at the edge | Embedded append-only log | Sync before acknowledgement, torn records, behaviour at capacity, replay order | [ADR-058](../adr/ADR-058-edge-durable-log-contract.md) |
 | Transport | Subjects, durability protocol, permissions | NATS JetStream | Commit-ack protocol and durability level, duplicate and conflict handling, partition behaviour | [ADR-017](../adr/ADR-017-nats-transport-agent-durability.md), [ADR-056](../adr/ADR-056-confirmed-commit-durability-level.md) |
 | Command | Command envelope, validity, state preconditions, acknowledgements | Edge agent and drivers | Expiry, state rejection, no late execution | [ADR-017](../adr/ADR-017-nats-transport-agent-durability.md) |
@@ -142,3 +142,7 @@ Version 0.2 names eight further statements. Their proofs are planned for the gat
 - The catalog gains the edge durable log contract ([ADR-058](../adr/ADR-058-edge-durable-log-contract.md)). The storage, transport, role layer manifest, data class and update rollout rows are updated.
 - Section 6 says which rules govern work on the repository ([ADR-064](../adr/ADR-064-baseline-versions-merges-and-rules.md)).
 - Section 7 names eight further statements to prove.
+
+## Changes since version 0.2
+
+- 2026-12-14: the second tier is the area server, and the line store is the area store; the "line or cell server" wording is replaced ([ADR-067](../adr/ADR-067-area-server-replaces-line-or-cell-server.md)). No requirement changes.

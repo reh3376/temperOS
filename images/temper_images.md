@@ -2,8 +2,8 @@
 
 | | |
 |---|---|
-| Version | 0.3 |
-| Date | 2026-12-13 |
+| Version | 0.4 |
+| Date | 2026-12-14 |
 | Status | Approved by the owner on 2026-12-12 (version 0.1), with the owner's answers to Q1 to Q8 recorded in version 0.2. No image has been made. |
 | Place | Off the [main roadmap](../docs/temperOS-design-package/90-roadmap.md). The owner asked for it on 2026-12-10 as a separate roadmap. |
 | Decisions | [ADR-035](../docs/temperOS-design-package/adr/ADR-035-station-desktops.md), [ADR-042](../docs/temperOS-design-package/adr/ADR-042-canonical-agreement.md), [ADR-045](../docs/temperOS-design-package/adr/ADR-045-name-temperos.md), [ADR-052](../docs/temperOS-design-package/adr/ADR-052-ubuntu-now-debian-fallback.md), [ADR-062](../docs/temperOS-design-package/adr/ADR-062-commercial-decisions-held-open.md) |
@@ -245,8 +245,9 @@ The kiosk runs forge-display full-screen ([ADR-035](../docs/temperOS-design-pack
 | ART-6.1 | The distributor logo: the mark as the icon that os-release names, with a symbolic version, shown on About screens | `icons/distributor/` | Hand-built SVG | Done: approved 2026-12-13, filed in `icons/distributor/`. |
 | ART-6.2 | Tier icons (6): edge gateway, area server, plant cluster (site, as a hub and spokes), operator station, engineering station, enterprise (with tOS). There is no cell server ([executive summary](../docs/temperOS-design-package/00-executive-summary.md)) | `icons/tiers/` | Hand-built SVG | Done: approved 2026-12-14 after review, filed in `icons/tiers/`. |
 | ART-6.3 | Core-agent icons (4): time authority, data plane, governance, identity ([ADR-004](../docs/temperOS-design-package/adr/ADR-004-core-agent-scope.md)) | `icons/agents/` | Hand-built SVG | Done: approved 2026-12-14 after review (check mark added to governance, id added to identity), filed in `icons/agents/`. |
-| ART-6.4 | Application icons for temperOS's own graphical programs | `icons/apps/` | Hand-built SVG | Held: none is named in the design, and forge-display and Velocitty bring their own ([Q3](#open-questions)) |
+| ART-6.4 | Application icons for temperOS's own graphical programs | `icons/apps/` | Hand-built SVG | Held, except the Forge program icon (ART-6.6): none other is named in the design, and forge-display and Velocitty bring their own ([Q3](#open-questions)) |
 | ART-6.5 | The export set for every icon: SVG, PNG at 16, 24, 32, 48, 64, 128, 256 and 512, and a one-colour symbolic SVG | Next to each icon | Script | Done: SVG, eight PNG sizes and a symbolic SVG for each icon, approved 2026-12-13. |
+| ART-6.6 | The Forge program icon: an anvil in a fine outline with the trace of a process variable settling onto the anvil's mid-line after a disturbance. The owner's exception to Q2 and Q3, made on 2026-12-14 | `icons/apps/forge/` | Code (`gen/forgeicon.py`) | Done: candidate FG-01 of round 5, approved 2026-12-14 after five review rounds, filed in `icons/apps/forge/` (SVG dark, light and one-colour, PNG at 16 to 256). It is temperOS's own drawing for the Forge program, not Forge's mark. |
 
 **Review:** the owner sees every icon at 16 px and at full size, in light and dark, next to the base theme's icons.
 
@@ -320,8 +321,8 @@ All eight questions were answered by the owner on 2026-12-12. The answers are in
 | ID | Question | Owner's answer |
 |---|---|---|
 | Q1 | Should an image model be used at all? Proposal: Ollama on the owner's Mac, with models from Ollama's own registry, after a read-only look at what it can do. Not Hugging Face. | No image model for now. Every step runs on SVG and code. |
-| Q2 | Does temperOS art appear on forge-display screens, or only around them (boot, idle, waiting)? Forge's design tokens are not started. | Out of scope. temperOS is a Linux distro and is not part of Forge. This roadmap builds nothing for Forge and does not affect its function. The images may be shared with forge-display. |
-| Q3 | Which of temperOS's own graphical programs need icons? | None for now. ART-6.4 stays held. |
+| Q2 | Does temperOS art appear on forge-display screens, or only around them (boot, idle, waiting)? Forge's design tokens are not started. | Out of scope. temperOS is a Linux distro and is not part of Forge. This roadmap builds nothing for Forge and does not affect its function. The images may be shared with forge-display. Amended 2026-12-14: the owner asked for one icon for the Forge program itself (ART-6.6), as an exception. |
+| Q3 | Which of temperOS's own graphical programs need icons? | None for now. ART-6.4 stays held. Amended 2026-12-14: the Forge program icon (ART-6.6) is made, as the owner's exception. |
 | Q4 | What is a screen saver here: a still, a moving picture, or nothing on kiosks? | Stills, plus slow redraws of industrial scenes (Step 9), for engineering stations. Nothing covers a kiosk's live process screen. |
 | Q5 | May approved art, the wordmark in particular, be committed to this public repository before trademark clearance ([ADR-045](../docs/temperOS-design-package/adr/ADR-045-name-temperos.md)) and before Canonical's terms are settled? | The owner decides at each approval whether a file is committed. |
 | Q6 | What licence covers the art files? The code is Apache 2.0, which grants no trademark rights, and the licence line is held open for counsel ([ADR-043](../docs/temperOS-design-package/adr/ADR-043-open-core-licensing.md), [ADR-062](../docs/temperOS-design-package/adr/ADR-062-commercial-decisions-held-open.md)). | Counsel decides. Until then nothing is said about the art beyond the repository's licence file. |

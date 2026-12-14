@@ -1,0 +1,31 @@
+{
+  "ai_generated": false,
+  "brief": "Forge program icon PNGs, light.",
+  "bytes": 431,
+  "created": "2026-12-13",
+  "file": "appicon-forge-light-16.png",
+  "item": "ART-6.6",
+  "method": "svg-export",
+  "review": {
+    "date": "2026-12-13",
+    "note": "Owner approved FG-01 on 2026-12-14 after five review rounds.",
+    "state": "approved"
+  },
+  "schema": 1,
+  "seed": null,
+  "sha256": "b7fcb6e0b8e31ad3575a4c80e92a789cbf1fbd3c2f5449f2bf7bb6aa6fa8b35a",
+  "size": {
+    "height": 16,
+    "width": 16
+  },
+  "step": "step-10-forge",
+  "third_party": [],
+  "tool": {
+    "commit": "ba695dbaca9c3336b2bff7adc79014b9bd4a6044",
+    "name": "rsvg-convert",
+    "renderer": "rsvg-convert version 2.62.0",
+    "source": "appicon-forge-light.svg",
+    "source_sha256": "3ad56e3ae6ff8cb0e0cf43b2d33390012d185d976cb265e81e2c1dbb68ea91cf",
+    "tools_dirty": true
+  }
+}

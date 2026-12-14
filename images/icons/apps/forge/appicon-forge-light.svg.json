@@ -1,0 +1,33 @@
+{
+  "ai_generated": false,
+  "brief": "Forge program icon, light (owner-approved FG-01).",
+  "bytes": 1573,
+  "created": "2026-12-13",
+  "file": "appicon-forge-light.svg",
+  "item": "ART-6.6",
+  "method": "script",
+  "review": {
+    "date": "2026-12-13",
+    "note": "Owner approved FG-01 on 2026-12-14 after five review rounds.",
+    "state": "approved"
+  },
+  "schema": 1,
+  "seed": null,
+  "sha256": "3ad56e3ae6ff8cb0e0cf43b2d33390012d185d976cb265e81e2c1dbb68ea91cf",
+  "size": {
+    "height": 24.0,
+    "width": 24.0
+  },
+  "step": "step-10-forge",
+  "third_party": [],
+  "tool": {
+    "commit": "ba695dbaca9c3336b2bff7adc79014b9bd4a6044",
+    "name": "temperart.gen.forgeicon",
+    "params": {
+      "mode": "light",
+      "name": "forge"
+    },
+    "script_sha256": "0af1c4b905a418d5161c4e05f6fa95ad7d3a75bcac21e020fe829cbe5901ee52",
+    "tools_dirty": true
+  }
+}

@@ -1,0 +1,9 @@
+[Unit]
+Description=Stand-in node agent: a health check after the boot is marked good, and a revert if it fails
+After=boot-complete.target systemd-bless-boot.service standin-report.service
+
+[Service]
+Type=oneshot
+RemainAfterExit=yes
+ExecStart=/usr/local/bin/standin-agent
+StandardOutput=journal

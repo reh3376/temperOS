@@ -1,0 +1,9 @@
+#!/bin/sh
+# Stand-in for a version whose boot never completes: it reports, then crashes the kernel before
+# boot-complete.target. panic=5 on that version's command line makes the kernel reset the machine.
+. /usr/local/lib/standin/lib.sh
+count_boot
+say "phase=crash version=$VERSION boot=$(boots) entry=$(lvar LoaderEntrySelected) bootcount=$(lvar LoaderBootCountPath)" \
+    "blessed=$(blessed) data=$(datastate) entries=$(list "$(esp)/EFI/Linux") up=$(up)"
+sync
+echo c > /proc/sysrq-trigger

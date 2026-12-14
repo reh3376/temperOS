@@ -1,0 +1,40 @@
+#!/bin/sh
+# The scenario's own sequence, which is not part of a node. It installs the update the scenario
+# names as an update tool would: a new unified kernel image on the boot partition, with two
+# tries. Or it ends the run. It never reverts anything.
+#   counter   version 2 crashes before its boot completes: boot counting must revert
+#   agent     version 2 boots, is marked good, then fails its health check: the agent must revert
+#   good      version 3 boots, is marked good and passes: it must stay
+#   none      report and power off
+. /usr/local/lib/standin/lib.sh
+count_boot
+E=$(esp); M=$E/EFI/Linux; R=$E/standin/rejected; n=$(boots)
+install() {
+  cp "$E/standin/updates/$1.efi" "$M/$2" && sync
+  say "phase=step version=$VERSION boot=$n step=install:$1:as:$2 entries=$(list "$M")"
+  systemctl reboot; exit 0
+}
+end() {
+  say "phase=step version=$VERSION boot=$n step=end:$1 entries=$(list "$M") rejected=$(list "$R")"
+  systemctl poweroff; exit 0
+}
+has() { ls "$1" 2>/dev/null | grep -q -E "$2"; }
+where() { w=$( (cd "$E" && ls -d EFI/Linux/standin_"$1"* standin/rejected/standin_"$1"* 2>/dev/null) | tr '\n/' ',:' | sed 's/,$//'); echo "${w:-gone}"; }
+[ "$n" = none ] && end data-not-mounted
+[ "$n" -gt 8 ] && end too-many-boots
+case "$SCENARIO:$VERSION" in
+  counter:1)
+    [ "$n" = 1 ] && install standin_2-crash 'standin_2+2.efi'
+    has "$M" '^standin_2\+0-' && end v2-given-up-by-boot-counting
+    end "unexpected:v2-at:$(where 2)";;
+  agent:1)
+    [ "$n" = 1 ] && install standin_2-unhealthy 'standin_2+2.efi'
+    has "$R" '^standin_2' && end v2-reverted-by-agent
+    end "v1-again:v2-at:$(where 2)";;
+  good:1)
+    [ "$n" = 1 ] && install standin_3 'standin_3+2.efi'
+    end "unexpected:v3-at:$(where 3)";;
+  good:3) end v3-kept;;
+  *:1|*:3) end report-only;;
+  *) end "unexpected-version-$VERSION";;
+esac

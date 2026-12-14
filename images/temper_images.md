@@ -2,7 +2,7 @@
 
 | | |
 |---|---|
-| Version | 0.5 |
+| Version | 0.6 |
 | Date | 2026-12-14 |
 | Status | Complete on 2026-12-14. Approved by the owner on 2026-12-12 (version 0.1), with the owner's answers to Q1 to Q8 recorded in version 0.2. Every step is done and every image is approved and filed. Only ART-6.4 (icons for other programs) stays held until those programs exist, and the boot stack and install media are still open. |
 | Place | Off the [main roadmap](../docs/temperOS-design-package/90-roadmap.md). The owner asked for it on 2026-12-10 as a separate roadmap. |
@@ -328,3 +328,18 @@ All eight questions were answered by the owner on 2026-12-12. The answers are in
 | Q6 | What licence covers the art files? The code is Apache 2.0, which grants no trademark rights, and the licence line is held open for counsel ([ADR-043](../docs/temperOS-design-package/adr/ADR-043-open-core-licensing.md), [ADR-062](../docs/temperOS-design-package/adr/ADR-062-commercial-decisions-held-open.md)). | Counsel decides. Until then nothing is said about the art beyond the repository's licence file. |
 | Q7 | Which display shapes and sizes must the art fit: kiosk panels and engineering monitors? | 16:9, 16:10 and 5:4 only, at the common sizes, adjusted when the hardware profiles ([ADR-040](../docs/temperOS-design-package/adr/ADR-040-hardware-profiles.md)) name displays. |
 | Q8 | Where do the `image-generator` agent and the `image-gen` skill live: in the owner's own `.claude` folder, or in this repository's? | This repository's `.claude` folder, on `claude_dev02`. The old copies in the owner's home folder are removed once the repository's work. |
+
+## Open items
+
+State on 2026-12-14, when the program was complete. None of these blocks the art that is filed.
+
+| Item | State | Who settles it |
+|---|---|---|
+| Boot stack | Not decided (step S5 of the [Phase 0 work plan](../docs/temperOS-design-package/94-phase-0-plan.md)). Boot progress has loops and stills; if the stack cannot play an animated file, only the stills are used, and the splash format is exported when S5 decides. | The image build |
+| Install media | Not decided (S5). Installer art (ART-3.3) is made and filed in case it exists. | The image build |
+| ART-6.4, icons for other programs | Held until those programs exist. The Forge program icon (ART-6.6) is the one exception ([Q3](#open-questions)). | The owner, when a program is named |
+| Durability glyphs | The three durability glyphs (held on the node, confirmed by the line, confirmed by the plant) were replaced by the ten ISA-95 hierarchy glyphs on 2026-12-14. The owner has not said whether they should come back. | The owner |
+| Options not chosen | The boot progress and installer options that were not shown to the owner (three candidates made nine of each) were never filed. Their generators are kept in `images/tools/temperart/gen/` (`boot_1.py` to `boot_3.py`, `inst_1.py` to `inst_3.py`), so they can be made again. The local `images/temp/` folder was cleared on 2026-12-14. | None needed |
+| Publishing the art | Not before trademark clearance, and the owner decides at each approval whether a file is committed ([Q5](#open-questions)). | The owner |
+| Licence for the art files | Held open for counsel ([Q6](#open-questions)). | Counsel |
+| Lettering | The drawn lettering holds only the letters t, e, m, p, r, O, S, i and d. A different name needs its letters drawn first. | Whoever renames |

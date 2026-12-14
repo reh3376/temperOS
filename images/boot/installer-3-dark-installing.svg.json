@@ -1,0 +1,34 @@
+{
+  "ai_generated": false,
+  "brief": "Installer art option 1, dark, installing, no words: strata, a core slab with role layers stacked on it",
+  "bytes": 1224,
+  "created": "2026-12-13",
+  "file": "installer-3-dark-installing.svg",
+  "item": "ART-3.3",
+  "method": "script",
+  "review": {
+    "date": "2026-12-14",
+    "note": "Owner approved IN-01 to IN-04 on 2026-12-14.",
+    "state": "approved"
+  },
+  "schema": 1,
+  "seed": null,
+  "sha256": "1e407873a1d0ed6b1d8122a4753687b2ec51a45c421789c12fc30e9fc3891279",
+  "size": {
+    "height": 1080.0,
+    "width": 1920.0
+  },
+  "step": "step-3-final",
+  "third_party": [],
+  "tool": {
+    "commit": "1a167e28cef3adc6a5a2a90592668d21e8d2bc14",
+    "name": "temperart.gen.inst_1",
+    "params": {
+      "kind": "installing",
+      "mode": "dark",
+      "opt": "1"
+    },
+    "script_sha256": "3b458b2d2fe0b995335c68525e52e35be5b155b6a3bf69d804da996de3b7bdc4",
+    "tools_dirty": true
+  }
+}

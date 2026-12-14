@@ -1,0 +1,31 @@
+{
+  "ai_generated": false,
+  "brief": "Installer art option 1, light, done, no words",
+  "bytes": 19205,
+  "created": "2026-12-13",
+  "file": "installer-1-light-done.png",
+  "item": "ART-3.3",
+  "method": "svg-export",
+  "review": {
+    "date": "2026-12-14",
+    "note": "Owner approved IN-01 to IN-04 on 2026-12-14.",
+    "state": "approved"
+  },
+  "schema": 1,
+  "seed": null,
+  "sha256": "546fba40cee8f9f8c15b94a92e1bd0ab6de580dc6ad6bed90f8f69e703a0a34d",
+  "size": {
+    "height": 1080,
+    "width": 1920
+  },
+  "step": "step-3-final",
+  "third_party": [],
+  "tool": {
+    "commit": "1a167e28cef3adc6a5a2a90592668d21e8d2bc14",
+    "name": "rsvg-convert",
+    "renderer": "rsvg-convert version 2.62.0",
+    "source": "in1-light-done.svg",
+    "source_sha256": "650f0288ee323479f5ed1bed8dbd96d88edc03b318c07d5a981358e3583b5139",
+    "tools_dirty": true
+  }
+}

@@ -1,0 +1,31 @@
+{
+  "ai_generated": false,
+  "brief": "Installer art option 1, light, banner, 1920x300",
+  "bytes": 4377,
+  "created": "2026-12-13",
+  "file": "installer-3-light-banner.png",
+  "item": "ART-3.3",
+  "method": "svg-export",
+  "review": {
+    "date": "2026-12-14",
+    "note": "Owner approved IN-01 to IN-04 on 2026-12-14.",
+    "state": "approved"
+  },
+  "schema": 1,
+  "seed": null,
+  "sha256": "20a54b1f5d6df08d79204623c761ef2413ab7a61ee37f10c58e08d77c60f7943",
+  "size": {
+    "height": 300,
+    "width": 1920
+  },
+  "step": "step-3-final",
+  "third_party": [],
+  "tool": {
+    "commit": "1a167e28cef3adc6a5a2a90592668d21e8d2bc14",
+    "name": "rsvg-convert",
+    "renderer": "rsvg-convert version 2.62.0",
+    "source": "in1-light-banner.svg",
+    "source_sha256": "9f5c42b969b2694bd5ae9c9d5f5d1ad293b08d77ab1d79636eccd77b308c14cf",
+    "tools_dirty": true
+  }
+}

@@ -1,0 +1,31 @@
+{
+  "ai_generated": false,
+  "brief": "Installer art option 1, light, welcome, 1920x1080",
+  "bytes": 12880,
+  "created": "2026-12-13",
+  "file": "installer-3-light-welcome.png",
+  "item": "ART-3.3",
+  "method": "svg-export",
+  "review": {
+    "date": "2026-12-14",
+    "note": "Owner approved IN-01 to IN-04 on 2026-12-14.",
+    "state": "approved"
+  },
+  "schema": 1,
+  "seed": null,
+  "sha256": "6e533f7a57e886e4e934d2a64bde0ed583da8fbfa80c8fd7f5a1fccccb15e476",
+  "size": {
+    "height": 1080,
+    "width": 1920
+  },
+  "step": "step-3-final",
+  "third_party": [],
+  "tool": {
+    "commit": "1a167e28cef3adc6a5a2a90592668d21e8d2bc14",
+    "name": "rsvg-convert",
+    "renderer": "rsvg-convert version 2.62.0",
+    "source": "in1-light-welcome.svg",
+    "source_sha256": "c7776241b87a438aa105f691c1b901645aefcc41ffe954432c85c6ae831c25ee",
+    "tools_dirty": true
+  }
+}

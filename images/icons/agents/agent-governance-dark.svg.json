@@ -1,33 +1,33 @@
 {
   "ai_generated": false,
-  "brief": "Icon agent-governance, dark colours, outline style with one accent detail.",
-  "bytes": 498,
+  "brief": "Agent icon agent-governance, dark.",
+  "bytes": 635,
   "created": "2026-12-13",
   "file": "agent-governance-dark.svg",
-  "item": "ART-6.3",
+  "item": "ART-10.3",
   "method": "script",
   "review": {
     "date": "2026-12-13",
-    "note": "Owner approved the icons on 2026-12-13.",
+    "note": "Owner approved on 2026-12-14 after review rounds 1 to 5.",
     "state": "approved"
   },
   "schema": 1,
   "seed": null,
-  "sha256": "1e50d9bc3050eb5922808b683914c1020b2f5605c34a028bd2e7799bc55e7486",
+  "sha256": "8393c2ee3032abd8620f1efa5990bb04455c58b797d902fc996f87974beb337a",
   "size": {
     "height": 24.0,
     "width": 24.0
   },
-  "step": "step-6-icons",
+  "step": "step-10-revisions",
   "third_party": [],
   "tool": {
-    "commit": "47d3bc49f696706361398a44a287fc63e0a4448e",
+    "commit": "5bdf6177d39bbc760860b5f53d169c77cd23e941",
     "name": "temperart.gen.icons",
     "params": {
       "mode": "dark",
       "name": "agent-governance"
     },
-    "script_sha256": "ff1a30a595ff72ebd5e0c62a8de7c7c7494cbbde52c124877d7845684f8e56f4",
+    "script_sha256": "b0b5385aa0cd08de6d653bd811ddade44c518a3350fc45120f8e5769df67db95",
     "tools_dirty": true
   }
 }

@@ -1,0 +1,31 @@
+{
+  "ai_generated": false,
+  "brief": "Sizes of generic application icon generic-terminal light.",
+  "bytes": 375,
+  "created": "2026-12-13",
+  "file": "appicon-generic-terminal-light-16.png",
+  "item": "ART-9.3",
+  "method": "svg-export",
+  "review": {
+    "date": "2026-12-13",
+    "note": "Owner approved generic application icons AI-01 to AI-12 on 2026-12-13.",
+    "state": "approved"
+  },
+  "schema": 1,
+  "seed": null,
+  "sha256": "2d58aeb160abe711486e73f81e5a5685ff4ce6626bd5a60eea815720ffb58519",
+  "size": {
+    "height": 16,
+    "width": 16
+  },
+  "step": "step-9-additions",
+  "third_party": [],
+  "tool": {
+    "commit": "770d2e0199ada791ff3b5a94b251994b3573e0de",
+    "name": "rsvg-convert",
+    "renderer": "rsvg-convert version 2.62.0",
+    "source": "appicon-generic-terminal-light.svg",
+    "source_sha256": "d218e5d58d07414be26bf656f34035a8f36db19a1c65142024dff57a33b6ea83",
+    "tools_dirty": true
+  }
+}

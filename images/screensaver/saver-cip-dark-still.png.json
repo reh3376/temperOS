@@ -1,0 +1,31 @@
+{
+  "ai_generated": false,
+  "brief": "PNG still from mid-process of saver cip dark.",
+  "bytes": 119838,
+  "created": "2026-12-13",
+  "file": "saver-cip-dark-still.png",
+  "item": "ART-9.1",
+  "method": "svg-export",
+  "review": {
+    "date": "2026-12-13",
+    "note": "Owner approved timed screen savers SS-01 to SS-04 on 2026-12-13.",
+    "state": "approved"
+  },
+  "schema": 1,
+  "seed": null,
+  "sha256": "38a79311e65040bb561d71391c02a2556ac3e133272ac45b0cada184047182a9",
+  "size": {
+    "height": 1080,
+    "width": 1920
+  },
+  "step": "step-9-additions",
+  "third_party": [],
+  "tool": {
+    "commit": "770d2e0199ada791ff3b5a94b251994b3573e0de",
+    "name": "rsvg-convert",
+    "renderer": "rsvg-convert version 2.62.0",
+    "source": "saver-cip-dark-still.svg",
+    "source_sha256": "730b0203fe703b7969d037cf4efd6500936d030df70d0a811cc4c55f6581e33a",
+    "tools_dirty": true
+  }
+}

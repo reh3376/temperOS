@@ -1,0 +1,31 @@
+{
+  "ai_generated": false,
+  "brief": "PNG master of wallpaper tanks dark, 16x9.",
+  "bytes": 212945,
+  "created": "2026-12-13",
+  "file": "wallpaper-tanks-dark-16x9.png",
+  "item": "ART-9.4",
+  "method": "svg-export",
+  "review": {
+    "date": "2026-12-13",
+    "note": "Owner approved options WP-03 to WP-08 on 2026-12-13.",
+    "state": "approved"
+  },
+  "schema": 1,
+  "seed": null,
+  "sha256": "e1d25c7ed558530f18903d2a1140f11d4d078b40aa95991d9da914a8ba0a6c4a",
+  "size": {
+    "height": 2160,
+    "width": 3840
+  },
+  "step": "step-9-additions",
+  "third_party": [],
+  "tool": {
+    "commit": "770d2e0199ada791ff3b5a94b251994b3573e0de",
+    "name": "rsvg-convert",
+    "renderer": "rsvg-convert version 2.62.0",
+    "source": "wallpaper-tanks-dark-16x9.svg",
+    "source_sha256": "58090b9ad1031698f46258018799bbedc789cf1440a8d3eddb5f6f3f339e9556",
+    "tools_dirty": true
+  }
+}

@@ -1,46 +1,21 @@
-"""Step 2 wordmark and lockups (ART-2.2, ART-2.3), set in Inter SemiBold and converted to outlines.
+"""Step 2 wordmark and lockups (ART-2.2, ART-2.3), set in the drawn monoline lettering of letters.py.
 
-svg(kind, name, mode): kind is word | horizontal | stacked | sheet. The rename kit is this file:
-pass another name and the same wordmark and lockups come out. Advance widths only, no kerning.
+svg(kind, name, mode): kind is word | horizontal | stacked | sheet. The lettering was redrawn on 2026-12-13 after the owner
+rejected the first set (a stock sans). Only the letters in letters.py exist, so another name needs its letters drawn first.
 """
 
 from __future__ import annotations
 
-from pathlib import Path
+from . import letters, marks
 
-from fontTools.pens.svgPathPen import SVGPathPen
-from fontTools.pens.transformPen import TransformPen
-from fontTools.ttLib import TTFont
+THIRD_PARTY: list = []
 
-from . import marks
-
-FONT = Path(__file__).resolve().parents[2] / "fonts" / "inter" / "Inter-SemiBold.otf"
-THIRD_PARTY = [{
-    "what": "Inter 4.1, SemiBold, by The Inter Project Authors, set as outlines (github.com/rsms/inter, release v4.1)",
-    "licence": "SIL Open Font License 1.1, copy kept in images/tools/fonts/inter/LICENSE.txt",
-}]
-TRACK = 0.01  # extra space per letter, in em
+DESC = 34 + letters.H     # descender of p, in letter units
 
 
-def outlines(text: str, size: float) -> tuple[str, float, float, float]:
-    """Return (path data, width, cap height, descender) with the baseline at y = 0, y up is negative."""
-    font = TTFont(str(FONT))
-    gs, cmap, hmtx = font.getGlyphSet(), font.getBestCmap(), font["hmtx"]
-    upm = font["head"].unitsPerEm
-    k = size / upm
-    pen = SVGPathPen(gs)
-    x = 0.0
-    for ch in text:
-        name = cmap[ord(ch)]
-        gs[name].draw(TransformPen(pen, (k, 0, 0, -k, x, 0)))
-        x += hmtx[name][0] * k + TRACK * size
-    cap = font["OS/2"].sCapHeight * k
-    return pen.getCommands(), x - TRACK * size, cap, 0.2 * size
-
-
-def _word(name: str, mode: str, x: float, y: float, size: float) -> tuple[str, float, float]:
-    d, w, cap, _ = outlines(name, size)
-    return f'<path transform="translate({x:.2f} {y:.2f})" d="{d}" fill="{marks.MODES[mode]["main"]}"/>', w, cap
+def _word(name: str, mode: str, x: float, y: float, cap: float) -> tuple[str, float]:
+    g, w, _ = letters.text(name, cap, marks.MODES[mode]["main"])
+    return f'<g transform="translate({x:.2f} {y:.2f})">{g}</g>', w
 
 
 def _doc(w: float, h: float, body: str, bg: str | None = None) -> str:
@@ -57,28 +32,30 @@ def _mark(mode: str, x: float, y: float, size: float) -> str:
 
 
 def horizontal(name: str, mode: str, unit: float = 100.0) -> str:
-    """Mark of height `unit`, gap of unit/2, wordmark with cap height 0.45 of the mark; clear space = unit/2."""
-    size = unit * 0.62
-    d, w, cap, _ = outlines(name, size)
+    """Mark of height `unit`; the wordmark's cap height is 0.50 of it, centred on the mark; gap 0.36 unit; clear space unit/2."""
+    cap = unit * 0.50
     pad = unit / 2
-    word, _, _ = _word(name, mode, pad + unit + unit / 2, pad + unit / 2 + cap / 2, size)
-    return _doc(pad * 2 + unit * 1.5 + w, pad * 2 + unit, _mark(mode, pad, pad, unit) + word)
+    _, w, _ = letters.text(name, cap, "#000")
+    word, _ = _word(name, mode, pad + unit + unit * 0.36, pad + unit / 2 + cap / 2, cap)
+    return _doc(pad * 2 + unit * 1.36 + w, pad * 2 + unit, _mark(mode, pad, pad, unit) + word)
 
 
 def stacked(name: str, mode: str, unit: float = 100.0) -> str:
-    size = unit * 0.62
-    d, w, cap, _ = outlines(name, size)
+    """Mark above the name; the wordmark's cap height is 0.34 of the mark, gap 0.26 unit."""
+    cap = unit * 0.34
     pad = unit / 2
+    _, w, _ = letters.text(name, cap, "#000")
     width = pad * 2 + max(w, unit)
-    word, _, _ = _word(name, mode, (width - w) / 2, pad + unit + unit / 5 + cap, size)
-    return _doc(width, pad * 2 + unit + unit / 5 + cap, _mark(mode, (width - unit) / 2, pad, unit) + word)
+    top = pad + unit + unit * 0.26
+    word, _ = _word(name, mode, (width - w) / 2, top + cap, cap)
+    return _doc(width, top + cap + DESC * cap / letters.CAP + pad * 0.8, _mark(mode, (width - unit) / 2, pad, unit) + word)
 
 
 def word(name: str, mode: str) -> str:
-    size = 100.0
-    d, w, cap, desc = outlines(name, size)
-    body, _, _ = _word(name, mode, 20, 20 + cap, size)
-    return _doc(w + 40, cap + 40 + desc * 0.0, body)
+    cap = 100.0
+    g, w, _ = letters.text(name, cap, marks.MODES[mode]["main"])
+    pad = 30
+    return _doc(w + 2 * pad, cap + DESC + 2 * pad, f'<g transform="translate({pad} {pad + cap})">{g}</g>')
 
 
 def sheet(name: str) -> str:
@@ -86,7 +63,7 @@ def sheet(name: str) -> str:
     p = [f'<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 {W} {H}" width="{W}" height="{H}">',
          f'<rect width="{W}" height="{H}" fill="#f4f5f6"/>',
          '<text x="160" y="230" font-family="sans-serif" font-size="110" font-weight="600" fill="#1f2830">Wordmark and lockups</text>',
-         '<text x="160" y="305" font-family="sans-serif" font-size="44" fill="#5d6c77">Inter SemiBold as outlines. Dark uses direction A, light uses direction C. Clear space is half the mark height on every side.</text>']
+         '<text x="160" y="305" font-family="sans-serif" font-size="44" fill="#5d6c77">Drawn monoline lettering. Dark uses direction A, light uses direction C. Clear space is half the mark height on every side.</text>']
     y = 400
     for mode, bg in (("dark", "#20262c"), ("light", "#e3e7ea")):
         x = 160

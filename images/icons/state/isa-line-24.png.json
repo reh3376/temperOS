@@ -1,0 +1,31 @@
+{
+  "ai_generated": false,
+  "brief": "Sizes of glyph isa-line.",
+  "bytes": 950,
+  "created": "2026-12-13",
+  "file": "isa-line-24.png",
+  "item": "ART-10.4",
+  "method": "svg-export",
+  "review": {
+    "date": "2026-12-13",
+    "note": "Owner approved on 2026-12-14 after review rounds 1 to 5.",
+    "state": "approved"
+  },
+  "schema": 1,
+  "seed": null,
+  "sha256": "3282774b31628d70e014e8a6c21f30fa49de272ffe900dd9214ca4583e967af7",
+  "size": {
+    "height": 24,
+    "width": 24
+  },
+  "step": "step-10-revisions",
+  "third_party": [],
+  "tool": {
+    "commit": "5bdf6177d39bbc760860b5f53d169c77cd23e941",
+    "name": "rsvg-convert",
+    "renderer": "rsvg-convert version 2.62.0",
+    "source": "isa-line.svg",
+    "source_sha256": "ea0324043ef939d313948aa9c81266e32097169bb0f4267c7745905db08eb175",
+    "tools_dirty": true
+  }
+}

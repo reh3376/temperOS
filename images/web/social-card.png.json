@@ -1,31 +1,31 @@
 {
   "ai_generated": false,
-  "brief": "Social card PNG at 1200 by 630.",
-  "bytes": 38306,
+  "brief": "PNG social card.",
+  "bytes": 24377,
   "created": "2026-12-13",
   "file": "social-card.png",
-  "item": "ART-7.2",
+  "item": "ART-10.2",
   "method": "svg-export",
   "review": {
     "date": "2026-12-13",
-    "note": "Owner approved the web art and tagline on 2026-12-13.",
+    "note": "Owner approved on 2026-12-14 after review rounds 1 to 5.",
     "state": "approved"
   },
   "schema": 1,
   "seed": null,
-  "sha256": "3dc6b5b170e46a5e58cece370def062518aa1ae2f23d68b61e6868813df8ba58",
+  "sha256": "8df860d9f93beca35ca92d3081cefe621b87aafc61f4e4b82865586501aeb7b2",
   "size": {
     "height": 630,
     "width": 1200
   },
-  "step": "step-7-web",
+  "step": "step-10-revisions",
   "third_party": [],
   "tool": {
-    "commit": "47d3bc49f696706361398a44a287fc63e0a4448e",
+    "commit": "5bdf6177d39bbc760860b5f53d169c77cd23e941",
     "name": "rsvg-convert",
     "renderer": "rsvg-convert version 2.62.0",
     "source": "social-card.svg",
-    "source_sha256": "61c9958b213d494535f411517bd757d0c1c8dff612799ee3dc7776c9ba1d2082",
+    "source_sha256": "422963d124f650970966a18c88041b4c6fa575698efe7eaa0408d6b7d04b6341",
     "tools_dirty": true
   }
 }

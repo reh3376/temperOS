@@ -1,0 +1,33 @@
+{
+  "ai_generated": false,
+  "brief": "Progress bar traces, dark, animated SVG.",
+  "bytes": 2141,
+  "created": "2026-12-13",
+  "file": "progress-traces-dark.svg",
+  "item": "ART-9.2",
+  "method": "script",
+  "review": {
+    "date": "2026-12-13",
+    "note": "Owner approved progress bars PB-01 to PB-04 on 2026-12-13.",
+    "state": "approved"
+  },
+  "schema": 1,
+  "seed": null,
+  "sha256": "97bcecba4edb0a8ece3f36628f528b88489db3ae381ca2a258003fa75cc5a878",
+  "size": {
+    "height": 320.0,
+    "width": 1200.0
+  },
+  "step": "step-9-additions",
+  "third_party": [],
+  "tool": {
+    "commit": "770d2e0199ada791ff3b5a94b251994b3573e0de",
+    "name": "temperart.gen.progress",
+    "params": {
+      "kind": "traces",
+      "mode": "dark"
+    },
+    "script_sha256": "af82e0928eb6ad04bf8185f6ae366fbfe5de4f6dadf5bf62b3386913258c2107",
+    "tools_dirty": true
+  }
+}

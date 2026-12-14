@@ -1,33 +1,33 @@
 {
   "ai_generated": false,
-  "brief": "Icon tier-plant-cluster, light colours, outline style with one accent detail.",
-  "bytes": 667,
+  "brief": "Tier icon tier-plant-cluster, light.",
+  "bytes": 907,
   "created": "2026-12-13",
   "file": "tier-plant-cluster-light.svg",
-  "item": "ART-6.2",
+  "item": "ART-10.3",
   "method": "script",
   "review": {
     "date": "2026-12-13",
-    "note": "Owner approved the icons on 2026-12-13.",
+    "note": "Owner approved on 2026-12-14 after review rounds 1 to 5.",
     "state": "approved"
   },
   "schema": 1,
   "seed": null,
-  "sha256": "60cdb24ba9c0e036b2977d584773a421b1c6e5e592e184de05d4b9423c109ea4",
+  "sha256": "90b2d54d9f02051cf861cb5170060c34922b2beaae9b87d718423812f3372a82",
   "size": {
     "height": 24.0,
     "width": 24.0
   },
-  "step": "step-6-icons",
+  "step": "step-10-revisions",
   "third_party": [],
   "tool": {
-    "commit": "47d3bc49f696706361398a44a287fc63e0a4448e",
+    "commit": "5bdf6177d39bbc760860b5f53d169c77cd23e941",
     "name": "temperart.gen.icons",
     "params": {
       "mode": "light",
       "name": "tier-plant-cluster"
     },
-    "script_sha256": "ff1a30a595ff72ebd5e0c62a8de7c7c7494cbbde52c124877d7845684f8e56f4",
+    "script_sha256": "7e28c56a316d1371f8fea3ffd1078736f0f9674b3fb9a7a7eadc404f8c110b90",
     "tools_dirty": true
   }
 }

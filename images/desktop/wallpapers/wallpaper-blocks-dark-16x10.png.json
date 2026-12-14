@@ -1,0 +1,31 @@
+{
+  "ai_generated": false,
+  "brief": "PNG master of wallpaper blocks dark, 16x10.",
+  "bytes": 69310,
+  "created": "2026-12-13",
+  "file": "wallpaper-blocks-dark-16x10.png",
+  "item": "ART-9.4",
+  "method": "svg-export",
+  "review": {
+    "date": "2026-12-13",
+    "note": "Owner approved options WP-03 to WP-08 on 2026-12-13.",
+    "state": "approved"
+  },
+  "schema": 1,
+  "seed": null,
+  "sha256": "a1b862ac1f08adf21b376211295c2d5e3787134b1973c04a2bf1bac3530e8472",
+  "size": {
+    "height": 2400,
+    "width": 3840
+  },
+  "step": "step-9-additions",
+  "third_party": [],
+  "tool": {
+    "commit": "770d2e0199ada791ff3b5a94b251994b3573e0de",
+    "name": "rsvg-convert",
+    "renderer": "rsvg-convert version 2.62.0",
+    "source": "wallpaper-blocks-dark-16x10.svg",
+    "source_sha256": "f57b7a2892f30a5909d0dbb3b42e844cdffc802c9d30269c88b082b10cd3f74c",
+    "tools_dirty": true
+  }
+}

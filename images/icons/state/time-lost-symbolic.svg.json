@@ -1,31 +1,31 @@
 {
   "ai_generated": false,
-  "brief": "Exports of glyph time-lost at 16, 24 and 32 px plus symbolic SVG.",
-  "bytes": 337,
+  "brief": "Sizes of glyph time-lost.",
+  "bytes": 492,
   "created": "2026-12-13",
   "file": "time-lost-symbolic.svg",
-  "item": "ART-5.3",
+  "item": "ART-10.4",
   "method": "svg-export",
   "review": {
     "date": "2026-12-13",
-    "note": "Owner approved the 18 platform-state glyphs on 2026-12-13. Durability and link groups: 24 px minimum.",
+    "note": "Owner approved on 2026-12-14 after review rounds 1 to 5.",
     "state": "approved"
   },
   "schema": 1,
   "seed": null,
-  "sha256": "1c78cf0c70230638572cbcb9efca5488c5334360a76f19c30a40b5055c75691a",
+  "sha256": "d2f695d2c88b0be766cf0c2b7d742d8a651dddcff95aa63edb4db46eb012f3ed",
   "size": {
     "height": 24.0,
     "width": 24.0
   },
-  "step": "step-5-glyphs",
+  "step": "step-10-revisions",
   "third_party": [],
   "tool": {
-    "commit": "47d3bc49f696706361398a44a287fc63e0a4448e",
+    "commit": "5bdf6177d39bbc760860b5f53d169c77cd23e941",
     "name": "symbolic-svg",
     "renderer": "rsvg-convert version 2.62.0",
     "source": "time-lost.svg",
-    "source_sha256": "d729343aa6887da5d4e2df2637d59cf33452e5508d1956f6621510253800d50d",
+    "source_sha256": "f56e99ff298d80706df6210b1a82db8204a74b8111ce0a3e7d04c761f6187b59",
     "tools_dirty": true
   }
 }

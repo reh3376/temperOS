@@ -1,0 +1,31 @@
+{
+  "ai_generated": false,
+  "brief": "Sizes of generic application icon generic-calendar light.",
+  "bytes": 5228,
+  "created": "2026-12-13",
+  "file": "appicon-generic-calendar-light-256.png",
+  "item": "ART-9.3",
+  "method": "svg-export",
+  "review": {
+    "date": "2026-12-13",
+    "note": "Owner approved generic application icons AI-01 to AI-12 on 2026-12-13.",
+    "state": "approved"
+  },
+  "schema": 1,
+  "seed": null,
+  "sha256": "3392c6ec6e2eddf5928a126006c7d4d01b2a8d3514d174900f3d075afc09247d",
+  "size": {
+    "height": 256,
+    "width": 256
+  },
+  "step": "step-9-additions",
+  "third_party": [],
+  "tool": {
+    "commit": "770d2e0199ada791ff3b5a94b251994b3573e0de",
+    "name": "rsvg-convert",
+    "renderer": "rsvg-convert version 2.62.0",
+    "source": "appicon-generic-calendar-light.svg",
+    "source_sha256": "0aa20e1015b8b36d8c16fe20b39cf4e085041e8af9853abd93b91e7ce70aee34",
+    "tools_dirty": true
+  }
+}

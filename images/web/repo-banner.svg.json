@@ -1,37 +1,32 @@
 {
   "ai_generated": false,
-  "brief": "Repository banner 1280 by 640: lockup and tagline on dark.",
-  "bytes": 37934,
+  "brief": "Repository banner with the chosen spacing.",
+  "bytes": 1863,
   "created": "2026-12-13",
   "file": "repo-banner.svg",
-  "item": "ART-7.3",
+  "item": "ART-10.2",
   "method": "script",
   "review": {
     "date": "2026-12-13",
-    "note": "Owner approved the web art and tagline on 2026-12-13.",
+    "note": "Owner approved on 2026-12-14 after review rounds 1 to 5.",
     "state": "approved"
   },
   "schema": 1,
   "seed": null,
-  "sha256": "2701caf71bc05833ea48b5a8b676177b1dba09029c29c6820f24ecbe99743f25",
+  "sha256": "e03309f954e004dbcc4b7198fa11926fb5119abdc0df70e2134679bf0119a6f1",
   "size": {
     "height": 640.0,
     "width": 1280.0
   },
-  "step": "step-7-web",
-  "third_party": [
-    {
-      "licence": "SIL Open Font License 1.1, copy kept in images/tools/fonts/inter/LICENSE.txt",
-      "what": "Inter 4.1, SemiBold, by The Inter Project Authors, set as outlines (github.com/rsms/inter, release v4.1)"
-    }
-  ],
+  "step": "step-10-revisions",
+  "third_party": [],
   "tool": {
-    "commit": "47d3bc49f696706361398a44a287fc63e0a4448e",
+    "commit": "5bdf6177d39bbc760860b5f53d169c77cd23e941",
     "name": "temperart.gen.web",
     "params": {
       "kind": "banner"
     },
-    "script_sha256": "de5ce25b2ad81ec44f5c7324e6b1d68a560103962579ea6866ee59551267c08e",
+    "script_sha256": "6e8747bbecee5471336edf569d90b1a45fb6cf1ef427bb8a5eeec55ab7b6ce91",
     "tools_dirty": true
   }
 }

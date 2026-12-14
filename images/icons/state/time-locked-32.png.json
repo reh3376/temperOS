@@ -1,31 +1,31 @@
 {
   "ai_generated": false,
-  "brief": "Exports of glyph time-locked at 16, 24 and 32 px plus symbolic SVG.",
-  "bytes": 1248,
+  "brief": "Sizes of glyph time-locked.",
+  "bytes": 1254,
   "created": "2026-12-13",
   "file": "time-locked-32.png",
-  "item": "ART-5.3",
+  "item": "ART-10.4",
   "method": "svg-export",
   "review": {
     "date": "2026-12-13",
-    "note": "Owner approved the 18 platform-state glyphs on 2026-12-13. Durability and link groups: 24 px minimum.",
+    "note": "Owner approved on 2026-12-14 after review rounds 1 to 5.",
     "state": "approved"
   },
   "schema": 1,
   "seed": null,
-  "sha256": "3dcc11f2230c1f0bdde52c24908ced887ce8902363d4df90c47bd77e777b8306",
+  "sha256": "a0370c67191541f8ff169cd2a6730630d8adbf1def3377801b50628038b0454f",
   "size": {
     "height": 32,
     "width": 32
   },
-  "step": "step-5-glyphs",
+  "step": "step-10-revisions",
   "third_party": [],
   "tool": {
-    "commit": "47d3bc49f696706361398a44a287fc63e0a4448e",
+    "commit": "5bdf6177d39bbc760860b5f53d169c77cd23e941",
     "name": "rsvg-convert",
     "renderer": "rsvg-convert version 2.62.0",
     "source": "time-locked.svg",
-    "source_sha256": "fc78138866f58d88879c9b22bc6cac53add024b96a4801cc26cd736bb90f48cd",
+    "source_sha256": "e3bd2b95e37659fbd281d9f679d4c2efb618311bd1a9b7a41024182447926d15",
     "tools_dirty": true
   }
 }

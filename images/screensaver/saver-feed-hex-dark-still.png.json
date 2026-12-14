@@ -1,0 +1,31 @@
+{
+  "ai_generated": false,
+  "brief": "PNG still from mid-process of saver feed-hex dark.",
+  "bytes": 115723,
+  "created": "2026-12-13",
+  "file": "saver-feed-hex-dark-still.png",
+  "item": "ART-9.1",
+  "method": "svg-export",
+  "review": {
+    "date": "2026-12-13",
+    "note": "Owner approved timed screen savers SS-01 to SS-04 on 2026-12-13.",
+    "state": "approved"
+  },
+  "schema": 1,
+  "seed": null,
+  "sha256": "8afd310ef774210ac39cfa473b613e66d277cdcbc4c0710d07ee1e9a2bae92eb",
+  "size": {
+    "height": 1080,
+    "width": 1920
+  },
+  "step": "step-9-additions",
+  "third_party": [],
+  "tool": {
+    "commit": "770d2e0199ada791ff3b5a94b251994b3573e0de",
+    "name": "rsvg-convert",
+    "renderer": "rsvg-convert version 2.62.0",
+    "source": "saver-feed-hex-dark-still.svg",
+    "source_sha256": "856b8f4207a8caacde9c49951ef327935d79f2096c4cd00b24aa4abd821367d3",
+    "tools_dirty": true
+  }
+}

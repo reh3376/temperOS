@@ -1,14 +1,14 @@
 {
   "ai_generated": false,
-  "brief": "Distributor logo, the mark, dark version, for the os-release icon and About screens.",
+  "brief": "Distributor logo, dark, copied unchanged so its symbolic version can be rebuilt without the background tile.",
   "bytes": 413,
   "created": "2026-12-13",
   "file": "distributor-logo-dark.svg",
-  "item": "ART-6.1",
-  "method": "script",
+  "item": "ART-10.5",
+  "method": "hand-built-svg",
   "review": {
     "date": "2026-12-13",
-    "note": "Owner approved the icons on 2026-12-13.",
+    "note": "Owner approved on 2026-12-14 after review rounds 1 to 5.",
     "state": "approved"
   },
   "schema": 1,
@@ -18,22 +18,11 @@
     "height": 64.0,
     "width": 64.0
   },
-  "step": "step-6-icons",
-  "third_party": [
-    {
-      "licence": "not shipped",
-      "what": "the renderer's default sans-serif font, used for the labels on the review sheet only"
-    }
-  ],
+  "step": "step-10-revisions",
+  "third_party": [],
   "tool": {
-    "commit": "47d3bc49f696706361398a44a287fc63e0a4448e",
-    "name": "temperart.gen.marks",
-    "params": {
-      "candidate": "4",
-      "kind": "mark",
-      "mode": "dark"
-    },
-    "script_sha256": "c718583b6cc5cd32e909da68efc5dcd6325ea9bc0f047ed270a865ea33ffea3b",
+    "commit": "5bdf6177d39bbc760860b5f53d169c77cd23e941",
+    "name": "hand-built",
     "tools_dirty": true
   }
 }

@@ -1,31 +1,31 @@
 {
   "ai_generated": false,
-  "brief": "Exports of glyph gov-break-glass at 16, 24 and 32 px plus symbolic SVG.",
-  "bytes": 760,
+  "brief": "Sizes of glyph gov-break-glass.",
+  "bytes": 829,
   "created": "2026-12-13",
   "file": "gov-break-glass-24.png",
-  "item": "ART-5.3",
+  "item": "ART-10.4",
   "method": "svg-export",
   "review": {
     "date": "2026-12-13",
-    "note": "Owner approved the 18 platform-state glyphs on 2026-12-13. Durability and link groups: 24 px minimum.",
+    "note": "Owner approved on 2026-12-14 after review rounds 1 to 5.",
     "state": "approved"
   },
   "schema": 1,
   "seed": null,
-  "sha256": "e58e9709a8b71c22b474051c14de71ca376cc401100e353677fb08769d3ee8fc",
+  "sha256": "271dea25ce7edb6723ee059fc63f92e8d73ed7b7c5b9faee3c09b462226b07cc",
   "size": {
     "height": 24,
     "width": 24
   },
-  "step": "step-5-glyphs",
+  "step": "step-10-revisions",
   "third_party": [],
   "tool": {
-    "commit": "47d3bc49f696706361398a44a287fc63e0a4448e",
+    "commit": "5bdf6177d39bbc760860b5f53d169c77cd23e941",
     "name": "rsvg-convert",
     "renderer": "rsvg-convert version 2.62.0",
     "source": "gov-break-glass.svg",
-    "source_sha256": "9eb71cf59a45137fab966505e484a5e55c34fd1108884a283e5acf65d87cf710",
+    "source_sha256": "bb3ecc92425d18c4e01ef9d7dc5a3c1903ce49671b7203e7db8bba93ed54779a",
     "tools_dirty": true
   }
 }

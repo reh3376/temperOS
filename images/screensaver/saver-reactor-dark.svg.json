@@ -1,0 +1,33 @@
+{
+  "ai_generated": false,
+  "brief": "Timed slow-redraw screen saver reactor, dark, animated SVG.",
+  "bytes": 18119,
+  "created": "2026-12-13",
+  "file": "saver-reactor-dark.svg",
+  "item": "ART-9.1",
+  "method": "script",
+  "review": {
+    "date": "2026-12-13",
+    "note": "Owner approved timed screen savers SS-01 to SS-04 on 2026-12-13.",
+    "state": "approved"
+  },
+  "schema": 1,
+  "seed": null,
+  "sha256": "987b626aef2f6bc1622e705181dcecb1025eab38573834c82f9d8333308e8112",
+  "size": {
+    "height": 1080.0,
+    "width": 1920.0
+  },
+  "step": "step-9-additions",
+  "third_party": [],
+  "tool": {
+    "commit": "770d2e0199ada791ff3b5a94b251994b3573e0de",
+    "name": "temperart.gen.scenes2",
+    "params": {
+      "mode": "dark",
+      "scene": "reactor"
+    },
+    "script_sha256": "d9b4af8ec200e7655350c721178fef5f7398759731940d44759a3605cb4f5633",
+    "tools_dirty": true
+  }
+}

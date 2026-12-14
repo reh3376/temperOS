@@ -1,0 +1,31 @@
+{
+  "ai_generated": false,
+  "brief": "Sizes of generic application icon generic-terminal dark.",
+  "bytes": 2420,
+  "created": "2026-12-13",
+  "file": "appicon-generic-terminal-dark-128.png",
+  "item": "ART-9.3",
+  "method": "svg-export",
+  "review": {
+    "date": "2026-12-13",
+    "note": "Owner approved generic application icons AI-01 to AI-12 on 2026-12-13.",
+    "state": "approved"
+  },
+  "schema": 1,
+  "seed": null,
+  "sha256": "d6fe7c4bf9efa4458f8b7b06c2c4f240df432d00153fc29c183e1da7a1618dc7",
+  "size": {
+    "height": 128,
+    "width": 128
+  },
+  "step": "step-9-additions",
+  "third_party": [],
+  "tool": {
+    "commit": "770d2e0199ada791ff3b5a94b251994b3573e0de",
+    "name": "rsvg-convert",
+    "renderer": "rsvg-convert version 2.62.0",
+    "source": "appicon-generic-terminal-dark.svg",
+    "source_sha256": "a2e7286f5b205ba3d120a3c34ef287e5e80fbc4d434d9d07845aaacc6accbfcd",
+    "tools_dirty": true
+  }
+}

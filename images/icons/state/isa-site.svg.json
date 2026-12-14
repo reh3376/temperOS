@@ -1,0 +1,32 @@
+{
+  "ai_generated": false,
+  "brief": "Platform glyph isa-site.",
+  "bytes": 1371,
+  "created": "2026-12-13",
+  "file": "isa-site.svg",
+  "item": "ART-10.4",
+  "method": "script",
+  "review": {
+    "date": "2026-12-13",
+    "note": "Owner approved on 2026-12-14 after review rounds 1 to 5.",
+    "state": "approved"
+  },
+  "schema": 1,
+  "seed": null,
+  "sha256": "2ce94cdc1b67a98cc663ccce4e533400623356dd824dc65b2b788264f978dbf7",
+  "size": {
+    "height": 24.0,
+    "width": 24.0
+  },
+  "step": "step-10-revisions",
+  "third_party": [],
+  "tool": {
+    "commit": "5bdf6177d39bbc760860b5f53d169c77cd23e941",
+    "name": "temperart.gen.glyphs",
+    "params": {
+      "name": "isa-site"
+    },
+    "script_sha256": "7187c135fa978718c500225b1867e0bfed41fdfd756eb9bc1de9894f4167e820",
+    "tools_dirty": true
+  }
+}

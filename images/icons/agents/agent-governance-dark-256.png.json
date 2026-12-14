@@ -1,31 +1,31 @@
 {
   "ai_generated": false,
-  "brief": "Exports of icon agent-governance dark at 16 to 512 px.",
-  "bytes": 5608,
+  "brief": "Sizes of agent icon agent-governance dark.",
+  "bytes": 6999,
   "created": "2026-12-13",
   "file": "agent-governance-dark-256.png",
-  "item": "ART-6.5",
+  "item": "ART-10.3",
   "method": "svg-export",
   "review": {
     "date": "2026-12-13",
-    "note": "Owner approved the icons on 2026-12-13.",
+    "note": "Owner approved on 2026-12-14 after review rounds 1 to 5.",
     "state": "approved"
   },
   "schema": 1,
   "seed": null,
-  "sha256": "0d152bfb73e2f37cbe0a5fda1125d6a006f87b4862e1fc761c87c13a10a463db",
+  "sha256": "b034ccd6596b50ac7ed9fce69cf0071fd988c0972114dc929f8f9ec4b1237c19",
   "size": {
     "height": 256,
     "width": 256
   },
-  "step": "step-6-icons",
+  "step": "step-10-revisions",
   "third_party": [],
   "tool": {
-    "commit": "47d3bc49f696706361398a44a287fc63e0a4448e",
+    "commit": "5bdf6177d39bbc760860b5f53d169c77cd23e941",
     "name": "rsvg-convert",
     "renderer": "rsvg-convert version 2.62.0",
     "source": "agent-governance-dark.svg",
-    "source_sha256": "1e50d9bc3050eb5922808b683914c1020b2f5605c34a028bd2e7799bc55e7486",
+    "source_sha256": "8393c2ee3032abd8620f1efa5990bb04455c58b797d902fc996f87974beb337a",
     "tools_dirty": true
   }
 }

@@ -1,0 +1,33 @@
+{
+  "ai_generated": false,
+  "brief": "Tier icon tier-area-server, light.",
+  "bytes": 652,
+  "created": "2026-12-13",
+  "file": "tier-area-server-light.svg",
+  "item": "ART-10.3",
+  "method": "script",
+  "review": {
+    "date": "2026-12-13",
+    "note": "Owner approved on 2026-12-14 after review rounds 1 to 5.",
+    "state": "approved"
+  },
+  "schema": 1,
+  "seed": null,
+  "sha256": "3ee11899e439d67684ea8a627fb02f35a65bf2f0e3c2e69f37f2aa358a34588a",
+  "size": {
+    "height": 24.0,
+    "width": 24.0
+  },
+  "step": "step-10-revisions",
+  "third_party": [],
+  "tool": {
+    "commit": "5bdf6177d39bbc760860b5f53d169c77cd23e941",
+    "name": "temperart.gen.icons",
+    "params": {
+      "mode": "light",
+      "name": "tier-area-server"
+    },
+    "script_sha256": "7e28c56a316d1371f8fea3ffd1078736f0f9674b3fb9a7a7eadc404f8c110b90",
+    "tools_dirty": true
+  }
+}

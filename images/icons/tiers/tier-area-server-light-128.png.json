@@ -1,0 +1,31 @@
+{
+  "ai_generated": false,
+  "brief": "Sizes of tier icon tier-area-server light.",
+  "bytes": 5102,
+  "created": "2026-12-13",
+  "file": "tier-area-server-light-128.png",
+  "item": "ART-10.3",
+  "method": "svg-export",
+  "review": {
+    "date": "2026-12-13",
+    "note": "Owner approved on 2026-12-14 after review rounds 1 to 5.",
+    "state": "approved"
+  },
+  "schema": 1,
+  "seed": null,
+  "sha256": "a137e5598c58a102fd15d0ebdf19d304847e9789c394b82f11378edf5d1a42f4",
+  "size": {
+    "height": 128,
+    "width": 128
+  },
+  "step": "step-10-revisions",
+  "third_party": [],
+  "tool": {
+    "commit": "5bdf6177d39bbc760860b5f53d169c77cd23e941",
+    "name": "rsvg-convert",
+    "renderer": "rsvg-convert version 2.62.0",
+    "source": "tier-area-server-light.svg",
+    "source_sha256": "3ee11899e439d67684ea8a627fb02f35a65bf2f0e3c2e69f37f2aa358a34588a",
+    "tools_dirty": true
+  }
+}

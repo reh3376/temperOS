@@ -1,38 +1,33 @@
 {
   "ai_generated": false,
-  "brief": "Lockup or wordmark, word, light colours, set as outlines.",
-  "bytes": 5554,
+  "brief": "Wordmark with the chosen spacing, light.",
+  "bytes": 1368,
   "created": "2026-12-13",
   "file": "wordmark-light.svg",
-  "item": "ART-2.3",
+  "item": "ART-10.1",
   "method": "script",
   "review": {
     "date": "2026-12-13",
-    "note": "Owner approved the wordmark and lockups on 2026-12-13.",
+    "note": "Owner approved on 2026-12-14 after review rounds 1 to 5.",
     "state": "approved"
   },
   "schema": 1,
   "seed": null,
-  "sha256": "d2a60ba54fe085b118a131077407b6b672c6a575e598a5afa2493b0fede4bb95",
+  "sha256": "8d7902a05d302dfebb90b7ad189ad3cb4f259457f4daea1118af26cce8b987ef",
   "size": {
-    "height": 112.75,
-    "width": 534.6
+    "height": 199.5,
+    "width": 668.11
   },
-  "step": "step-2-identity",
-  "third_party": [
-    {
-      "licence": "SIL Open Font License 1.1, copy kept in images/tools/fonts/inter/LICENSE.txt",
-      "what": "Inter 4.1, SemiBold, by The Inter Project Authors, set as outlines (github.com/rsms/inter, release v4.1)"
-    }
-  ],
+  "step": "step-10-revisions",
+  "third_party": [],
   "tool": {
-    "commit": "47d3bc49f696706361398a44a287fc63e0a4448e",
+    "commit": "5bdf6177d39bbc760860b5f53d169c77cd23e941",
     "name": "temperart.gen.wordmark",
     "params": {
       "kind": "word",
       "mode": "light"
     },
-    "script_sha256": "46015598c0731dbc9259825c30c07a78bcebf9601eabc545bb85d3bd2cc2f8f0",
+    "script_sha256": "50d379d19bf6ad10c50e31d5c36a88a02dccdc75a5bcf43fd624913cb6096f9a",
     "tools_dirty": true
   }
 }

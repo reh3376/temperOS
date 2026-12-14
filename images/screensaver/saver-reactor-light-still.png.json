@@ -1,0 +1,31 @@
+{
+  "ai_generated": false,
+  "brief": "PNG still from mid-process of saver reactor light.",
+  "bytes": 152782,
+  "created": "2026-12-13",
+  "file": "saver-reactor-light-still.png",
+  "item": "ART-9.1",
+  "method": "svg-export",
+  "review": {
+    "date": "2026-12-13",
+    "note": "Owner approved timed screen savers SS-01 to SS-04 on 2026-12-13.",
+    "state": "approved"
+  },
+  "schema": 1,
+  "seed": null,
+  "sha256": "b25cd58b9ff231808b667cb51c47ab7bc1834b932b6faf97ca5e1d6bf1843b00",
+  "size": {
+    "height": 1080,
+    "width": 1920
+  },
+  "step": "step-9-additions",
+  "third_party": [],
+  "tool": {
+    "commit": "770d2e0199ada791ff3b5a94b251994b3573e0de",
+    "name": "rsvg-convert",
+    "renderer": "rsvg-convert version 2.62.0",
+    "source": "saver-reactor-light-still.svg",
+    "source_sha256": "1237b2959959cefd0f7458d8e60bc132a3308ec4276563ca6c4977a8cfc81d3a",
+    "tools_dirty": true
+  }
+}

@@ -1,0 +1,33 @@
+{
+  "ai_generated": false,
+  "brief": "Progress bar tempering, light, animated SVG.",
+  "bytes": 1165,
+  "created": "2026-12-13",
+  "file": "progress-tempering-light.svg",
+  "item": "ART-9.2",
+  "method": "script",
+  "review": {
+    "date": "2026-12-13",
+    "note": "Owner approved progress bars PB-01 to PB-04 on 2026-12-13.",
+    "state": "approved"
+  },
+  "schema": 1,
+  "seed": null,
+  "sha256": "e999f1a0f3029ad243f423c2c2d7c075dfcd7aa1dfa192032e36cfad79fbe90d",
+  "size": {
+    "height": 320.0,
+    "width": 1200.0
+  },
+  "step": "step-9-additions",
+  "third_party": [],
+  "tool": {
+    "commit": "770d2e0199ada791ff3b5a94b251994b3573e0de",
+    "name": "temperart.gen.progress",
+    "params": {
+      "kind": "tempering",
+      "mode": "light"
+    },
+    "script_sha256": "af82e0928eb6ad04bf8185f6ae366fbfe5de4f6dadf5bf62b3386913258c2107",
+    "tools_dirty": true
+  }
+}

@@ -1,0 +1,31 @@
+{
+  "ai_generated": false,
+  "brief": "Sizes of generic application icon generic-tool light.",
+  "bytes": 591,
+  "created": "2026-12-13",
+  "file": "appicon-generic-tool-light-16.png",
+  "item": "ART-9.3",
+  "method": "svg-export",
+  "review": {
+    "date": "2026-12-13",
+    "note": "Owner approved generic application icons AI-01 to AI-12 on 2026-12-13.",
+    "state": "approved"
+  },
+  "schema": 1,
+  "seed": null,
+  "sha256": "c35a799ee10d0727a849e04badf8474ebdaa135db854d6462578cd740d29e41d",
+  "size": {
+    "height": 16,
+    "width": 16
+  },
+  "step": "step-9-additions",
+  "third_party": [],
+  "tool": {
+    "commit": "770d2e0199ada791ff3b5a94b251994b3573e0de",
+    "name": "rsvg-convert",
+    "renderer": "rsvg-convert version 2.62.0",
+    "source": "appicon-generic-tool-light.svg",
+    "source_sha256": "b946b274ed61014f8656e11a4e293fd738ceae7746e457f657560dea689a2e2e",
+    "tools_dirty": true
+  }
+}

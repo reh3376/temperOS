@@ -1,0 +1,31 @@
+{
+  "ai_generated": false,
+  "brief": "PNG still from mid-process of saver filling dark.",
+  "bytes": 93952,
+  "created": "2026-12-13",
+  "file": "saver-filling-dark-still.png",
+  "item": "ART-9.1",
+  "method": "svg-export",
+  "review": {
+    "date": "2026-12-13",
+    "note": "Owner approved timed screen savers SS-01 to SS-04 on 2026-12-13.",
+    "state": "approved"
+  },
+  "schema": 1,
+  "seed": null,
+  "sha256": "cdfe422847c63e40bbe1da2cc95ea5bb6d04d7507ef8c505136a17e79140191f",
+  "size": {
+    "height": 1080,
+    "width": 1920
+  },
+  "step": "step-9-additions",
+  "third_party": [],
+  "tool": {
+    "commit": "770d2e0199ada791ff3b5a94b251994b3573e0de",
+    "name": "rsvg-convert",
+    "renderer": "rsvg-convert version 2.62.0",
+    "source": "saver-filling-dark-still.svg",
+    "source_sha256": "c10fa6a49109d60538cbf03aa05005fe30392f17f87a4507aa9ff17d19dd4d19",
+    "tools_dirty": true
+  }
+}

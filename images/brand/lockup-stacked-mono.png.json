@@ -1,31 +1,31 @@
 {
   "ai_generated": false,
-  "brief": "PNG of lockup-stacked-mono at 1200 px wide.",
-  "bytes": 20355,
+  "brief": "PNG of lockup stacked mono.",
+  "bytes": 33570,
   "created": "2026-12-13",
   "file": "lockup-stacked-mono.png",
-  "item": "ART-2.3",
+  "item": "ART-10.1",
   "method": "svg-export",
   "review": {
     "date": "2026-12-13",
-    "note": "Owner approved the wordmark and lockups on 2026-12-13.",
+    "note": "Owner approved on 2026-12-14 after review rounds 1 to 5.",
     "state": "approved"
   },
   "schema": 1,
   "seed": null,
-  "sha256": "6357343d434aa257c6d83798526101ac44fbd209bdae28fee83b50f20c4b9a75",
+  "sha256": "9f0c918075174b13198f73379bee09124540f219ef2799a48d77648f5956a3d5",
   "size": {
-    "height": 782,
-    "width": 1200
+    "height": 1399,
+    "width": 1600
   },
-  "step": "step-2-identity",
+  "step": "step-10-revisions",
   "third_party": [],
   "tool": {
-    "commit": "47d3bc49f696706361398a44a287fc63e0a4448e",
+    "commit": "5bdf6177d39bbc760860b5f53d169c77cd23e941",
     "name": "rsvg-convert",
     "renderer": "rsvg-convert version 2.62.0",
     "source": "lockup-stacked-mono.svg",
-    "source_sha256": "778e3a43e051136fb1111a4b512708a152c2e5c5a549d86be675a1109e847e2f",
+    "source_sha256": "2759163e97d5ba0302fb41a949bba45e85d548a1be2aed50e0c6e739756e49fc",
     "tools_dirty": true
   }
 }

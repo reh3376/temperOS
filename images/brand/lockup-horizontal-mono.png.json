@@ -1,31 +1,31 @@
 {
   "ai_generated": false,
-  "brief": "PNG of lockup-horizontal-mono at 1200 px wide.",
-  "bytes": 14268,
+  "brief": "PNG of lockup horizontal mono.",
+  "bytes": 23216,
   "created": "2026-12-13",
   "file": "lockup-horizontal-mono.png",
-  "item": "ART-2.3",
+  "item": "ART-10.1",
   "method": "svg-export",
   "review": {
     "date": "2026-12-13",
-    "note": "Owner approved the wordmark and lockups on 2026-12-13.",
+    "note": "Owner approved on 2026-12-14 after review rounds 1 to 5.",
     "state": "approved"
   },
   "schema": 1,
   "seed": null,
-  "sha256": "fd82477d9f69933f569178e75e34a6c5b9830aea9fedfab85f44e67bb4355264",
+  "sha256": "c28f3aa35fc4fdae0b3beeba546c0926f8ff37d7c8e4c1f6ed770f32eb7be80d",
   "size": {
-    "height": 431,
-    "width": 1200
+    "height": 593,
+    "width": 1600
   },
-  "step": "step-2-identity",
+  "step": "step-10-revisions",
   "third_party": [],
   "tool": {
-    "commit": "47d3bc49f696706361398a44a287fc63e0a4448e",
+    "commit": "5bdf6177d39bbc760860b5f53d169c77cd23e941",
     "name": "rsvg-convert",
     "renderer": "rsvg-convert version 2.62.0",
     "source": "lockup-horizontal-mono.svg",
-    "source_sha256": "29eb7c73f6b0e416a362b8c0fa0e7a05033dd844ccc48e773a940bd4e84d647d",
+    "source_sha256": "f0aaeefb9c0acefceb228c6dc803fdcbca70821da0c4e42b6bd1aabe7dd8def3",
     "tools_dirty": true
   }
 }

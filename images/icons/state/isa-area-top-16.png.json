@@ -1,0 +1,31 @@
+{
+  "ai_generated": false,
+  "brief": "Sizes of glyph isa-area-top.",
+  "bytes": 607,
+  "created": "2026-12-13",
+  "file": "isa-area-top-16.png",
+  "item": "ART-10.4",
+  "method": "svg-export",
+  "review": {
+    "date": "2026-12-13",
+    "note": "Owner approved on 2026-12-14 after review rounds 1 to 5.",
+    "state": "approved"
+  },
+  "schema": 1,
+  "seed": null,
+  "sha256": "2c1fc94d82739929d002bb0a93c84bb9b22729630a64d485ae9c1220c677ab7a",
+  "size": {
+    "height": 16,
+    "width": 16
+  },
+  "step": "step-10-revisions",
+  "third_party": [],
+  "tool": {
+    "commit": "5bdf6177d39bbc760860b5f53d169c77cd23e941",
+    "name": "rsvg-convert",
+    "renderer": "rsvg-convert version 2.62.0",
+    "source": "isa-area-top.svg",
+    "source_sha256": "d1b5fae1e52543591513aeb672545cb437bee1bd994c43c4754bc398415130dc",
+    "tools_dirty": true
+  }
+}

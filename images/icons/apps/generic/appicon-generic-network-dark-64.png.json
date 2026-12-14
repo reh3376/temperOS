@@ -1,0 +1,31 @@
+{
+  "ai_generated": false,
+  "brief": "Sizes of generic application icon generic-network dark.",
+  "bytes": 2237,
+  "created": "2026-12-13",
+  "file": "appicon-generic-network-dark-64.png",
+  "item": "ART-9.3",
+  "method": "svg-export",
+  "review": {
+    "date": "2026-12-13",
+    "note": "Owner approved generic application icons AI-01 to AI-12 on 2026-12-13.",
+    "state": "approved"
+  },
+  "schema": 1,
+  "seed": null,
+  "sha256": "fab9523833e447d9d90dba6776fa061d3610e2d1255d8572f3cc5283449754f9",
+  "size": {
+    "height": 64,
+    "width": 64
+  },
+  "step": "step-9-additions",
+  "third_party": [],
+  "tool": {
+    "commit": "770d2e0199ada791ff3b5a94b251994b3573e0de",
+    "name": "rsvg-convert",
+    "renderer": "rsvg-convert version 2.62.0",
+    "source": "appicon-generic-network-dark.svg",
+    "source_sha256": "b9a2d82c25720d63c51a89b49045b3bbc9e99e91a51992baba58aa3e1f48fe5a",
+    "tools_dirty": true
+  }
+}

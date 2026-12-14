@@ -1,31 +1,31 @@
 {
   "ai_generated": false,
-  "brief": "Repository banner PNG at 1280 by 640.",
-  "bytes": 40597,
+  "brief": "PNG repo banner.",
+  "bytes": 25513,
   "created": "2026-12-13",
   "file": "repo-banner.png",
-  "item": "ART-7.3",
+  "item": "ART-10.2",
   "method": "svg-export",
   "review": {
     "date": "2026-12-13",
-    "note": "Owner approved the web art and tagline on 2026-12-13.",
+    "note": "Owner approved on 2026-12-14 after review rounds 1 to 5.",
     "state": "approved"
   },
   "schema": 1,
   "seed": null,
-  "sha256": "4687d68279e6e06e02b6cfeb94ade6f16c05771d19bf00ae01303d194e078932",
+  "sha256": "fc0c4c26c2b2421856a3df0d034d6570d1138cc03a5fddb23f1ef2019b9134b1",
   "size": {
     "height": 640,
     "width": 1280
   },
-  "step": "step-7-web",
+  "step": "step-10-revisions",
   "third_party": [],
   "tool": {
-    "commit": "47d3bc49f696706361398a44a287fc63e0a4448e",
+    "commit": "5bdf6177d39bbc760860b5f53d169c77cd23e941",
     "name": "rsvg-convert",
     "renderer": "rsvg-convert version 2.62.0",
     "source": "repo-banner.svg",
-    "source_sha256": "2701caf71bc05833ea48b5a8b676177b1dba09029c29c6820f24ecbe99743f25",
+    "source_sha256": "e03309f954e004dbcc4b7198fa11926fb5119abdc0df70e2134679bf0119a6f1",
     "tools_dirty": true
   }
 }

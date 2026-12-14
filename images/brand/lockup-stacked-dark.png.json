@@ -1,31 +1,31 @@
 {
   "ai_generated": false,
-  "brief": "PNG of lockup-stacked-dark at 1200 px wide, true aspect.",
-  "bytes": 31350,
+  "brief": "PNG of lockup stacked dark.",
+  "bytes": 50570,
   "created": "2026-12-13",
   "file": "lockup-stacked-dark.png",
-  "item": "ART-2.3",
+  "item": "ART-10.1",
   "method": "svg-export",
   "review": {
     "date": "2026-12-13",
-    "note": "Owner approved the wordmark and lockups on 2026-12-13.",
+    "note": "Owner approved on 2026-12-14 after review rounds 1 to 5.",
     "state": "approved"
   },
   "schema": 1,
   "seed": null,
-  "sha256": "e58064abba923bf5f2db397db793b39a1db31c644edbad9b3baf8e6413271c3e",
+  "sha256": "9f3e071b83d89e7df69fb28a5ca86072690dbd6bbed8ce03b2f109a4c30e1fd5",
   "size": {
-    "height": 782,
-    "width": 1200
+    "height": 1399,
+    "width": 1600
   },
-  "step": "step-2-identity",
+  "step": "step-10-revisions",
   "third_party": [],
   "tool": {
-    "commit": "47d3bc49f696706361398a44a287fc63e0a4448e",
+    "commit": "5bdf6177d39bbc760860b5f53d169c77cd23e941",
     "name": "rsvg-convert",
     "renderer": "rsvg-convert version 2.62.0",
     "source": "lockup-stacked-dark.svg",
-    "source_sha256": "c6d9c351d5d6636be4a64b30b8f5537a9855bf0841ea8371e4c933e9410db5d8",
+    "source_sha256": "b123c8004a841e66ec90be1bf5b556da9e7f68c48a114a4c86a880271e467400",
     "tools_dirty": true
   }
 }

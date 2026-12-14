@@ -1,0 +1,31 @@
+{
+  "ai_generated": false,
+  "brief": "PNG master of wallpaper pid dark, 5x4.",
+  "bytes": 254426,
+  "created": "2026-12-13",
+  "file": "wallpaper-pid-dark-5x4.png",
+  "item": "ART-9.4",
+  "method": "svg-export",
+  "review": {
+    "date": "2026-12-13",
+    "note": "Owner approved options WP-03 to WP-08 on 2026-12-13.",
+    "state": "approved"
+  },
+  "schema": 1,
+  "seed": null,
+  "sha256": "143a5cef4237beb2568b14b20cf03318a3928326c0b1aa059f11d86840a09d87",
+  "size": {
+    "height": 3072,
+    "width": 3840
+  },
+  "step": "step-9-additions",
+  "third_party": [],
+  "tool": {
+    "commit": "770d2e0199ada791ff3b5a94b251994b3573e0de",
+    "name": "rsvg-convert",
+    "renderer": "rsvg-convert version 2.62.0",
+    "source": "wallpaper-pid-dark-5x4.svg",
+    "source_sha256": "374d74168032528c7f8578b1806bf5eee5deb7ca33a8c84bec8d191c24b2466b",
+    "tools_dirty": true
+  }
+}

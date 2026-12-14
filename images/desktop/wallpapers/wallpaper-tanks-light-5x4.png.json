@@ -1,0 +1,31 @@
+{
+  "ai_generated": false,
+  "brief": "PNG master of wallpaper tanks light, 5x4.",
+  "bytes": 232328,
+  "created": "2026-12-13",
+  "file": "wallpaper-tanks-light-5x4.png",
+  "item": "ART-9.4",
+  "method": "svg-export",
+  "review": {
+    "date": "2026-12-13",
+    "note": "Owner approved options WP-03 to WP-08 on 2026-12-13.",
+    "state": "approved"
+  },
+  "schema": 1,
+  "seed": null,
+  "sha256": "0e1b03e115fb9cc1e1c360e71f51ee27a027a23c9610f82d341bbc0f4861eed9",
+  "size": {
+    "height": 3072,
+    "width": 3840
+  },
+  "step": "step-9-additions",
+  "third_party": [],
+  "tool": {
+    "commit": "770d2e0199ada791ff3b5a94b251994b3573e0de",
+    "name": "rsvg-convert",
+    "renderer": "rsvg-convert version 2.62.0",
+    "source": "wallpaper-tanks-light-5x4.svg",
+    "source_sha256": "1cf7fe53ebc1b5c4f8c1a5d6f0a1740c34017978ae4b09a43541d72868309469",
+    "tools_dirty": true
+  }
+}

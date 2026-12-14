@@ -1,33 +1,33 @@
 {
   "ai_generated": false,
-  "brief": "Icon agent-identity, light colours, outline style with one accent detail.",
-  "bytes": 365,
+  "brief": "Agent icon agent-identity, light.",
+  "bytes": 746,
   "created": "2026-12-13",
   "file": "agent-identity-light.svg",
-  "item": "ART-6.3",
+  "item": "ART-10.3",
   "method": "script",
   "review": {
     "date": "2026-12-13",
-    "note": "Owner approved the icons on 2026-12-13.",
+    "note": "Owner approved on 2026-12-14 after review rounds 1 to 5.",
     "state": "approved"
   },
   "schema": 1,
   "seed": null,
-  "sha256": "a5fb2eef60bfa39cfa257d0148a80d1d7725f9da449a5d604491fcb286a1ac87",
+  "sha256": "d36e417aa6bab409c5728355a6b4695bddd7ea0bcc02602ff14289f0ac62f148",
   "size": {
     "height": 24.0,
     "width": 24.0
   },
-  "step": "step-6-icons",
+  "step": "step-10-revisions",
   "third_party": [],
   "tool": {
-    "commit": "47d3bc49f696706361398a44a287fc63e0a4448e",
+    "commit": "5bdf6177d39bbc760860b5f53d169c77cd23e941",
     "name": "temperart.gen.icons",
     "params": {
       "mode": "light",
       "name": "agent-identity"
     },
-    "script_sha256": "ff1a30a595ff72ebd5e0c62a8de7c7c7494cbbde52c124877d7845684f8e56f4",
+    "script_sha256": "b0b5385aa0cd08de6d653bd811ddade44c518a3350fc45120f8e5769df67db95",
     "tools_dirty": true
   }
 }

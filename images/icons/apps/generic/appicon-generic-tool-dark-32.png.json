@@ -1,0 +1,31 @@
+{
+  "ai_generated": false,
+  "brief": "Sizes of generic application icon generic-tool dark.",
+  "bytes": 1379,
+  "created": "2026-12-13",
+  "file": "appicon-generic-tool-dark-32.png",
+  "item": "ART-9.3",
+  "method": "svg-export",
+  "review": {
+    "date": "2026-12-13",
+    "note": "Owner approved generic application icons AI-01 to AI-12 on 2026-12-13.",
+    "state": "approved"
+  },
+  "schema": 1,
+  "seed": null,
+  "sha256": "8be3730adbee2295c2b6d417b93b937734b7585783da9ea28db730629930fad3",
+  "size": {
+    "height": 32,
+    "width": 32
+  },
+  "step": "step-9-additions",
+  "third_party": [],
+  "tool": {
+    "commit": "770d2e0199ada791ff3b5a94b251994b3573e0de",
+    "name": "rsvg-convert",
+    "renderer": "rsvg-convert version 2.62.0",
+    "source": "appicon-generic-tool-dark.svg",
+    "source_sha256": "27b39799407c284bb179ce675a2fddf12560743325cd2f2b3b23e6d4a3f8bfde",
+    "tools_dirty": true
+  }
+}

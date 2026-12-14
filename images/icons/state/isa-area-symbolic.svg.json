@@ -1,0 +1,31 @@
+{
+  "ai_generated": false,
+  "brief": "Sizes of glyph isa-area.",
+  "bytes": 1374,
+  "created": "2026-12-13",
+  "file": "isa-area-symbolic.svg",
+  "item": "ART-10.4",
+  "method": "svg-export",
+  "review": {
+    "date": "2026-12-13",
+    "note": "Owner approved on 2026-12-14 after review rounds 1 to 5.",
+    "state": "approved"
+  },
+  "schema": 1,
+  "seed": null,
+  "sha256": "295dc33dcc5c57b29170e6145fc3deb49960fcfec1036bbeb29a34a1fe2551c3",
+  "size": {
+    "height": 24.0,
+    "width": 24.0
+  },
+  "step": "step-10-revisions",
+  "third_party": [],
+  "tool": {
+    "commit": "5bdf6177d39bbc760860b5f53d169c77cd23e941",
+    "name": "symbolic-svg",
+    "renderer": "rsvg-convert version 2.62.0",
+    "source": "isa-area.svg",
+    "source_sha256": "81a26c62762d5125951fd25497838b0bb7383a46f38bb84be449fbae09269d29",
+    "tools_dirty": true
+  }
+}

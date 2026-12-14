@@ -1,31 +1,31 @@
 {
   "ai_generated": false,
-  "brief": "PNG of lockup-horizontal-light at 1200 px wide, true aspect.",
-  "bytes": 23357,
+  "brief": "PNG of lockup horizontal light.",
+  "bytes": 36920,
   "created": "2026-12-13",
   "file": "lockup-horizontal-light.png",
-  "item": "ART-2.3",
+  "item": "ART-10.1",
   "method": "svg-export",
   "review": {
     "date": "2026-12-13",
-    "note": "Owner approved the wordmark and lockups on 2026-12-13.",
+    "note": "Owner approved on 2026-12-14 after review rounds 1 to 5.",
     "state": "approved"
   },
   "schema": 1,
   "seed": null,
-  "sha256": "d03c22e67cafcaaaf0751583dca99ecf6101ac6f012a548508c0e6f7522a59ff",
+  "sha256": "4125eebee886fec038df5179a031d912a88c37135e8913747f546eb80daa3e26",
   "size": {
-    "height": 431,
-    "width": 1200
+    "height": 593,
+    "width": 1600
   },
-  "step": "step-2-identity",
+  "step": "step-10-revisions",
   "third_party": [],
   "tool": {
-    "commit": "47d3bc49f696706361398a44a287fc63e0a4448e",
+    "commit": "5bdf6177d39bbc760860b5f53d169c77cd23e941",
     "name": "rsvg-convert",
     "renderer": "rsvg-convert version 2.62.0",
     "source": "lockup-horizontal-light.svg",
-    "source_sha256": "308ff8a221d6290249dc280d30c229a14d3367ce77bd4b0cce541800a4d9f808",
+    "source_sha256": "84d892932aee60285f2280638302aa2f343429bb219c0527f3e754936354001a",
     "tools_dirty": true
   }
 }

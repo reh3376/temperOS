@@ -1,33 +1,33 @@
 {
   "ai_generated": false,
-  "brief": "Icon tier-enterprise, dark colours, outline style with one accent detail.",
-  "bytes": 555,
+  "brief": "Tier icon enterprise with tOS inside the square, dark.",
+  "bytes": 1036,
   "created": "2026-12-13",
   "file": "tier-enterprise-dark.svg",
-  "item": "ART-6.2",
+  "item": "ART-10.3",
   "method": "script",
   "review": {
     "date": "2026-12-13",
-    "note": "Owner approved the icons on 2026-12-13.",
+    "note": "Owner approved on 2026-12-14 after review rounds 1 to 5.",
     "state": "approved"
   },
   "schema": 1,
   "seed": null,
-  "sha256": "8e236c65cf6c76cd80207327ae21932b858e898bfd9115b3b3c42cd513453b0b",
+  "sha256": "c074010abd46b83e67ee7b0757be357b9828ea92960a668c200d7197c46f0e0b",
   "size": {
     "height": 24.0,
     "width": 24.0
   },
-  "step": "step-6-icons",
+  "step": "step-10-revisions",
   "third_party": [],
   "tool": {
-    "commit": "47d3bc49f696706361398a44a287fc63e0a4448e",
+    "commit": "5bdf6177d39bbc760860b5f53d169c77cd23e941",
     "name": "temperart.gen.icons",
     "params": {
       "mode": "dark",
       "name": "tier-enterprise"
     },
-    "script_sha256": "ff1a30a595ff72ebd5e0c62a8de7c7c7494cbbde52c124877d7845684f8e56f4",
+    "script_sha256": "527d424ecf5e34ed17954f6b59e925e885ecd47ac2100148920a66ea195cf8f6",
     "tools_dirty": true
   }
 }

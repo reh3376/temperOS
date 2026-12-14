@@ -1,31 +1,31 @@
 {
   "ai_generated": false,
-  "brief": "Exports of glyph upd-pending at 16, 24 and 32 px plus symbolic SVG.",
-  "bytes": 420,
+  "brief": "Sizes of glyph upd-pending.",
+  "bytes": 419,
   "created": "2026-12-13",
   "file": "upd-pending-16.png",
-  "item": "ART-5.3",
+  "item": "ART-10.4",
   "method": "svg-export",
   "review": {
     "date": "2026-12-13",
-    "note": "Owner approved the 18 platform-state glyphs on 2026-12-13. Durability and link groups: 24 px minimum.",
+    "note": "Owner approved on 2026-12-14 after review rounds 1 to 5.",
     "state": "approved"
   },
   "schema": 1,
   "seed": null,
-  "sha256": "972584ebf43730d4a045e0b2213bd9133760048dd07d5c84b144418d0891180d",
+  "sha256": "a5903a262d4b741e2ec291d5335b01be55861b991e59728e1a1255238b67d745",
   "size": {
     "height": 16,
     "width": 16
   },
-  "step": "step-5-glyphs",
+  "step": "step-10-revisions",
   "third_party": [],
   "tool": {
-    "commit": "47d3bc49f696706361398a44a287fc63e0a4448e",
+    "commit": "5bdf6177d39bbc760860b5f53d169c77cd23e941",
     "name": "rsvg-convert",
     "renderer": "rsvg-convert version 2.62.0",
     "source": "upd-pending.svg",
-    "source_sha256": "b1d5a017e09f1b87801fc84e9c08326e9fa2e9c813bf17391564383cf44a6cf5",
+    "source_sha256": "98af79f7aa4f8e765c97568e73b2dc748d0b394e5260c79843aa8eada9227f11",
     "tools_dirty": true
   }
 }

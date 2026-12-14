@@ -1,31 +1,31 @@
 {
   "ai_generated": false,
-  "brief": "Exports of icon agent-identity dark at 16 to 512 px.",
-  "bytes": 1196,
+  "brief": "Sizes of agent icon agent-identity dark.",
+  "bytes": 1935,
   "created": "2026-12-13",
   "file": "agent-identity-dark-64.png",
-  "item": "ART-6.5",
+  "item": "ART-10.3",
   "method": "svg-export",
   "review": {
     "date": "2026-12-13",
-    "note": "Owner approved the icons on 2026-12-13.",
+    "note": "Owner approved on 2026-12-14 after review rounds 1 to 5.",
     "state": "approved"
   },
   "schema": 1,
   "seed": null,
-  "sha256": "d1dd73de5664cabbf4ddaf731bdc0ede037b5b0afc7f7618eac2711b5f4bf84c",
+  "sha256": "abde7e7e1c5413e6794cb50b6a03eed2edc92e7331f4f48abac162deaf981595",
   "size": {
     "height": 64,
     "width": 64
   },
-  "step": "step-6-icons",
+  "step": "step-10-revisions",
   "third_party": [],
   "tool": {
-    "commit": "47d3bc49f696706361398a44a287fc63e0a4448e",
+    "commit": "5bdf6177d39bbc760860b5f53d169c77cd23e941",
     "name": "rsvg-convert",
     "renderer": "rsvg-convert version 2.62.0",
     "source": "agent-identity-dark.svg",
-    "source_sha256": "9fe5c2c51b9a2c46390ce62fcccf0d38dd3c6c23f41318b31804d3d98ae0b1a8",
+    "source_sha256": "42bb20c9eb266f6f41ae90594ef5a89ebb197bfa784d900af238c31a7c0ebe5d",
     "tools_dirty": true
   }
 }

@@ -1,0 +1,31 @@
+{
+  "ai_generated": false,
+  "brief": "PNG master of wallpaper skyline light, 5x4.",
+  "bytes": 146806,
+  "created": "2026-12-13",
+  "file": "wallpaper-skyline-light-5x4.png",
+  "item": "ART-9.4",
+  "method": "svg-export",
+  "review": {
+    "date": "2026-12-13",
+    "note": "Owner approved options WP-03 to WP-08 on 2026-12-13.",
+    "state": "approved"
+  },
+  "schema": 1,
+  "seed": null,
+  "sha256": "7354eb390967e04161a72c8e04906db4ba2a18964f5be71e1b3597db0e5fc5a1",
+  "size": {
+    "height": 3072,
+    "width": 3840
+  },
+  "step": "step-9-additions",
+  "third_party": [],
+  "tool": {
+    "commit": "770d2e0199ada791ff3b5a94b251994b3573e0de",
+    "name": "rsvg-convert",
+    "renderer": "rsvg-convert version 2.62.0",
+    "source": "wallpaper-skyline-light-5x4.svg",
+    "source_sha256": "2808fc244350fcd60056f9232ade21f06bb9157628e65510a17c98dff7b4603e",
+    "tools_dirty": true
+  }
+}

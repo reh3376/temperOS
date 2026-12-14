@@ -1,0 +1,31 @@
+{
+  "ai_generated": false,
+  "brief": "Sizes of glyph isa-line-top.",
+  "bytes": 1437,
+  "created": "2026-12-13",
+  "file": "isa-line-top-32.png",
+  "item": "ART-10.4",
+  "method": "svg-export",
+  "review": {
+    "date": "2026-12-13",
+    "note": "Owner approved on 2026-12-14 after review rounds 1 to 5.",
+    "state": "approved"
+  },
+  "schema": 1,
+  "seed": null,
+  "sha256": "9a7667698cfdcda8aa09f2acf3b7f5ed5d8e14dbce3d9140c9f5103a7c83a74a",
+  "size": {
+    "height": 32,
+    "width": 32
+  },
+  "step": "step-10-revisions",
+  "third_party": [],
+  "tool": {
+    "commit": "5bdf6177d39bbc760860b5f53d169c77cd23e941",
+    "name": "rsvg-convert",
+    "renderer": "rsvg-convert version 2.62.0",
+    "source": "isa-line-top.svg",
+    "source_sha256": "493ff84317e9f3c327eb13dd7c55f99e3378e37a215631517d1947d7f1d9c527",
+    "tools_dirty": true
+  }
+}

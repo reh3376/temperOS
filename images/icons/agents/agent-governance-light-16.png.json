@@ -1,31 +1,31 @@
 {
   "ai_generated": false,
-  "brief": "Exports of icon agent-governance light at 16 to 512 px.",
-  "bytes": 459,
+  "brief": "Sizes of agent icon agent-governance light.",
+  "bytes": 489,
   "created": "2026-12-13",
   "file": "agent-governance-light-16.png",
-  "item": "ART-6.5",
+  "item": "ART-10.3",
   "method": "svg-export",
   "review": {
     "date": "2026-12-13",
-    "note": "Owner approved the icons on 2026-12-13.",
+    "note": "Owner approved on 2026-12-14 after review rounds 1 to 5.",
     "state": "approved"
   },
   "schema": 1,
   "seed": null,
-  "sha256": "6aa7890f7f3bacb3e3729bcf401e81f595a7231c43c6ba57bac4a7824eb06e3e",
+  "sha256": "5c0c480cdb42157aafbd901386b50aecf118224877289b3b7c9ab17e8dbd5852",
   "size": {
     "height": 16,
     "width": 16
   },
-  "step": "step-6-icons",
+  "step": "step-10-revisions",
   "third_party": [],
   "tool": {
-    "commit": "47d3bc49f696706361398a44a287fc63e0a4448e",
+    "commit": "5bdf6177d39bbc760860b5f53d169c77cd23e941",
     "name": "rsvg-convert",
     "renderer": "rsvg-convert version 2.62.0",
     "source": "agent-governance-light.svg",
-    "source_sha256": "639ab6d526a4de3aa520897086b720c14739007349ca0afdd3126a44c9de9c42",
+    "source_sha256": "9faab2cc43c2468bf76c381bbd4b6f05d41881187fbf24d1718c724d0225cead",
     "tools_dirty": true
   }
 }

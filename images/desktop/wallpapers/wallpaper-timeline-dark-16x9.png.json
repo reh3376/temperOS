@@ -1,0 +1,31 @@
+{
+  "ai_generated": false,
+  "brief": "PNG master of wallpaper timeline dark, 16x9.",
+  "bytes": 225236,
+  "created": "2026-12-13",
+  "file": "wallpaper-timeline-dark-16x9.png",
+  "item": "ART-9.4",
+  "method": "svg-export",
+  "review": {
+    "date": "2026-12-13",
+    "note": "Owner approved options WP-03 to WP-08 on 2026-12-13.",
+    "state": "approved"
+  },
+  "schema": 1,
+  "seed": null,
+  "sha256": "b26e0016491bab7d2a458d455354c9a4878ce297354d1419df6b46398feb918f",
+  "size": {
+    "height": 2160,
+    "width": 3840
+  },
+  "step": "step-9-additions",
+  "third_party": [],
+  "tool": {
+    "commit": "770d2e0199ada791ff3b5a94b251994b3573e0de",
+    "name": "rsvg-convert",
+    "renderer": "rsvg-convert version 2.62.0",
+    "source": "wallpaper-timeline-dark-16x9.svg",
+    "source_sha256": "4676db6ddd361c5fb0dba7ec7c82e4cbaa9948aee82499a4178c551c6cd5d6c8",
+    "tools_dirty": true
+  }
+}

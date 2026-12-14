@@ -17,7 +17,7 @@ Every value in temperOS carries two timestamps in TAI, a record of how good the 
 | Element | Role |
 |---|---|
 | Site grandmaster | PTP grandmaster locked to GNSS. Specified holdover oscillator for GNSS loss. |
-| Line servers | PTP boundary clocks for their edge nodes. 802.1AS (gPTP) alongside IEEE 1588 where TSN is in use. |
+| Area servers | PTP boundary clocks for their edge nodes. 802.1AS (gPTP) alongside IEEE 1588 where TSN is in use. |
 | Edge gateways | PTP clients with hardware timestamping NICs. |
 | Plant nodes and stations | PTP clients where hardware allows, NTP otherwise. |
 | Fallback | NTP from the plant tier when PTP is unavailable. Use of the fallback is recorded in clock quality. |
@@ -97,7 +97,7 @@ Both timestamps are always stored. The difference between them, measured over ti
 ## 4. Identity and idempotency
 
 - `value_id` and the payload digest are computed once at the edge, before the first durable write. No later hop recomputes them.
-- Every hop (edge log, NATS, line store, plant store, enterprise copy) treats `value_id` as an idempotency key. The same `value_id` with the same digest is a replay and has no effect.
+- Every hop (edge log, NATS, area store, plant store, enterprise copy) treats `value_id` as an idempotency key. The same `value_id` with the same digest is a replay and has no effect.
 - The same `value_id` with a different digest is a **recorded conflict**. It is stored once per distinct digest and raises a health signal. Nothing is dropped and nothing is overwritten ([ADR-055](../adr/ADR-055-value-identity-and-conflicts.md)).
 - A rename or a move changes a signal's ISA-95 path and leaves `signal_id` as it was, so history, corrections and replays continue unbroken.
 - Ordering is by timestamp, not by arrival. The transport is not required to preserve global order.
@@ -135,8 +135,8 @@ Examples of derived substatus: a value held after a communication timeout become
 
 | Tier | Keeps | Governed by |
 |---|---|---|
-| Edge | Every value until the line store confirms commit at the level its tier requires, plus a buffer | Ride-through guarantee: **7 days at rated load** ([ADR-016](../adr/ADR-016-edge-ride-through.md)) |
-| Line | Weeks at full resolution | Line retention spec |
+| Edge | Every value until the area store confirms commit at the level its tier requires, plus a buffer | Ride-through guarantee: **7 days at rated load** ([ADR-016](../adr/ADR-016-edge-ride-through.md)) |
+| Area | Weeks at full resolution | Area retention spec |
 | Plant | Per data class (for example quality records and batch records for their regulatory periods) | Data-class retention specs |
 | Archive | Expired plant data, immutable | Archive spec; legal holds |
 
@@ -147,7 +147,7 @@ Examples of derived substatus: a value held after a communication timeout become
 
 ## 8. Storage contract requirements
 
-Any line or plant storage engine must pass the FxTS storage contract's conformance suite, which tests at least:
+Any area or plant storage engine must pass the FxTS storage contract's conformance suite, which tests at least:
 
 1. Idempotent insert by `value_id` and payload digest, with a second digest stored as a recorded conflict.
 2. Bitemporal as-of queries by valid time and record time.
@@ -168,9 +168,9 @@ The edge store meets the durable-log contract instead ([ADR-058](../adr/ADR-058-
 6. A checksum on every record. A torn record at the end of the log is discarded only if it was never acknowledged, and damage below the acknowledged mark raises an alarm.
 7. A sync error stops the writer. It is not retried.
 
-The edge store answers no history queries. Those go to the line and plant stores.
+The edge store answers no history queries. Those go to the area and plant stores.
 
-The defaults are an embedded append-only log at the edge and TimescaleDB at line and plant. For the lab slice that is the Apache-only TimescaleDB package from Ubuntu 26.04's archive, on PostgreSQL 18 ([ADR-061](../adr/ADR-061-store-edition-for-the-lab-slice.md)). That build has hypertables. It has no compression, continuous aggregates or retention policies, so temperOS's own job drops old partitions.
+The defaults are an embedded append-only log at the edge and TimescaleDB at area and plant. For the lab slice that is the Apache-only TimescaleDB package from Ubuntu 26.04's archive, on PostgreSQL 18 ([ADR-061](../adr/ADR-061-store-edition-for-the-lab-slice.md)). That build has hypertables. It has no compression, continuous aggregates or retention policies, so temperOS's own job drops old partitions.
 
 What the zero-loss claim covers, and what it does not, is stated in [ADR-059](../adr/ADR-059-scope-of-the-zero-loss-claim.md).
 
@@ -181,7 +181,7 @@ What the zero-loss claim covers, and what it does not, is stated in [ADR-059](..
 - Rated load per edge hardware profile and the resulting storage size.
 - Default retention periods per data class.
 - Leap-second table source and update process. The list published today expires on 28 June 2027.
-- The remedy for a dead disk on an edge gateway or a line server ([ADR-059](../adr/ADR-059-scope-of-the-zero-loss-claim.md)).
+- The remedy for a dead disk on an edge gateway or an area server ([ADR-059](../adr/ADR-059-scope-of-the-zero-loss-claim.md)).
 
 ## Changes in version 0.2
 
@@ -193,3 +193,7 @@ What the zero-loss claim covers, and what it does not, is stated in [ADR-059](..
 - The store for the lab slice is named ([ADR-061](../adr/ADR-061-store-edition-for-the-lab-slice.md)).
 - FmsTS and FpsTS are replaced by FSMTS ([ADR-051](../adr/ADR-051-fsmts-and-forge-as-it-stands.md)).
 - The time authority agent sets and checks the kernel's TAI offset before it stamps. This is a mechanic chosen while writing version 0.2.
+
+## Changes since version 0.2
+
+- 2026-12-14: the second tier is the area server, and the line store is the area store; the "line or cell server" wording is replaced ([ADR-066](../adr/ADR-066-area-server-replaces-line-or-cell-server.md)). No requirement changes.

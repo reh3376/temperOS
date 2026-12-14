@@ -71,10 +71,10 @@ The order of work that finishes Phase 0 is in the [Phase 0 work plan](94-phase-0
 
 | Workstream | Deliverables |
 |---|---|
-| Lab rig | Ordered after Part B, with the bill of materials reviewed against the bench results: real PLCs (Logix and an OPC UA-capable controller), GNSS PTP grandmaster with a stated holdover figure, TSN switch, edge, line and three plant nodes |
+| Lab rig | Ordered after Part B, with the bill of materials reviewed against the bench results: real PLCs (Logix and an OPC UA-capable controller), GNSS PTP grandmaster with a stated holdover figure, TSN switch, edge, area and three plant nodes |
 | Time | Time authority agent on linuxptp; clock quality recording; TAI storage and leap-second table; the agent sets and checks the kernel's TAI offset before it stamps anything |
-| Data plane | Edge agent with the durable log ([ADR-058](adr/ADR-058-edge-durable-log-contract.md)); value identity with a payload digest and recorded conflicts ([ADR-055](adr/ADR-055-value-identity-and-conflicts.md)); commit acknowledgements that state the durability level ([ADR-056](adr/ADR-056-confirmed-commit-durability-level.md)); line and plant stores on PostgreSQL 18 with the archive's TimescaleDB ([ADR-061](adr/ADR-061-store-edition-for-the-lab-slice.md)); a bitemporal schema with record time per tier ([ADR-057](adr/ADR-057-record-time-per-tier.md)) |
-| Transport | NATS topology (edge leaf, line, three-node plant cluster) on a current NATS packaged by temperOS, and the commit-ack protocol |
+| Data plane | Edge agent with the durable log ([ADR-058](adr/ADR-058-edge-durable-log-contract.md)); value identity with a payload digest and recorded conflicts ([ADR-055](adr/ADR-055-value-identity-and-conflicts.md)); commit acknowledgements that state the durability level ([ADR-056](adr/ADR-056-confirmed-commit-durability-level.md)); area and plant stores on PostgreSQL 18 with the archive's TimescaleDB ([ADR-061](adr/ADR-061-store-edition-for-the-lab-slice.md)); a bitemporal schema with record time per tier ([ADR-057](adr/ADR-057-record-time-per-tier.md)) |
+| Transport | NATS topology (edge leaf, area, three-node plant cluster) on a current NATS packaged by temperOS, and the commit-ack protocol |
 | Drivers | OPC UA and EtherNet/IP drivers passing the driver conformance suite |
 | Governance | Governance agent enforcing layer, spec and configuration checks; break-glass; the node's update agent ([ADR-065](adr/ADR-065-update-rollback-and-data-formats.md)) |
 | Identity | Node enrollment with TPM; mTLS on all node connections; a minimal human identity for break-glass; recovery keys and ownership of the platform key decided ([ADR-053](adr/ADR-053-secure-boot-own-keys.md)) |
@@ -90,7 +90,7 @@ The order of work that finishes Phase 0 is in the [Phase 0 work plan](94-phase-0
 5. The governance agent refuses a non-conformant layer and a loosening spec; a break-glass override activates, expires and is recorded.
 6. The status of Jepsen's NATS findings is re-checked against the current release line, and plant JetStream settings are chosen from measured results.
 7. Edge hardware profile values (latency budget, storage size, rated load, the list of qualified drives) are set from measurements.
-8. The remedy for a dead disk on an edge gateway or a line server is chosen ([ADR-059](adr/ADR-059-scope-of-the-zero-loss-claim.md)).
+8. The remedy for a dead disk on an edge gateway or an area server is chosen ([ADR-059](adr/ADR-059-scope-of-the-zero-loss-claim.md)).
 
 ## Phase 2: Batch line pilot
 
@@ -100,7 +100,7 @@ The order of work that finishes Phase 0 is in the [Phase 0 work plan](94-phase-0
 
 | Workstream | Deliverables |
 |---|---|
-| Install | Edge and line nodes on the pilot line; plant cluster on site |
+| Install | Edge and area nodes on the pilot line; plant cluster on site |
 | Shadow mode | Read-only collection alongside the existing historian; no commands |
 | Model | ISA-88 batch context binding; FSMTS state integration |
 | Lifecycle | Plant update server with staged rollout; state-gated activation |
@@ -143,7 +143,7 @@ The order of work that finishes Phase 0 is in the [Phase 0 work plan](94-phase-0
 | Workstream | Deliverables |
 |---|---|
 | Drivers | Modbus TCP/RTU and MTConnect |
-| TSN | 802.1Qbv schedule generation and enforcement on edge and line |
+| TSN | 802.1Qbv schedule generation and enforcement on edge and area |
 | Boundary | Forge MQTT 5 profile and Sparkplug B profile passing the boundary suite; the temperOS OPC UA server ([ADR-020](adr/ADR-020-first-release-drivers.md)) |
 | Stations | forge-display designer on engineering stations; Velocitty with role tabs; operator kiosk compositor chosen |
 | Hardware | ARM64 reference hardware; public hardware conformance suite |
@@ -189,3 +189,4 @@ The order of work that finishes Phase 0 is in the [Phase 0 work plan](94-phase-0
 - 2026-12-09: the FxTS hash workstream of Part A is done, and its exit criterion 3 is met.
 - 2026-12-10: the Forge pin moves to `d647775`, where the first part of signed approvals landed. The canonical form is unchanged. 77 documents now record a spec hash. The Rust reader reproduces each in this repository's tests, and Forge's Go reader did when run by hand at that commit.
 - 2026-12-10: the order of work for the rest of Phase 0 is written down in the [Phase 0 work plan](94-phase-0-plan.md). It adds no decision and no exit criterion.
+- 2026-12-14: the second tier is the area server, and the line store is the area store; the "line or cell server" wording is replaced ([ADR-066](adr/ADR-066-area-server-replaces-line-or-cell-server.md)). No requirement changes.

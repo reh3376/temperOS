@@ -2,7 +2,7 @@
 
 | Field | Value |
 |---|---|
-| Status | Accepted; amended by [ADR-055](ADR-055-value-identity-and-conflicts.md), [ADR-057](ADR-057-record-time-per-tier.md) |
+| Status | Accepted; amended by [ADR-055](ADR-055-value-identity-and-conflicts.md), [ADR-057](ADR-057-record-time-per-tier.md), [ADR-066](ADR-066-area-server-replaces-line-or-cell-server.md) |
 | Date | 2026-12-07 |
 | Decider | Roger Henley |
 | Area | Time and data |

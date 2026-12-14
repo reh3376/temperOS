@@ -2,7 +2,7 @@
 
 | Field | Value |
 |---|---|
-| Status | Accepted; amended by [ADR-054](ADR-054-role-layers-on-proof.md) |
+| Status | Accepted; amended by [ADR-054](ADR-054-role-layers-on-proof.md), [ADR-066](ADR-066-area-server-replaces-line-or-cell-server.md) |
 | Date | 2026-12-07 |
 | Decider | Roger Henley |
 | Area | Platform |

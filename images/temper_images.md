@@ -231,7 +231,7 @@ The kiosk runs forge-display full-screen ([ADR-035](../docs/temperOS-design-pack
 | ID | Item | Files | How made | Status |
 |---|---|---|---|---|
 | ART-5.1 | Idle and lock screen: neutral, low in luminance, with no motion, in a light and a dark version | `kiosk/` | Code | Done: approved 2026-12-13, filed in `kiosk/`. |
-| ART-5.2 | Waiting screen, shown while the run client connects to its line server. No text in the image. | `kiosk/` | Code | Done: approved 2026-12-13, filed in `kiosk/`. |
+| ART-5.2 | Waiting screen, shown while the run client connects to its area server. No text in the image. | `kiosk/` | Code | Done: approved 2026-12-13, filed in `kiosk/`. |
 | ART-5.3 | Platform-state glyphs: 18 in six groups, single colour, each state shown by shape and not by colour, at 16, 24 and 32 px with a symbolic version. The proposed groups: time (locked, holdover, lost); durability (held on the node, confirmed by the line, confirmed by the plant); update (slot A active, slot B active, update pending, rolled back); governance (conformant, refused, break-glass active); link (connected, buffering, cut off); identity (enrolled, not enrolled). The list is confirmed against the specifications at this step's Gate 1 ([ADR-037](../docs/temperOS-design-package/adr/ADR-037-health-as-governed-data.md), [ADR-056](../docs/temperOS-design-package/adr/ADR-056-confirmed-commit-durability-level.md)). | `icons/state/` | Hand-built SVG | Done: 18 glyphs approved 2026-12-13, filed in `icons/state/`. Durability and link groups need 24 px or larger. |
 
 **Review:** the owner sees each screen and each glyph at its real size, in one colour and in greyscale.

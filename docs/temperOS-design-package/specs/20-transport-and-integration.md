@@ -16,8 +16,8 @@ NATS JetStream is the internal carrier between tiers, but it is not the system o
 
 | Tier | NATS role | Notes |
 |---|---|---|
-| Edge | Leaf node connected to its line server | Local consumers (for example a line-side HMI) can subscribe locally. Durability comes from the edge agent's log, not from edge JetStream. |
-| Line | NATS server with JetStream | Receives edge traffic, feeds the line store, forwards to the plant. |
+| Edge | Leaf node connected to its area server | Local consumers (for example a line-side HMI) can subscribe locally. Durability comes from the edge agent's log, not from edge JetStream. |
+| Area | NATS server with JetStream | Receives edge traffic, feeds the area store, forwards to the plant. |
 | Plant | Three-node JetStream cluster, replication factor 3 | Site hub ([ADR-038](../adr/ADR-038-plant-three-node-cluster.md)). |
 | Enterprise | Separate domain joined to sites | Sites stay autonomous when the link is down. |
 
@@ -58,12 +58,12 @@ Rules:
 
 1. A value is **acknowledged to its producer** only after the edge agent's fsync.
 2. A value is **released** from the edge log only after the upstream store confirms commit at the level its tier requires. Broker acknowledgements do not release anything.
-3. A commit acknowledgement states how many nodes hold the value durably. A governing spec states how many each tier requires: one at a line server, two of three at the plant ([ADR-056](../adr/ADR-056-confirmed-commit-durability-level.md)).
+3. A commit acknowledgement states how many nodes hold the value durably. A governing spec states how many each tier requires: one at an area server, two of three at the plant ([ADR-056](../adr/ADR-056-confirmed-commit-durability-level.md)).
 4. An acknowledgement comes only from a commit that returned at the required level. It is never produced by reading a value back.
 5. The plant store never lowers its level on its own. With one plant node up, the plant stops confirming and the tiers below buffer. Lowering the level is a governed, recorded act by a person.
 6. Republishing uses the same message ID, which is `value_id` plus the payload digest. Duplicates are absorbed by the JetStream dedup window and by the store's idempotent insert. A different payload under the same `value_id` has a different message ID, reaches the store and is recorded as a conflict ([ADR-055](../adr/ADR-055-value-identity-and-conflicts.md)).
 7. Commit acknowledgements are batched by each producer's log sequence to keep overhead low.
-8. The same protocol repeats line to plant and plant to enterprise.
+8. The same protocol repeats area to plant and plant to enterprise.
 
 What this protocol protects against, and what it does not, is stated in [ADR-059](../adr/ADR-059-scope-of-the-zero-loss-claim.md). Between the edge's acknowledgement and the plant's confirmation, a value is on one disk at a time.
 
@@ -163,8 +163,8 @@ Later through the same contract: Siemens S7, PROFINET, BACnet, DNP3, serial inst
 | Capability | When | Notes |
 |---|---|---|
 | IEEE 802.1AS time sync | Phase 1 | Coexists with the IEEE 1588 hierarchy; the time authority contract defines how |
-| IEEE 802.1Qbv scheduled traffic | Phase 4, edge and line | Schedules generated from FxTS specs and applied through the kernel's time-aware scheduling queue discipline |
-| Real-time kernel | From Phase 0, edge and line | [ADR-005](../adr/ADR-005-ubuntu-2604-and-kernel-variants.md) |
+| IEEE 802.1Qbv scheduled traffic | Phase 4, edge and area | Schedules generated from FxTS specs and applied through the kernel's time-aware scheduling queue discipline |
+| Real-time kernel | From Phase 0, edge and area | [ADR-005](../adr/ADR-005-ubuntu-2604-and-kernel-variants.md) |
 | OPC UA FX controller-to-controller | Deferred | Needs certified hardware |
 | Frame preemption, redundancy (802.1CB) | Deferred | Revisit with the first customer that needs them |
 
@@ -193,3 +193,7 @@ A node on the real-time kernel never holds CUI ([ADR-060](../adr/ADR-060-cui-on-
 - FmsTS and FpsTS are replaced by FSMTS ([ADR-051](../adr/ADR-051-fsmts-and-forge-as-it-stands.md)).
 - temperOS packages its own NATS ([ADR-062](../adr/ADR-062-commercial-decisions-held-open.md)).
 - Left as it was, and not verified by the plan review: the statement in section 3.2 that the NATS maintainers do not plan to add MQTT 5.
+
+## Changes since version 0.2
+
+- 2026-12-14: the second tier is the area server, and the line store is the area store; the "line or cell server" wording is replaced ([ADR-066](../adr/ADR-066-area-server-replaces-line-or-cell-server.md)). No requirement changes.

@@ -31,10 +31,10 @@ CMMC Phase 2 was suspended on 13 July 2026. Phase 1, DFARS 252.204-7012 and NIST
 |---|---|---|
 | Enterprise | Enterprise role nodes | Transport to plants (mTLS) |
 | Plant | Plant cluster | Transport to lines and enterprise; boundary profiles to outside systems |
-| Access | Access gateway (own node or VM) | Outbound-only to the remote relay; controlled hops into plant, line and cell zones |
-| Line | Line servers, engineering stations for that line | Transport to plant and edges |
-| Cell | Edge gateways and devices | Device protocols to devices; transport to line |
-| Station | Operator kiosks | forge-display connections to line and plant |
+| Access | Access gateway (own node or VM) | Outbound-only to the remote relay; controlled hops into plant, area and cell zones |
+| Area | Area servers, engineering stations for that area | Transport to plant and edges |
+| Cell | Edge gateways and devices | Device protocols to devices; transport to the area server |
+| Station | Operator kiosks | forge-display connections to area and plant |
 | CUI enclave | Named nodes that hold CUI, on the generic kernel only. FIPS profile on once validated modules exist | No CUI conduit leaves the enclave |
 
 Tier boundaries are zone boundaries. The transport is the conduit, and its permissions are generated from specs.
@@ -81,7 +81,7 @@ sequenceDiagram
     participant Y as Relay (outside plant)
     participant G as Access gateway (plant tier)
     participant A as On-site approver
-    participant T as Line, edge or engineering node
+    participant T as Area, edge or engineering node
     G->>Y: Outbound connection (always initiated from the plant)
     R->>Y: Sign in (federated identity + MFA), request session with purpose
     Y->>G: Session request
@@ -174,3 +174,7 @@ An SL3 gap analysis is a Phase 3 deliverable.
 - The Secure Boot trust model is stated: temperOS's own keys, no shim ([ADR-053](../adr/ADR-053-secure-boot-own-keys.md)).
 - The Cyber Resilience Act class is stated, and the conformity route is an open decision ([ADR-062](../adr/ADR-062-commercial-decisions-held-open.md)).
 - The relay operator and the storage of session recordings join the open items ([ADR-062](../adr/ADR-062-commercial-decisions-held-open.md)).
+
+## Changes since version 0.2
+
+- 2026-12-14: the second tier is the area server, and the line store is the area store; the "line or cell server" wording is replaced ([ADR-066](../adr/ADR-066-area-server-replaces-line-or-cell-server.md)). No requirement changes.

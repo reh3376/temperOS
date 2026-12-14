@@ -20,7 +20,7 @@ temperOS is built with mkosi from Ubuntu 26.04 LTS packages into a read-only A/B
 | `/etc` | Base configuration plus governed overlays generated from specs | Changed only through specs |
 | `/var` | Logs, the data plane agent's log, stores, caches | Read-write, encrypted at rest |
 
-Kernel variants: `rt` (PREEMPT_RT) for edge and line, `generic` for plant, stations and enterprise. Userspace is identical across variants.
+Kernel variants: `rt` (PREEMPT_RT) for edge and area, `generic` for plant, stations and enterprise. Userspace is identical across variants.
 
 - A node that holds CUI runs `generic`, whatever its tier ([ADR-060](../adr/ADR-060-cui-on-generic-kernel-fips-when-validated.md)).
 - A/B covers the core image and its kernel. Layers, `/etc` overlays and `/var` sit outside it ([ADR-065](../adr/ADR-065-update-rollback-and-data-formats.md)).
@@ -95,7 +95,7 @@ flowchart LR
 
 Supported hardware is defined by an FxTS hardware profile per tier. Any hardware that passes the profile's conformance suite is supported. A reference list for x86-64 and ARM64 is published with each release.
 
-| Requirement | Edge | Line | Plant | Stations |
+| Requirement | Edge | Area | Plant | Stations |
 |---|---|---|---|---|
 | TPM 2.0 | Required | Required | Required | Required |
 | PTP hardware timestamping NIC | Required | Required | Recommended | Optional |
@@ -150,3 +150,7 @@ Velocitty notes: it comes from the Linux Mint XApp project, is written in Python
 - What Ubuntu Pro does not cover is completed ([ADR-062](../adr/ADR-062-commercial-decisions-held-open.md)).
 - Redistribution: questions to Canonical, Debian as the fallback, temperOS's own os-release identity ([ADR-052](../adr/ADR-052-ubuntu-now-debian-fallback.md)).
 - The bench comes first, and the hardware profile carries a list of qualified drives ([ADR-063](../adr/ADR-063-lab-bench-first.md), [ADR-059](../adr/ADR-059-scope-of-the-zero-loss-claim.md)).
+
+## Changes since version 0.2
+
+- 2026-12-14: the second tier is the area server, and the line store is the area store; the "line or cell server" wording is replaced ([ADR-066](../adr/ADR-066-area-server-replaces-line-or-cell-server.md)). No requirement changes.

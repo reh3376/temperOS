@@ -1,0 +1,31 @@
+{
+  "ai_generated": false,
+  "brief": "Forge program icon PNGs and one-colour version, dark.",
+  "bytes": 1573,
+  "created": "2026-12-13",
+  "file": "appicon-forge-dark-symbolic.svg",
+  "item": "ART-6.6",
+  "method": "svg-export",
+  "review": {
+    "date": "2026-12-13",
+    "note": "Owner approved FG-01 on 2026-12-14 after five review rounds.",
+    "state": "approved"
+  },
+  "schema": 1,
+  "seed": null,
+  "sha256": "39bde60a45e24edeaca059ee49dd685b60db9655d0ab26652db728420baf1b47",
+  "size": {
+    "height": 24.0,
+    "width": 24.0
+  },
+  "step": "step-10-forge",
+  "third_party": [],
+  "tool": {
+    "commit": "ba695dbaca9c3336b2bff7adc79014b9bd4a6044",
+    "name": "symbolic-svg",
+    "renderer": "rsvg-convert version 2.62.0",
+    "source": "appicon-forge-dark.svg",
+    "source_sha256": "cfd64bb0b0a24ad9b663caf1f87be017b6542d18cb8b741e716c71d8d357735b",
+    "tools_dirty": true
+  }
+}

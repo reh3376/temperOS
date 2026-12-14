@@ -115,4 +115,4 @@ These are not open decisions; they are values and schemas to set during Phases 0
 
 - 2026-12-09: A11 is done.
 - 2026-12-10: A15 is done. Docker's microVM tooling has no part in booting images. Images are booted and tested in a QEMU virtual machine with a software TPM.
-- 2026-12-14: the second tier is the area server, and the line store is the area store; the "line or cell server" wording is replaced ([ADR-066](adr/ADR-066-area-server-replaces-line-or-cell-server.md)). No requirement changes.
+- 2026-12-14: the second tier is the area server, and the line store is the area store; the "line or cell server" wording is replaced ([ADR-067](adr/ADR-067-area-server-replaces-line-or-cell-server.md)). No requirement changes.

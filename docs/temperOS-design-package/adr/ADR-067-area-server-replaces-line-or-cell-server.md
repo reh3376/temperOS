@@ -1,4 +1,4 @@
-# ADR-066: The area server replaces the line or cell server
+# ADR-067: The area server replaces the line or cell server
 
 | Field | Value |
 |---|---|
@@ -23,7 +23,7 @@ The owner ruled out a cell server on 2026-12-14, while approving the tier icons,
 
 ## Consequences
 
-- The 19 records above are not edited. Their status lines and their rows in the index say "amended by ADR-066", and they are read together with this record ([ADR-064](ADR-064-baseline-versions-merges-and-rules.md)).
+- The 19 records above are not edited. Their status lines and their rows in the index say "amended by ADR-067", and they are read together with this record ([ADR-064](ADR-064-baseline-versions-merges-and-rules.md)).
 - The specifications, the roadmap, the risk register, the executive summary, the architecture overview and the glossary are corrected to say area server, each with a line in its list of changes.
 - Words that are not the tier are unchanged: the ISA-95 path segments `<area>.<line>.<cell>` in subjects, a plant's own lines and machine cells, "line-side HMI", the "cell zone" of a plant network, and rollout stages that name lines.
 - No requirement changes. The roles, the durability level and the clock role are the ones the line server had.

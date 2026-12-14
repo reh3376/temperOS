@@ -189,4 +189,4 @@ The order of work that finishes Phase 0 is in the [Phase 0 work plan](94-phase-0
 - 2026-12-09: the FxTS hash workstream of Part A is done, and its exit criterion 3 is met.
 - 2026-12-10: the Forge pin moves to `d647775`, where the first part of signed approvals landed. The canonical form is unchanged. 77 documents now record a spec hash. The Rust reader reproduces each in this repository's tests, and Forge's Go reader did when run by hand at that commit.
 - 2026-12-10: the order of work for the rest of Phase 0 is written down in the [Phase 0 work plan](94-phase-0-plan.md). It adds no decision and no exit criterion.
-- 2026-12-14: the second tier is the area server, and the line store is the area store; the "line or cell server" wording is replaced ([ADR-066](adr/ADR-066-area-server-replaces-line-or-cell-server.md)). No requirement changes.
+- 2026-12-14: the second tier is the area server, and the line store is the area store; the "line or cell server" wording is replaced ([ADR-067](adr/ADR-067-area-server-replaces-line-or-cell-server.md)). No requirement changes.

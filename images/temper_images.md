@@ -4,7 +4,7 @@
 |---|---|
 | Version | 0.5 |
 | Date | 2026-12-14 |
-| Status | Approved by the owner on 2026-12-12 (version 0.1), with the owner's answers to Q1 to Q8 recorded in version 0.2. No image has been made. |
+| Status | Complete on 2026-12-14. Approved by the owner on 2026-12-12 (version 0.1), with the owner's answers to Q1 to Q8 recorded in version 0.2. Every step is done and every image is approved and filed. Only ART-6.4 (icons for other programs) stays held until those programs exist, and the boot stack and install media are still open. |
 | Place | Off the [main roadmap](../docs/temperOS-design-package/90-roadmap.md). The owner asked for it on 2026-12-10 as a separate roadmap. |
 | Decisions | [ADR-035](../docs/temperOS-design-package/adr/ADR-035-station-desktops.md), [ADR-042](../docs/temperOS-design-package/adr/ADR-042-canonical-agreement.md), [ADR-045](../docs/temperOS-design-package/adr/ADR-045-name-temperos.md), [ADR-052](../docs/temperOS-design-package/adr/ADR-052-ubuntu-now-debian-fallback.md), [ADR-062](../docs/temperOS-design-package/adr/ADR-062-commercial-decisions-held-open.md) |
 
@@ -32,12 +32,12 @@
 |---|---|---|---|
 | 0 Workspace and tools | The folders, the record, the scripts and the agent exist, and a test image of each kind has gone from `temp/` to approved | Before Step 1 | Done |
 | 1 Direction | The owner chooses the look | Before Step 2 | Done |
-| 2 Identity | The mark, wordmark, palette and type that every later step uses | Before Steps 3 to 8 | Done: mark, wordmark, lockups, palette and type notes approved or recorded 2026-12-13 |
+| 2 Identity | The mark, wordmark, palette and type that every later step uses | Before Steps 3 to 8 | Done: mark, palette and type notes approved or recorded 2026-12-13; the wordmark and lockups were redrawn as lettering and re-approved 2026-12-14 |
 | 3 Boot and install | What shows from power-on to the first screen | Phase 0, Part B, as a placeholder for the boot proofs | Done: splash, boot progress and installer art approved (the boot stack and install media are still open) |
 | 4 Engineering station | Wallpapers, login and lock backgrounds | Phase 4 (engineering stations) | Done: wallpapers (two designs) and login backgrounds approved 2026-12-13 |
 | 5 Operator kiosk | Idle and waiting screens, platform-state glyphs | Phase 2 (read-only operator kiosk) | Done: idle, waiting and 15 state glyphs approved 2026-12-13; the three durability glyphs were replaced by the ten ISA-95 hierarchy glyphs on 2026-12-14 |
-| 6 Icons | Distributor logo, tier icons, core-agent icons, application icons | With the first station that shows them | Done: distributor logo, six tier icons and four core-agent icons approved 2026-12-13 (application icons held) |
-| 7 Web and docs | Favicon set, social card, repository banner, diagram colours | Public launch, after trademark clearance | Done: favicon set, social card, banner and Mermaid theme approved 2026-12-13 (not to be published before trademark clearance) |
+| 6 Icons | Distributor logo, tier icons, core-agent icons, application icons | With the first station that shows them | Done: distributor logo, six tier icons and four core-agent icons approved 2026-12-13 and revised and re-approved 2026-12-14; the Forge program icon (ART-6.6) approved 2026-12-14 (other application icons held) |
+| 7 Web and docs | Favicon set, social card, repository banner, diagram colours | Public launch, after trademark clearance | Done: favicon set, social card, banner and Mermaid theme approved 2026-12-13; the social card and banner were rebuilt with the new lettering and re-approved 2026-12-14 (not to be published before trademark clearance) |
 | 8 Screen savers | A small set of calm stills for engineering stations ([Q4](#open-questions)) | After Step 4 | Done: three idle stills approved 2026-12-13 |
 | 9 Additions | Timed screen savers, progress bars, generic application icons, more wallpapers | The owner asked for them on 2026-12-13 | Done: all options approved 2026-12-13 |
 

@@ -10,6 +10,9 @@ here=$(cd "$(dirname "$0")" && pwd)
 . "$here/ubuntu.conf"
 fail() { echo "PROBLEM $*" >&2; exit 1; }
 quiet() { local log=/tmp/apt-$1.log; shift; "$@" > "$log" 2>&1 || { tail -20 "$log" >&2; fail "$*"; }; }
+# Each step says how long it took, so the log of a build shows where a slow archive cost its time.
+since=$SECONDS
+took() { echo "  $1: $((SECONDS - since)) s"; since=$SECONDS; }
 
 # The snapshot service serves a date in the future as today, so the date must be one, and past.
 [[ $SNAPSHOT =~ ^[0-9]{8}T[0-9]{6}Z$ ]] || fail "the snapshot date '$SNAPSHOT' is not written as 20261212T000000Z"
@@ -33,6 +36,7 @@ quiet ca apt-get install -y ca-certificates
 dpkg-query -W -f '${binary:Package} ${Version}\n' | sort > /tmp/after-live.list
 live=$(comm -13 /opt/workshop/base.list /tmp/after-live.list | cut -d' ' -f1 | tr '\n' ' ')
 echo "from the live archive, to be replaced by the snapshot's versions: $live"
+took "ca-certificates, from the live archive"
 
 # 2. Only the snapshot remains. amd64 is added so that the guest's packages can be fetched and
 #    unpacked on an arm64 machine. They are never installed.
@@ -49,6 +53,7 @@ SOURCES
 [ "$(dpkg --print-architecture)" = amd64 ] || dpkg --add-architecture amd64
 rm -rf /var/lib/apt/lists/*
 quiet snapshot apt-get update
+took "the snapshot's index"
 
 # 3. What came from the live archive is put at the snapshot's version, up or down. apt never
 #    names a version older than the installed one as its candidate, and the live archive moves on
@@ -70,10 +75,12 @@ done
 # shellcheck disable=SC2086
 quiet pin-live apt-get $snapshot_first install -y --allow-downgrades "${want[@]}"
 quiet upgrade apt-get dist-upgrade -y
+took "the base image, brought to the snapshot"
 
 # 4. The tools.
 # shellcheck disable=SC2086
 quiet tools apt-get install -y $WORKSHOP_PACKAGES
+took "the tools"
 
 # 5. The guest's packages for x86-64: fetched, unpacked under /opt/guest and never run here.
 mkdir -p /opt/guest/debs /opt/guest/x
@@ -84,7 +91,9 @@ realtime=$(kernel_packages "$GUEST_KERNEL_REALTIME" | tr '\n' ' ')
 [ "$(echo $generic | wc -w)" = 2 ] && [ "$(echo $realtime | wc -w)" = 2 ] || fail "the kernel packages were not found: [$generic] [$realtime]"
 ( cd /opt/guest/debs
   for p in $generic $realtime $GUEST_PACKAGES; do quiet "dl-$p" apt-get download "$p:amd64"; done
-  for d in *.deb; do dpkg-deb -x "$d" /opt/guest/x; done )
+  took "the guest's packages, fetched"
+  for d in *.deb; do dpkg-deb -x "$d" /opt/guest/x; done
+  took "the guest's packages, unpacked" )
 for f in "$GUEST_STUB" "$GUEST_LOADER" "$GUEST_SHELL"; do test -s "/opt/guest/x/$f" || fail "the guest lacks $f"; done
 for f in "$FIRMWARE_CODE" "$FIRMWARE_VARS"; do test -s "$f" || fail "the firmware file $f is missing"; done
 ls /opt/guest/x/boot/vmlinuz-* > /dev/null

@@ -3,9 +3,9 @@
 | Field | Value |
 |---|---|
 | Models | The test machine in this folder: the script `run`, the workshop, the build stage, the boot stage with its judge, and the CI job that runs them |
-| Model version | 1 |
-| Date | 2026-12-13 |
-| Written against | Commit `ba695db` of this repository, and the change that adds this folder |
+| Model version | 2 |
+| Date | 2026-12-14 |
+| Written against | Commit `d792720` of this repository |
 | Snapshot reviewed | `20261212T000000Z` |
 | Template | [Threat model template](../../docs/security/threat-model-template.md), version 1 |
 | Reviewed by | The owner, by merging the change that adds this version |
@@ -17,7 +17,7 @@
 2. **The machine under test is not trusted, and one limit of that is put to the owner.** The judge takes how a run ended, who signed each boot file, the key store, the boot partition and the disk header from the host, not from the image. What the image saw it says itself, on its console. An image built to deceive could say what a sound image says (accepted risk A-01).
 3. **The build stage is root with the right to mount.** mkosi needs it. On CI that is GitHub's throwaway runner, also for a pull request from a fork, with a token that can only read. On a developer's machine it is that machine's Docker host (accepted risk A-03, and duty 1 of section 9).
 4. **The inputs are pinned and checked after use, and they are not audited.** The base image is named by digest and the archive by a dated snapshot. After each build the sources apt read and every package's version are compared with the snapshot and printed. Nothing looks inside the packages (gap G-05, accepted risk A-02).
-5. **Seven gaps are open and four risks are put to the owner for acceptance.** The first gap closes with the first run of the CI job, which has not run when this version is written.
+5. **Six gaps are open, one is closed, and four risks are put to the owner for acceptance.** The closed one asked whether the CI job runs at all on GitHub's runner. Its first two runs passed, with hardware virtualisation (section 10).
 
 ## 1. Scope
 
@@ -175,7 +175,7 @@ Left out: denial of service. An image that cannot be fetched stops the run with 
 | T-04 | The snapshot date is mistyped or lies in the future. The service serves such a date as today, with no error, so the pin pins nothing | 8.3 High | The date has one form and must be past, checked before anything is fetched | `tests::pins::a_snapshot_date_is_written_one_way_and_lies_in_the_past` |
 | T-05 | A package of the snapshot, or the base image, holds hostile code. Install scripts run as root in the build | 9.5 Critical | apt accepts only what Ubuntu's archive key signs. Nothing looks further | A-02, G-05 |
 
-Left out: a snapshot that is withdrawn. The run stops with a problem, and the pins move.
+Left out: a snapshot that is withdrawn. The run stops with a problem, and the pins move. Left out too: an archive that answers slowly. The first run on CI spent 20 of its 28 minutes in the workshop's set-up, which fetches from the archive (section 10). Past the job's limit of 45 minutes the run ends with a problem.
 
 ### C3: from the build stage to the boot stage
 
@@ -218,7 +218,7 @@ Left out: disclosure. An image under test holds nothing of the host, and its con
 | Id | Threat | Score | What stops it | Held by |
 |---|---|---|---|---|
 | T-21 | A check that cannot fail, so its pass says nothing | 8.9 High | A check without a control cannot be written. A control must report the one problem it names, and a control that passes fails the suite. Every problem the code can report is drawn by a test | `tests::judge::a_check_without_a_control_is_refused`, `tests::judge::a_control_that_passes_fails_its_check`, `tests::judge::a_control_must_report_its_own_problem_and_not_any`, `tests::judge::every_problem_in_the_code_is_drawn_by_a_test` |
-| T-22 | Something is left out and the run still passes: a scenario that did not run, a test that was skipped, a check that reads no run, a stage whose failure the script drops, or an emulated run where hardware virtualisation was required | 8.9 High | There are two results, and nothing skips. The judge's own tests run before anything boots, and fewer of them than the folder holds is a failure. The script ends with its stages' own result, and a build that failed is not booted | `tests::judge::a_scenario_that_did_not_run_is_a_problem`, `tests::run::the_script_ends_as_its_stages_did_and_removes_the_run_whatever_happened`, `tests::laws::no_test_is_skipped`, `tests::laws::a_missing_kvm_is_a_problem_where_it_is_required`, `tests::laws::checks_and_scenarios_name_each_other`, G-01 |
+| T-22 | Something is left out and the run still passes: a scenario that did not run, a test that was skipped, a check that reads no run, a stage whose failure the script drops, or an emulated run where hardware virtualisation was required | 8.9 High | There are two results, and nothing skips. The judge's own tests run before anything boots, and fewer of them than the folder holds is a failure. The script ends with its stages' own result, and a build that failed is not booted | `tests::judge::a_scenario_that_did_not_run_is_a_problem`, `tests::run::the_script_ends_as_its_stages_did_and_removes_the_run_whatever_happened`, `tests::laws::no_test_is_skipped`, `tests::laws::a_missing_kvm_is_a_problem_where_it_is_required`, `tests::laws::checks_and_scenarios_name_each_other` |
 | T-23 | A pass in the virtual machine is taken for an exit criterion met | 2.1 Low | Every run ends by saying what it was shown on and that it is preparation | `tests::laws::every_run_says_it_is_preparation` |
 | T-24 | A check's id changes, and what others stored about it no longer names it | 2.0 Low | The ids are listed in a test | `tests::laws::the_check_ids_are_the_ones_others_store` |
 
@@ -249,7 +249,7 @@ Left out: the recorded run under [tests/recorded/](tests/recorded/). It was read
 
 | Id | Gap | Leaves open | Since | State |
 |---|---|---|---|---|
-| G-01 | The CI job has not run. Three things are not known before its first run: whether `/dev/kvm` can be opened inside a container on GitHub's runner, whether the build stage's rights are enough under the runner's AppArmor, and how long a run takes there. On x86-64 only part of the path was rehearsed (section 10): mkosi's build and the boot stage were not | Part of T-22 | 2026-12-13 | Open |
+| G-01 | The CI job has not run. Three things are not known before its first run: whether `/dev/kvm` can be opened inside a container on GitHub's runner, whether the build stage's rights are enough under the runner's AppArmor, and how long a run takes there. On x86-64 only part of the path was rehearsed (section 10): mkosi's build and the boot stage were not | Part of T-22 | 2026-12-13 | Closed 2026-12-14, commit `1adf3df`: the job's first run answered all three (section 10) |
 | G-02 | The search for a private key reads files as they are. A key inside a compressed or encrypted part of an image would not be found. No code here copies a key into an image | Part of T-06 | 2026-12-13 | Open |
 | G-03 | A console has no size limit. An image that writes without end for its whole time limit fills the work folder | T-19 | 2026-12-13 | Open |
 | G-04 | Whether a pull request can be merged while the `machine` check fails or is absent is a setting of the repository, which this model does not read. A change that removes the job removes the test that guards it | Part of T-25 | 2026-12-13 | Open |
@@ -281,7 +281,7 @@ Duties 1 to 4 and 6 are held by nothing but this list. Duty 5 has no code to hol
 
 ## 10. What was observed
 
-These were seen by hand on 2026-12-13 and 2026-12-14, on an arm64 laptop where the virtual machine is emulated. They are not tests.
+These were seen by hand on 2026-12-13 and 2026-12-14, on an arm64 laptop where the virtual machine is emulated, and in the first two runs of the CI job. They are not tests.
 
 ### A whole run
 
@@ -289,7 +289,24 @@ These were seen by hand on 2026-12-13 and 2026-12-14, on an arm64 laptop where t
 
 ### The x86-64 path, rehearsed
 
-CI's runner is x86-64 and the laptop is arm64, so the workshop was also built for x86-64, under emulation. That found one fault before the first CI run: apt names a package of the machine's own architecture without `:amd64`, and the search for the guest's kernel packages required the suffix. It is corrected, and `tests::pins::the_guests_kernel_packages_are_found_on_either_architecture` holds it. After that the x86-64 workshop was built and held to the snapshot, the judge's own tests passed in it, and the build stage made its keys, the nine small images and the key stores there. mkosi's build of the full stand-in could not be rehearsed, because the emulator does not implement a mount call that mkosi makes. The boot stage was not rehearsed for x86-64. Both stay with gap G-01.
+CI's runner is x86-64 and the laptop is arm64, so the workshop was also built for x86-64, under emulation. That found one fault before the first CI run: apt names a package of the machine's own architecture without `:amd64`, and the search for the guest's kernel packages required the suffix. It is corrected, and `tests::pins::the_guests_kernel_packages_are_found_on_either_architecture` holds it. After that the x86-64 workshop was built and held to the snapshot, the judge's own tests passed in it, and the build stage made its keys, the nine small images and the key stores there. mkosi's build of the full stand-in could not be rehearsed, because the emulator does not implement a mount call that mkosi makes. The boot stage was not rehearsed for x86-64. Both ran for the first time on CI (below).
+
+### The first two runs on CI
+
+Both were on 2026-12-14, on GitHub's `ubuntu-24.04` runner, which is x86-64. The first was the push of the change that added this folder (run 49323901058, commit `1adf3df`). The second was the merge of that change into `main` (run 49338681144, commit `d792720`).
+
+| | First run | Second run |
+|---|---|---|
+| Result | No problems: 22 scenarios ran, 14 checks held, 24 controls reported | The same |
+| Hardware virtualisation | `/dev/kvm` opened inside the container, and the boot stage used it | The same |
+| The workshop's set-up from the snapshot | 20.5 minutes | 2 minutes |
+| The build stage, with mkosi's build | 4.6 minutes | 2.6 minutes |
+| The boot stage | 2.4 minutes | 2.7 minutes |
+| The whole job | 27 minutes 55 seconds | 7 minutes 46 seconds |
+
+These runs answer the three questions of gap G-01, which is closed. The device opens inside the container. The build stage's rights are enough on the runner. A run took 8 minutes and 28 minutes of the job's 45. mkosi's build and the boot stage, which could not be rehearsed for x86-64 on the laptop, ran there.
+
+The two runs differ in one place, which is the time the set-up took to fetch from the snapshot archive. The first run's log did not say which step was slow, because the set-up printed nothing while it worked. It now prints how long each step took, and `tests::pins::the_set_up_says_how_long_each_of_its_steps_took` holds that.
 
 ### The pins, broken by hand
 
@@ -305,7 +322,7 @@ The same build showed what happens when the live archive is ahead of the snapsho
 
 ### The judge's own tests, broken by hand
 
-A copy of this folder was broken in 67 ways, one at a time, and the judge's own tests were run on each copy: a second place that signs, a boot stage with the network, a reset read as a power-off, a control taken off a check, a pin with no digest, a skipped test, a model that names a test that is not there, and so on through the laws of ADR-066. The first pass found three faults in the tests, and no fault in what they test. Two breaks were not caught: a cleanup that ends the script with 0 after a stage failed, and a boot stage started after a failed build. One test now runs the script with a stand-in for Docker and holds both. One break made the tests wait without end where they should fail, because a refusal that is gone let the boot stage go on to run the tests inside themselves. Those tests now fail at once. After that, and after the three corrections below, each of the 67 breaks failed the tests. The script that does this is not in the repository.
+A copy of this folder was broken in 69 ways, one at a time, and the judge's own tests were run on each copy: a second place that signs, a boot stage with the network, a reset read as a power-off, a control taken off a check, a pin with no digest, a skipped test, a model that names a test that is not there, and so on through the laws of ADR-066. The first pass found three faults in the tests, and no fault in what they test. Two breaks were not caught: a cleanup that ends the script with 0 after a stage failed, and a boot stage started after a failed build. One test now runs the script with a stand-in for Docker and holds both. One break made the tests wait without end where they should fail, because a refusal that is gone let the boot stage go on to run the tests inside themselves. Those tests now fail at once. After that, and after the three corrections below, each of the 69 breaks failed the tests. The script that does this is not in the repository.
 
 ### What the change did elsewhere
 
@@ -341,12 +358,13 @@ The scores of the appendix were computed with the `cvss` library, version 3.6. T
 ## 11. Security issues found while writing this model
 
 1. No vulnerability was found in a component of temperOS. The test machine ships in none.
-2. Seven gaps were found (section 7). One, G-04, is about the repository's settings and is the owner's.
+2. Seven gaps were found (section 7), and the first is closed. One, G-04, is about the repository's settings and is the owner's.
 3. One fact about Ubuntu's kernel was found during the design and matters beyond this folder: under Secure Boot it trusts five keys of its own, whatever is enrolled in the firmware. "Only our key" can therefore mean the keys taken from the firmware and never every key the kernel holds. ADR-066 records it, and step S5 inherits it.
 
 ## 12. Changes
 
 - 2026-12-13: version 1.
+- 2026-12-14: version 2. The CI job ran for the first time, on the push of version 1 and on its merge, and passed both times with hardware virtualisation (section 10). Gap G-01 is closed. The workshop's set-up now prints how long each of its steps took, because the first run spent 20 minutes there and its log did not say where. No threat, score or accepted risk changed.
 
 ## Appendix: the CVSS 4.0 vectors
 

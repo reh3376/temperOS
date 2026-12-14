@@ -1,0 +1,34 @@
+{
+  "ai_generated": false,
+  "brief": "Installer art option 2, dark, welcome, no words: long traces, the two stepped traces of the mark continued as a rising staircase",
+  "bytes": 1216,
+  "created": "2026-12-13",
+  "file": "installer-2-dark-welcome.svg",
+  "item": "ART-3.3",
+  "method": "script",
+  "review": {
+    "date": "2026-12-14",
+    "note": "Owner approved IN-01 to IN-04 on 2026-12-14.",
+    "state": "approved"
+  },
+  "schema": 1,
+  "seed": null,
+  "sha256": "ec51f73f126c31caa4b5b252366b19a4ddf8e70cfa1724e2ae90d95805f50777",
+  "size": {
+    "height": 1080.0,
+    "width": 1920.0
+  },
+  "step": "step-3-final",
+  "third_party": [],
+  "tool": {
+    "commit": "1a167e28cef3adc6a5a2a90592668d21e8d2bc14",
+    "name": "temperart.gen.inst_1",
+    "params": {
+      "kind": "welcome",
+      "mode": "dark",
+      "opt": "2"
+    },
+    "script_sha256": "3b458b2d2fe0b995335c68525e52e35be5b155b6a3bf69d804da996de3b7bdc4",
+    "tools_dirty": true
+  }
+}

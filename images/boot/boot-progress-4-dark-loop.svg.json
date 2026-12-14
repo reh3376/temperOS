@@ -1,0 +1,34 @@
+{
+  "ai_generated": false,
+  "brief": "Boot progress option 1, dark, seamless SMIL loop, 1920x1080. rail: the splash mark with one hairline rail under it.",
+  "bytes": 2011,
+  "created": "2026-12-13",
+  "file": "boot-progress-4-dark-loop.svg",
+  "item": "ART-3.2",
+  "method": "script",
+  "review": {
+    "date": "2026-12-14",
+    "note": "Owner approved BP-01 to BP-04 on 2026-12-14.",
+    "state": "approved"
+  },
+  "schema": 1,
+  "seed": null,
+  "sha256": "3c5f1bfe761c1681e9dc8c5aa5007a80e01f8fe779b42eae343b2d4670f42b51",
+  "size": {
+    "height": 1080.0,
+    "width": 1920.0
+  },
+  "step": "step-3-final",
+  "third_party": [],
+  "tool": {
+    "commit": "1a167e28cef3adc6a5a2a90592668d21e8d2bc14",
+    "name": "temperart.gen.boot_3",
+    "params": {
+      "kind": "loop",
+      "mode": "dark",
+      "option": "1"
+    },
+    "script_sha256": "ed3fd0d565210a07d4ce005db955f9eae08808671b9484a863dac2fe287a6ddc",
+    "tools_dirty": true
+  }
+}

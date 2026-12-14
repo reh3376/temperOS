@@ -1,0 +1,31 @@
+{
+  "ai_generated": false,
+  "brief": "Installer art option 1, dark, error, no words",
+  "bytes": 17942,
+  "created": "2026-12-13",
+  "file": "installer-1-dark-error.png",
+  "item": "ART-3.3",
+  "method": "svg-export",
+  "review": {
+    "date": "2026-12-14",
+    "note": "Owner approved IN-01 to IN-04 on 2026-12-14.",
+    "state": "approved"
+  },
+  "schema": 1,
+  "seed": null,
+  "sha256": "94dfdf7703bb3b7f398a7d9b28b2fe3f793768394ada47e5c8ff2d53ddaabc29",
+  "size": {
+    "height": 1080,
+    "width": 1920
+  },
+  "step": "step-3-final",
+  "third_party": [],
+  "tool": {
+    "commit": "1a167e28cef3adc6a5a2a90592668d21e8d2bc14",
+    "name": "rsvg-convert",
+    "renderer": "rsvg-convert version 2.62.0",
+    "source": "in1-dark-error.svg",
+    "source_sha256": "7e8e7cc323677688f113935377869b793fd6dfeef19e8acd9ff69b4b284dd478",
+    "tools_dirty": true
+  }
+}

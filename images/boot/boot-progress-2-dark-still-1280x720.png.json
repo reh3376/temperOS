@@ -1,0 +1,31 @@
+{
+  "ai_generated": false,
+  "brief": "Boot progress option 1, dark, still at 60 percent, 1280x720",
+  "bytes": 6387,
+  "created": "2026-12-13",
+  "file": "boot-progress-2-dark-still-1280x720.png",
+  "item": "ART-3.2",
+  "method": "svg-export",
+  "review": {
+    "date": "2026-12-14",
+    "note": "Owner approved BP-01 to BP-04 on 2026-12-14.",
+    "state": "approved"
+  },
+  "schema": 1,
+  "seed": null,
+  "sha256": "c56486919b6d58bfd223523f7fa05e92419f5014e8ae3f18b62e4e675c4c90a4",
+  "size": {
+    "height": 720,
+    "width": 1280
+  },
+  "step": "step-3-final",
+  "third_party": [],
+  "tool": {
+    "commit": "1a167e28cef3adc6a5a2a90592668d21e8d2bc14",
+    "name": "rsvg-convert",
+    "renderer": "rsvg-convert version 2.62.0",
+    "source": "bp1-dark-still-1280x720.svg",
+    "source_sha256": "df2b21ad2846e6ac8b1bd4c1788260548413ba7f5d8a6003d0c7cff2e4d08dd8",
+    "tools_dirty": true
+  }
+}

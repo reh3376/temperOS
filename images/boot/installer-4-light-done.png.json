@@ -1,0 +1,31 @@
+{
+  "ai_generated": false,
+  "brief": "Installer art option 1, light, done, PNG 1920x1080.",
+  "bytes": 15437,
+  "created": "2026-12-13",
+  "file": "installer-4-light-done.png",
+  "item": "ART-3.3",
+  "method": "svg-export",
+  "review": {
+    "date": "2026-12-14",
+    "note": "Owner approved IN-01 to IN-04 on 2026-12-14.",
+    "state": "approved"
+  },
+  "schema": 1,
+  "seed": null,
+  "sha256": "66ed059a7ecbd262f5dffe9c9bc14ba243bc67f8abe8e42232b9591e3ffeadd3",
+  "size": {
+    "height": 1080,
+    "width": 1920
+  },
+  "step": "step-3-final",
+  "third_party": [],
+  "tool": {
+    "commit": "1a167e28cef3adc6a5a2a90592668d21e8d2bc14",
+    "name": "rsvg-convert",
+    "renderer": "rsvg-convert version 2.62.0",
+    "source": "in1-light-done.svg",
+    "source_sha256": "969bf74d5dcf7539f0f74ce7a4f4e408660496a6a9fe32464d70a8e1d4257c11",
+    "tools_dirty": true
+  }
+}

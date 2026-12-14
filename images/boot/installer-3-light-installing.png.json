@@ -1,0 +1,31 @@
+{
+  "ai_generated": false,
+  "brief": "Installer art option 1, light, installing, 1920x1080",
+  "bytes": 12690,
+  "created": "2026-12-13",
+  "file": "installer-3-light-installing.png",
+  "item": "ART-3.3",
+  "method": "svg-export",
+  "review": {
+    "date": "2026-12-14",
+    "note": "Owner approved IN-01 to IN-04 on 2026-12-14.",
+    "state": "approved"
+  },
+  "schema": 1,
+  "seed": null,
+  "sha256": "14596e7736ca53063b7d41db72917499f77db76a13d48b2547aa2584ba1cae37",
+  "size": {
+    "height": 1080,
+    "width": 1920
+  },
+  "step": "step-3-final",
+  "third_party": [],
+  "tool": {
+    "commit": "1a167e28cef3adc6a5a2a90592668d21e8d2bc14",
+    "name": "rsvg-convert",
+    "renderer": "rsvg-convert version 2.62.0",
+    "source": "in1-light-installing.svg",
+    "source_sha256": "07c33ac9f305c808b0f161718beb50fc79e89e633996e7c643520f4e3f83e951",
+    "tools_dirty": true
+  }
+}

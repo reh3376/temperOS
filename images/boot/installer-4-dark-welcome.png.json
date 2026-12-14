@@ -1,0 +1,31 @@
+{
+  "ai_generated": false,
+  "brief": "Installer art option 1, dark, welcome, PNG 1920x1080.",
+  "bytes": 11041,
+  "created": "2026-12-13",
+  "file": "installer-4-dark-welcome.png",
+  "item": "ART-3.3",
+  "method": "svg-export",
+  "review": {
+    "date": "2026-12-14",
+    "note": "Owner approved IN-01 to IN-04 on 2026-12-14.",
+    "state": "approved"
+  },
+  "schema": 1,
+  "seed": null,
+  "sha256": "13f1518ae81e7db46b2b7869c02237f7dbc878cecbf1267cef1cb698e9321659",
+  "size": {
+    "height": 1080,
+    "width": 1920
+  },
+  "step": "step-3-final",
+  "third_party": [],
+  "tool": {
+    "commit": "1a167e28cef3adc6a5a2a90592668d21e8d2bc14",
+    "name": "rsvg-convert",
+    "renderer": "rsvg-convert version 2.62.0",
+    "source": "in1-dark-welcome.svg",
+    "source_sha256": "fb09c3b09168d37a1b4af72cea89c5747af132a9766bbe3ef27e47b509efb532",
+    "tools_dirty": true
+  }
+}

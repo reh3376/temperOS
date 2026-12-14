@@ -1,0 +1,26 @@
+#!/bin/sh
+# A minimal form of the node's own agent (ADR-065, point 2). It runs after boot-complete.target and
+# after systemd-bless-boot has marked this boot good. When the health check fails and an older
+# entry that is not marked bad exists, it takes this boot's entry off the boot menu: it moves the
+# file out of EFI/Linux into standin/rejected/ on the boot partition, writes down why in
+# standin/agent.log, and reboots. It never touches a boot counter.
+. /usr/local/lib/standin/lib.sh
+count_boot
+E=$(esp); cur=$(lvar LoaderEntrySelected); st=$(blessed)
+if [ "$(arg health)" = fail ]; then health=fail; else health=pass; fi
+base=${cur%.efi}
+f=$(ls "$E/EFI/Linux" 2>/dev/null | grep -E "^${base}(\+[0-9]+(-[0-9]+)?)?\.efi$" | head -1)
+old=$(ls "$E/EFI/Linux" 2>/dev/null | grep -v -x -F "${f:-/}" | grep -v -E '\+0(-[0-9]+)?\.efi$' | head -1)
+if [ "$health" = pass ]; then action=kept
+elif [ -z "$f" ] || [ -z "$old" ]; then action=no-older-entry
+else
+  mkdir -p "$E/standin/rejected"
+  mv "$E/EFI/Linux/$f" "$E/standin/rejected/$f"
+  echo "revert from=$f to=$old reason=health-failed-after-boot blessed=$st version=$VERSION boot=$(boots)" >> "$E/standin/agent.log"
+  sync
+  action="reverted:$f->$old"
+fi
+say "phase=agent version=$VERSION boot=$(boots) health=$health agent=$action entry=$cur blessed=$st" \
+    "entries=$(list "$E/EFI/Linux") rejected=$(list "$E/standin/rejected") up=$(up)"
+case $action in reverted*) systemctl reboot;; esac
+exit 0

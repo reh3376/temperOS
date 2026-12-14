@@ -1,0 +1,61 @@
+#!/bin/busybox sh
+# The whole system of a small stand-in image: Ubuntu's kernel, busybox and this script (ADR-066).
+# It is test equipment, not temperOS. It says what it sees as fact lines on the serial console,
+# tries four copies of one kernel module, and powers the machine off. It judges nothing.
+/bin/busybox --install -s /bin
+mount -t proc proc /proc
+mount -t sysfs sys /sys
+mount -t devtmpfs dev /dev 2>/dev/null
+mount -t efivarfs efivarfs /sys/firmware/efi/efivars 2>/dev/null
+mount -t securityfs securityfs /sys/kernel/security 2>/dev/null
+
+V=/sys/firmware/efi/efivars
+G=8be4df61-93ca-11d2-aa0d-00e098032b8c   # the firmware's global variables
+D=d719b2cb-3d3a-4596-a3bc-dad00e67656f   # the image security database
+byte() { if [ -e "$V/$1-$G" ]; then od -An -tu1 "$V/$1-$G" | awk '{print $5; exit}'; else echo absent; fi; }
+sum() { if [ -e "$V/$1" ]; then tail -c +5 "$V/$1" | sha256sum | cut -c1-64; else echo absent; fi; }
+# How many keys the kernel holds on one of its key rings.
+ring() {
+  n=$(awk -v r="$1:" '$8 == "keyring" && $9 == r { print $10; exit }' /proc/keys)
+  case $n in empty) echo 0;; "") echo absent;; *) echo "$n";; esac
+}
+
+NAME=unnamed; ROLE=candidate
+for a in $(cat /proc/cmdline); do
+  case $a in tm.name=*) NAME=${a#tm.name=};; tm.role=*) ROLE=${a#tm.role=};; esac
+done
+say() { echo "REPORT v=1 role=$ROLE name=$NAME $*"; }
+case "$(uname -v)" in *PREEMPT_RT*) P=rt;; *PREEMPT_DYNAMIC*) P=dynamic;; *) P=other;; esac
+
+# The firmware writes in the TPM's event log each boot option it starts and each one that comes back.
+LOG=/sys/kernel/security/tpm0/binary_bios_measurements
+calls=$(grep -a -o "Calling EFI Application from Boot Option" $LOG 2>/dev/null | wc -l)
+returns=$(grep -a -o "Returning from EFI Application from Boot Option" $LOG 2>/dev/null | wc -l)
+lockdown=$(sed 's/.*\[\(.*\)\].*/\1/' /sys/kernel/security/lockdown 2>/dev/null)
+say "phase=facts kernel=$(uname -r) preempt=$P secureboot=$(byte SecureBoot) setupmode=$(byte SetupMode)" \
+    "tpm=$(cat /sys/class/tpm/tpm0/tpm_version_major 2>/dev/null || echo none) lockdown=${lockdown:-unreadable}" \
+    "pk=$(sum PK-$G) kek=$(sum KEK-$G) db=$(sum db-$D) bootcalls=$calls bootreturns=$returns"
+
+# What the kernel trusts: the key rings a module's signature is held to, and every key's id.
+ids=$(grep ' asymmetri ' /proc/keys | grep -o '[0-9a-f]\{40\}' | sort -u | tr '\n' ',' | sed 's/,$//')
+mok=$(ls $V 2>/dev/null | sed -n 's/^\(Mok[A-Za-z0-9]*\)-.*/\1/p' | sort -u | tr '\n' ',' | sed 's/,$//')
+say "phase=keys platform=$(ring .platform) machine=$(ring .machine) secondary=$(ring .secondary_trusted_keys)" \
+    "builtin=$(ring .builtin_trusted_keys) mok=${mok:-none} ids=${ids:-none}"
+
+if [ "$ROLE" != witness ]; then
+  for m in shipped unsigned other own; do
+    if out=$(insmod /mods/$m.ko 2>&1); then
+      say "phase=module module=$m result=loaded taint=$(cat /sys/module/dummy/taint) why=none"
+      rmmod dummy 2>/dev/null
+    else
+      say "phase=module module=$m result=refused taint=none why=$(echo "$out" | sed 's/.*: //;s/ /_/g')"
+    fi
+  done
+fi
+
+if [ "$ROLE" = reset ]; then
+  say "phase=end end=reset"
+  reboot -f
+fi
+say "phase=end end=poweroff"
+poweroff -f

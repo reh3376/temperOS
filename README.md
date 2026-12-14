@@ -4,11 +4,11 @@ temperOS is a Linux distribution for manufacturing, built on Ubuntu 26.04 LTS ar
 
 ## Status
 
-This repository holds the design baseline (version 0.2, 2026-12-07) and its first code, the Rust reader of Forge's canonical form in [agents/c14n/](agents/c14n/). No release is promised yet. Phase 0, Part A of the [roadmap](docs/temperOS-design-package/90-roadmap.md) is the current work: the record is corrected, written questions go to Canonical, and one proof is run on FxTS. The FxTS proof is done (2026-12-09).
+This repository holds the design baseline (version 0.3, 2026-12-13) and its first code: the Rust reader of Forge's canonical form in [agents/c14n/](agents/c14n/), and the test machine in [tests/machine/](tests/machine/), which boots stand-in images in a virtual machine to prepare the bench proofs. No release is promised yet. Phase 0, Part A of the [roadmap](docs/temperOS-design-package/90-roadmap.md) is the current work: the record is corrected, written questions go to Canonical, and one proof is run on FxTS. The FxTS proof is done (2026-12-09).
 
 ## What temperOS is
 
-1. One read-only A/B core image runs on every tier, in a real-time or generic kernel variant: edge gateway, line server, plant cluster and stations.
+1. One read-only A/B core image runs on every tier, in a real-time or generic kernel variant: edge gateway, area server, plant cluster and stations.
 2. Four agents live in the core on every node: a time authority, a data plane agent that owns durability, an FxTS governance agent, and hardware-rooted identity.
 3. A node gets its role from signed systemd-sysext layers, an approach that Phase 0 puts on proof. Applications and new technology run as OCI containers admitted by FxTS specs.
 4. Every value carries two timestamps in TAI and is stored bitemporally. Nothing is overwritten.
@@ -20,7 +20,7 @@ This repository holds the design baseline (version 0.2, 2026-12-07) and its firs
 |---|---|
 | The conclusions in five minutes | [Executive summary](docs/temperOS-design-package/00-executive-summary.md) |
 | How the pieces fit | [Architecture overview](docs/temperOS-design-package/01-architecture-overview.md) |
-| Why each choice was made | [65 decision records](docs/temperOS-design-package/adr/README.md) |
+| Why each choice was made | [66 decision records](docs/temperOS-design-package/adr/README.md) |
 | The subsystem specifications | [Design package index](docs/temperOS-design-package/README.md) |
 | What happens when | [Roadmap](docs/temperOS-design-package/90-roadmap.md) |
 | The order of work that finishes Phase 0 | [Phase 0 work plan](docs/temperOS-design-package/94-phase-0-plan.md) |

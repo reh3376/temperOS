@@ -1,0 +1,21 @@
+#!/bin/sh
+# Says what this boot sees, once the boot is complete and, where it had a counter, marked good.
+. /usr/local/lib/standin/lib.sh
+count_boot
+E=$(esp); data=$(datastate)
+failed=$(systemctl --failed --plain --no-legend 2>/dev/null | awk '{print $1}' | tr '\n' ',' | sed 's/,$//')
+say "phase=facts scenario=$SCENARIO version=$VERSION boot=$(boots) secureboot=$(byte SecureBoot) setupmode=$(byte SetupMode)" \
+    "tpm=$(cat /sys/class/tpm/tpm0/tpm_version_major 2>/dev/null || echo none) pcr7=$(pcr7) data=$data" \
+    "entry=$(lvar LoaderEntrySelected) bootcount=$(lvar LoaderBootCountPath) blessed=$(blessed)" \
+    "entries=$(list "$E/EFI/Linux") rejected=$(list "$E/standin/rejected")" \
+    "failed=${failed:-none} up=$(up)"
+ids=$(grep ' asymmetri ' /proc/keys | grep -o '[0-9a-f]\{40\}' | sort -u | tr '\n' ',' | sed 's/,$//')
+mok=$(ls $EV 2>/dev/null | sed -n 's/^\(Mok[A-Za-z0-9]*\)-.*/\1/p' | sort -u | tr '\n' ',' | sed 's/,$//')
+say "phase=keys version=$VERSION boot=$(boots) platform=$(ring .platform) machine=$(ring .machine)" \
+    "secondary=$(ring .secondary_trusted_keys) builtin=$(ring .builtin_trusted_keys) mok=${mok:-none} ids=${ids:-none}"
+if [ "$data" != mounted ]; then
+  journalctl -b -o cat --no-pager -u systemd-cryptsetup@data.service -u systemd-repart.service 2>/dev/null \
+    | grep -v -E '^(Starting|Finished|Stopping|Stopped) ' | tail -6 \
+    | while read -r l; do say "phase=log unit=cryptsetup text=$(echo "$l" | tr -c 'A-Za-z0-9._:,\n-' '_' | cut -c1-200)"; done
+fi
+exit 0

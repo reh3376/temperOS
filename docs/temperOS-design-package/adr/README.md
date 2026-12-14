@@ -1,8 +1,8 @@
 # temperOS Architecture Decision Records
 
-All decisions below were made on 2026-12-07 by Roger Henley. ADR-001 to ADR-047 come from the temperOS design interview and form version 0.1. ADR-048 to ADR-065 were added in version 0.2, after the plan review of the same day. ADR-067 was added on 2026-12-14. Each record states the decision first, then its context, consequences and the alternatives considered.
+The decisions below were made by Roger Henley, ADR-001 to ADR-065 on 2026-12-07. ADR-001 to ADR-047 come from the temperOS design interview and form version 0.1. ADR-048 to ADR-065 were added in version 0.2, after the plan review of the same day. Version 0.3 holds the records made since, each with its own date. Each record states the decision first, then its context, consequences and the alternatives considered.
 
-Total: 66 decisions. 47 are from version 0.1, and 27 of those are amended by a version 0.2 record. 18 were added in version 0.2 and are listed in [Added in version 0.2](#added-in-version-02).
+Total: 67 decisions. 47 are from version 0.1, and 27 of those are amended by a version 0.2 record. 18 were added in version 0.2 and are listed in [Added in version 0.2](#added-in-version-02). Two were added in version 0.3 and are listed in [Added in version 0.3](#added-in-version-03).
 
 ## Scope
 
@@ -141,10 +141,13 @@ These records follow the plan review of 2026-12-07. Each one names the records i
 | [ADR-064](ADR-064-baseline-versions-merges-and-rules.md) | Baseline versions, merge commits, and one source of working rules | v0.1 frozen; records amended, never edited; merges are merge commits | Accepted |
 | [ADR-065](ADR-065-update-rollback-and-data-formats.md) | What A/B rollback covers, the node's own update agent, and the data format rule | A/B covers the core only; data is never rolled back | Accepted |
 
-## Added since version 0.2
+## Added in version 0.3
 
-| ID | Title | Decision | Status |
+These records are made while Phase 0 is carried out. Each one carries its own date.
+
+| ADR | Title | Decision in one line | Status |
 |---|---|---|---|
+| [ADR-066](ADR-066-images-tested-in-a-virtual-machine-first.md) | Images are tested in a virtual machine first, and the bench decides | QEMU with Secure Boot firmware and a software TPM; the host judges; every check has a control | Accepted |
 | [ADR-067](ADR-067-area-server-replaces-line-or-cell-server.md) | The area server replaces the line or cell server | The second tier is the area server; read area server wherever the records say line, cell or line or cell server | Accepted |
 
 ## Changing a decision

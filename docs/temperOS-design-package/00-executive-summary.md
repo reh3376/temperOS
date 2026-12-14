@@ -68,7 +68,7 @@ Every node runs the same read-only A/B core image (in a real-time or generic ker
 | Value identity with recorded conflicts; two of three plant nodes for a confirmed commit; the scope of the zero-loss claim | [ADR-055](adr/ADR-055-value-identity-and-conflicts.md), [ADR-056](adr/ADR-056-confirmed-commit-durability-level.md), [ADR-059](adr/ADR-059-scope-of-the-zero-loss-claim.md) |
 | temperOS's own Secure Boot keys; Ubuntu now, Debian as the fallback | [ADR-053](adr/ADR-053-secure-boot-own-keys.md), [ADR-052](adr/ADR-052-ubuntu-now-debian-fallback.md) |
 
-The full set of 66 decisions is indexed in [adr/README.md](adr/README.md).
+The full set of 67 decisions is indexed in [adr/README.md](adr/README.md).
 
 ## What happens next
 

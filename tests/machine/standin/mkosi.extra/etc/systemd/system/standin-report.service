@@ -1,0 +1,10 @@
+[Unit]
+Description=Stand-in report of what this boot sees, after the boot is marked good
+Wants=data.mount
+After=data.mount local-fs.target systemd-cryptsetup@data.service boot-complete.target systemd-bless-boot.service
+
+[Service]
+Type=oneshot
+RemainAfterExit=yes
+ExecStart=/usr/local/bin/standin-report
+StandardOutput=journal

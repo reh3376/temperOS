@@ -140,17 +140,41 @@ fn begins(cell: &str, word: &str) -> bool {
 }
 
 /// The workflow's lines without their comments and without the dash of a list item.
+/// One line of the workflow without its comment, its indentation and the dash of a list item.
+fn bare(line: &str) -> Option<&str> {
+    let line = line.split(" #").next().unwrap_or(line).trim();
+    if line.is_empty() || line.starts_with('#') {
+        return None;
+    }
+    Some(line.strip_prefix("- ").unwrap_or(line).trim())
+}
+
 fn workflow_lines(workflow: &str) -> Vec<&str> {
-    workflow
-        .lines()
-        .filter_map(|line| {
-            let line = line.split(" #").next().unwrap_or(line).trim();
-            if line.is_empty() || line.starts_with('#') {
-                return None;
-            }
-            Some(line.strip_prefix("- ").unwrap_or(line).trim())
-        })
-        .collect()
+    workflow.lines().filter_map(bare).collect()
+}
+
+/// The job of the workflow that builds and tests the reader.
+const JOB: &str = "agents";
+
+/// The workflow's lines without those of any job but `job`. Two jobs can hold the same words,
+/// so a line that the model names stands in the reader's own job or at the top of the workflow.
+fn lines_of<'a>(workflow: &'a str, job: &str) -> Vec<&'a str> {
+    let (mut in_jobs, mut another) = (false, false);
+    let mut lines = Vec::new();
+    for line in workflow.lines() {
+        let Some(text) = bare(line) else { continue };
+        let indent = line.len() - line.trim_start().len();
+        if indent == 0 {
+            in_jobs = text == "jobs:";
+            another = false;
+        } else if in_jobs && indent == 2 {
+            another = text.strip_suffix(':') != Some(job);
+        }
+        if !another {
+            lines.push(text);
+        }
+    }
+    lines
 }
 
 /// Whether the text is a whole line of the workflow, or the whole of what a step runs or uses.
@@ -175,7 +199,7 @@ struct Reading {
 /// Reads a threat model against the pin and the workflow, and says what is wrong with it.
 fn check(model: &str, pin: &str, workflow: &str) -> Reading {
     let mut reading = Reading::default();
-    let lines = workflow_lines(workflow);
+    let lines = lines_of(workflow, JOB);
 
     // The model as rows and as text: a fenced block is neither.
     let mut rows: Vec<Vec<&str>> = Vec::new();
@@ -589,7 +613,8 @@ fn a_model_broken_in_one_way_is_caught() {
         }
     }
 
-    // A line of CI that the workflow holds only in a comment, or only inside another command.
+    // A line of CI that the workflow holds only in a comment, only inside another command, or
+    // only in another job.
     for (shows, from, to) in [
         (
             "the test step in a comment",
@@ -600,6 +625,11 @@ fn a_model_broken_in_one_way_is_caught() {
             "the test step echoed, not run",
             "run: cargo test --locked",
             "run: echo \"cargo test --locked\"",
+        ),
+        (
+            "the test step in another job, and not in the reader's",
+            "run: cargo test --locked",
+            "run: true\n\n  another:\n    steps:\n      - run: cargo test --locked",
         ),
     ] {
         assert!(workflow.contains(from), "{shows}: ci.yml lacks {from:?}");

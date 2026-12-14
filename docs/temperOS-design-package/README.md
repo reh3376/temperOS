@@ -2,10 +2,11 @@
 
 temperOS is a Linux distribution for manufacturing, built on Ubuntu 26.04 LTS around the Forge framework. It puts the collection, governance, storage, curation and service of reliable, temporally correct data at the user's fingertips, on every tier of a plant, and lets new technology in without disturbing the base system.
 
-This package is the design baseline (version 0.2, 2026-12-07). It records 66 decisions, the specifications that follow from them, a phased roadmap and a risk register.
+This package is the design baseline (version 0.3, 2026-12-13). It records 67 decisions, the specifications that follow from them, a phased roadmap and a risk register.
 
 - Version 0.1 holds the 47 decisions of the design interview. It is frozen at commit `822eaf4`.
 - Version 0.2 adds 18 decisions that followed a plan review of the same day. It corrects the specifications, the roadmap and the risk register ([ADR-064](adr/ADR-064-baseline-versions-merges-and-rules.md)).
+- Version 0.3 holds the decisions made while Phase 0 is carried out. The first is [ADR-066](adr/ADR-066-images-tested-in-a-virtual-machine-first.md), on how images are tested before the bench.
 
 ## How to read it
 
@@ -13,7 +14,7 @@ This package is the design baseline (version 0.2, 2026-12-07). It records 66 dec
 |---|---|
 | The conclusions in five minutes | [00-executive-summary.md](00-executive-summary.md) |
 | How the pieces fit | [01-architecture-overview.md](01-architecture-overview.md) |
-| Why each choice was made | [adr/README.md](adr/README.md) (66 decision records) |
+| Why each choice was made | [adr/README.md](adr/README.md) (67 decision records) |
 | Timestamps, clocks, bitemporal storage, quality, retention | [specs/10-time-and-data.md](specs/10-time-and-data.md) |
 | NATS, durability, commands, boundary profiles, drivers, TSN | [specs/20-transport-and-integration.md](specs/20-transport-and-integration.md) |
 | FxTS contracts, enforcement, spec lifecycle | [specs/30-governance-and-fxts-contracts.md](specs/30-governance-and-fxts-contracts.md) |
@@ -33,7 +34,7 @@ temperOS-design-package/
   README.md
   00-executive-summary.md
   01-architecture-overview.md
-  adr/            66 architecture decision records and an index
+  adr/            67 architecture decision records and an index
   specs/          six subsystem specifications
   90-roadmap.md
   91-risks-and-actions.md

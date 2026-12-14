@@ -110,6 +110,25 @@ class Pins(unittest.TestCase):
             self.assertEqual((done.returncode, done.stderr), (0, ""), suffix)
             self.assertEqual(done.stdout.split(), ["linux-image-7.0.0-48-generic", "linux-modules-7.0.0-48-generic"], suffix)
 
+    def test_the_set_up_says_how_long_each_of_its_steps_took(self):
+        # The first run on CI spent 20 of its 28 minutes in the set-up, and its log did not say where.
+        setup = (names.HOME / "workshop" / "setup.sh").read_text()
+        function = re.findall(r"^took\(\) \{.*\}$", setup, re.M)
+        self.assertEqual(len(function), 1)
+        script = f'since=4; SECONDS=7\n{function[0]}\ntook "one step"; SECONDS=19; took "the next"\n'
+        done = subprocess.run([shutil.which("bash"), "-c", script], capture_output=True, text=True, timeout=60,
+                              env={"PATH": os.environ.get("PATH", "/usr/bin:/bin")})
+        self.assertEqual((done.returncode, done.stderr), (0, ""))
+        self.assertEqual(done.stdout, "  one step: 3 s\n  the next: 12 s\n")
+        # Each numbered step of the script, and each command that fetches, is followed by its time.
+        steps = re.split(r"^# [1-5]\. ", setup, flags=re.M)
+        self.assertEqual(len(steps), 6)
+        for number, step in enumerate(steps[1:], 1):
+            self.assertIn('took "', step, f"step {number}")
+            last_fetch = max(step.rfind("apt-get update"), step.rfind("apt-get install"), step.rfind("apt-get dist-upgrade"),
+                             step.rfind("apt-get $snapshot_first install"), step.rfind("apt-get download"))
+            self.assertGreater(step.rfind('took "'), last_fetch, f"step {number}")
+
     def test_what_came_from_the_live_archive_is_put_at_the_snapshots_version_up_or_down(self):
         # apt goes down to an older version only for a source with a priority above 1000. The two
         # commands of that step are given it, and apt's own settings are left as they were.

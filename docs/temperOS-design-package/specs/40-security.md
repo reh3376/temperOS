@@ -161,7 +161,7 @@ An SL3 gap analysis is a Phase 3 deliverable.
 
 - Emergency remote-access fallback, the relay operator and where session recordings are stored (open decisions).
 - Who owns the platform key at a site, and how a recovery key is obtained when the plant is cut off ([ADR-053](../adr/ADR-053-secure-boot-own-keys.md)).
-- Which operating environments each validated module's certificate covers.
+- Which module versions the scaffolds build, and how an operating environment that a certificate does not list is affirmed. What the certificates cover is on record ([module certificates](../../security/module-certificates.md)).
 - PKI design and signing-key protection in hardware.
 - Confinement profile approach per service.
 - Vulnerability triage timelines.
@@ -178,3 +178,4 @@ An SL3 gap analysis is a Phase 3 deliverable.
 ## Changes since version 0.2
 
 - 2026-12-14: the second tier is the area server, and the line store is the area store; the "line or cell server" wording is replaced ([ADR-067](../adr/ADR-067-area-server-replaces-line-or-cell-server.md)). No requirement changes.
+- 2026-12-15: which operating environments each module's certificate covers is on record ([module certificates](../../security/module-certificates.md)). Section 11 now names what is left to specify. No requirement changes.

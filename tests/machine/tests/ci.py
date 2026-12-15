@@ -76,7 +76,7 @@ class Ci(unittest.TestCase):
             ("the job is turned off", f"  machine:\n    name: machine\n    {RUNS_AS}\n", "  machine:\n    name: machine\n    if: false\n"),
             ("the job runs for pushes only", f"  machine:\n    name: machine\n    {RUNS_AS}\n", "  machine:\n    name: machine\n    if: github.event_name == 'push'\n"),
             ("the runner is whatever is newest", "    runs-on: ubuntu-24.04\n    timeout-minutes", "    runs-on: ubuntu-latest\n    timeout-minutes"),
-            ("the job has no time limit", "    timeout-minutes: 45\n", ""),
+            ("the job has no time limit", "    timeout-minutes: 90\n", ""),
             ("the script is called a second time, without the flag", f"        {CALL}\n", f"        {CALL}\n      - run: tests/machine/run\n"),
             ("the job is renamed, and no job is the machine", "  machine:\n", "  machine-off:\n"),
             ("a step after the script hides its result", f"        {CALL}\n", f"        {CALL}\n      - run: echo done\n"),

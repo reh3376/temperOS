@@ -3,9 +3,9 @@
 | Field | Value |
 |---|---|
 | Models | The test machine in this folder: the script `run`, the workshop, the build stage, the boot stage with its judge, and the CI job that runs them |
-| Model version | 3 |
+| Model version | 4 |
 | Date | 2026-12-15 |
-| Written against | Commit `d69d7c0` of this repository |
+| Written against | Commit `ca24dfb` of this repository |
 | Snapshot reviewed | `20261212T000000Z` |
 | Template | [Threat model template](../../docs/security/threat-model-template.md), version 1 |
 | Reviewed by | The owner, by merging the change that adds this version |
@@ -16,7 +16,7 @@
 1. **The threat that matters most is a pass that is not true.** The test machine exists to say "no problems" about an image, and a wrong "no problems" sends a faulty image on towards the bench with a clean record. Every check therefore has a control, a run on which it must report one named problem, and a control that passes fails the suite. The judge's own tests break a recorded run in 89 ways and require the named problem each time, and a test holds that every problem the code can report is drawn at least once.
 2. **The machine under test is not trusted, and one limit of that is put to the owner.** The judge takes how a run ended, who signed each boot file, the key store, the boot partition and the disk header from the host, not from the image. What the image saw it says itself, on its console. An image built to deceive could say what a sound image says (accepted risk A-01).
 3. **The build stage is root with the right to mount.** mkosi needs it. On CI that is GitHub's throwaway runner, also for a pull request from a fork, with a token that can only read. On a developer's machine it is that machine's Docker host (accepted risk A-03, and duty 1 of section 9).
-4. **The inputs are pinned and checked after use, and they are not audited.** The base image is named by digest and the archive by a dated snapshot. After each build the sources apt read and every package's version are compared with the snapshot and printed. Nothing looks inside the packages (gap G-05, accepted risk A-02). When the archive does not answer, the run fails and one line of its record says so. Nothing fetches a second time, and a person runs the job again (T-32, duty 7 of section 9).
+4. **The inputs are pinned and checked after use, and they are not audited.** The base image is named by digest and the archive by a dated snapshot. After each build the sources apt read and every package's version are compared with the snapshot and printed. Nothing looks inside the packages (gap G-05, accepted risk A-02). When the archive does not answer, the run fails and one line of its record says so. Nothing fetches a second time, and a person runs the job again. The job's limit leaves room for a run that finds nothing in the archive's caches (T-32, duty 7 of section 9).
 5. **Six gaps are open, one is closed, and four risks are put to the owner for acceptance.** The closed one asked whether the CI job runs at all on GitHub's runner. Its first two runs passed, with hardware virtualisation (section 10).
 
 ## 1. Scope
@@ -174,9 +174,9 @@ Left out: denial of service. An image that cannot be fetched stops the run with 
 | T-03 | A fetch fails and the build goes on with what it had. mkosi's own `apt-get update` ends with success after a failed fetch | 8.3 High | A failed fetch is an error for apt everywhere, and mkosi's output is read for a failed or foreign fetch after the build | `tests::pins::what_mkosis_apt_fetched_is_read_from_its_output` |
 | T-04 | The snapshot date is mistyped or lies in the future. The service serves such a date as today, with no error, so the pin pins nothing | 8.3 High | The date has one form and must be past, checked before anything is fetched | `tests::pins::a_snapshot_date_is_written_one_way_and_lies_in_the_past` |
 | T-05 | A package of the snapshot, or the base image, holds hostile code. Install scripts run as root in the build | 9.5 Critical | apt accepts only what Ubuntu's archive key signs. Nothing looks further | A-02, G-05 |
-| T-32 | The archive refuses a fetch or does not answer, and the run reports a problem the change does not have. Whoever learns to run again until it passes also runs away a failed fetch of another kind | 6.3 Medium | Nothing fetches a second time: the command that failed is run once and the run stops (T-03). apt itself asks once for a file that gets a 5xx answer, whatever its retry setting (section 10). When every fetch that failed was refused that way or never answered, the set-up and the build stage add one line that says so. A file that is not there and a wrong hash get no such line. A person runs the job again (duty 7 of section 9) | `tests::pins::a_fetch_the_archive_did_not_answer_is_said_plainly`, `tests::pins::the_build_stage_says_it_after_a_tool_that_failed` |
+| T-32 | The archive refuses a fetch, does not answer, or answers so slowly that the job meets its limit, and the run reports a problem the change does not have. Whoever learns to run again until it passes also runs away a failed fetch of another kind | 6.3 Medium | Nothing fetches a second time: the command that failed is run once and the run stops (T-03). apt itself asks once for a file that gets a 5xx answer, whatever its retry setting (section 10). When every fetch that failed was refused that way or never answered, the set-up and the build stage add one line that says so. A file that is not there and a wrong hash get no such line. A person runs the job again (duty 7 of section 9). The job's limit leaves room for a run that finds nothing in the archive's caches (section 10) | `tests::pins::a_fetch_the_archive_did_not_answer_is_said_plainly`, `tests::pins::the_build_stage_says_it_after_a_tool_that_failed`, `ci: timeout-minutes: 90` |
 
-Left out: a snapshot that is withdrawn. The run stops with a problem, and the pins move. Left out too: an archive that answers slowly. The first run on CI spent 20 of its 28 minutes in the workshop's set-up, which fetches from the archive (section 10). Past the job's limit of 45 minutes GitHub cancels the job, as it did once, on 2026-12-15 (section 10).
+Left out: a snapshot that is withdrawn. The run stops with a problem, and the pins move.
 
 ### C3: from the build stage to the boot stage
 
@@ -233,7 +233,7 @@ Left out: denying a verdict afterwards. Every run prints its pins and every pack
 | T-26 | A pull request from a fork runs the build stage on the runner: a stranger's code as root, with the right to mount | 6.9 Medium | The runner is GitHub's throwaway machine. The job's token can only read, no secret is in reach, and the checkout does not keep the token | `ci: contents: read`, `ci: persist-credentials: false`, A-03 |
 | T-27 | The same code is run on a developer's machine, where the build stage's container can do what root can do on the Docker host | 7.5 High | Nothing here. It is a duty of whoever runs it | A-03 |
 | T-28 | The runner image, its Docker or its hardware virtualisation is replaced upstream | 8.3 High | The runner's label is fixed. Nothing checks the image behind it | A-04 |
-| T-29 | A run holds the runner for hours | 6.9 Medium | The job has a time limit, and so has every scenario | `ci: timeout-minutes: 45` |
+| T-29 | A run holds the runner for hours | 6.9 Medium | The job has a time limit, and so has every scenario | `ci: timeout-minutes: 90` |
 | T-31 | The emulator fails a sound image. The run reports a problem the image does not have, and whoever learns to run again until it passes also runs away a real fault that shows only now and then | 2.1 Low | Where the machine is emulated, one thread runs all of its processors. With a thread for each, 4 of 600 boots of a sound image went wrong and one whole run of five failed. With one thread none of 660 boots did (section 10). CI uses hardware virtualisation and emulates nothing. The judge does not tell an emulator's fault from an image's and does not try: a run is not repeated for the user | `tests::machine::an_emulated_machine_runs_its_processors_on_one_thread`, G-07 |
 
 Left out: a secret taken from the job. It has none.
@@ -277,7 +277,7 @@ Put to the owner, who accepts them by merging this version.
 4. Move the two pins together, read what the next run prints about the packages, and read this model again.
 5. When an image prints its own fact lines, from step S5 on, treat the code that prints them as part of what is reviewed: the judge believes what it says about what the image saw (A-01).
 6. Read the record of a run that reports a problem before running it again. The record names the scenario and holds its console. A problem that is gone on the second run is a finding about the test machine: say so where the run is reported (G-07).
-7. When a run's record says that the archive did not answer, run the job again once the archive answers, and say where the run is reported that it was run again and why. Nothing fetches a second time for you. The line stands only when every fetch that failed was refused or never answered. Any other problem is read as duty 6 says (T-32).
+7. When a run's record says that the archive did not answer, run the job again once the archive answers. When GitHub cancelled the job at its limit and the times of the set-up's steps show a slow archive, run it again at once: part of what the first run fetched is then in the archive's caches (section 10). Either way, say where the run is reported that it was run again and why. Nothing fetches a second time for you. The line stands only when every fetch that failed was refused or never answered. Any other problem is read as duty 6 says (T-32).
 
 Duties 1 to 4, 6 and 7 are held by nothing but this list. Duty 5 has no code to hold yet.
 
@@ -306,13 +306,13 @@ Both were on 2026-12-14, on GitHub's `ubuntu-24.04` runner, which is x86-64. The
 | The boot stage | 2.4 minutes | 2.7 minutes |
 | The whole job | 27 minutes 55 seconds | 7 minutes 46 seconds |
 
-These runs answer the three questions of gap G-01, which is closed. The device opens inside the container. The build stage's rights are enough on the runner. A run took 8 minutes and 28 minutes of the job's 45. mkosi's build and the boot stage, which could not be rehearsed for x86-64 on the laptop, ran there.
+These runs answer the three questions of gap G-01, which is closed. The device opens inside the container. The build stage's rights are enough on the runner. A run took 8 minutes and 28 minutes of the 45 the job then had. mkosi's build and the boot stage, which could not be rehearsed for x86-64 on the laptop, ran there.
 
 The two runs differ in one place, which is the time the set-up took to fetch from the snapshot archive. The first run's log did not say which step was slow, because the set-up printed nothing while it worked. It now prints how long each step took, and `tests::pins::the_set_up_says_how_long_each_of_its_steps_took` holds that.
 
 ### The archive, when it does not answer
 
-To 2026-12-15 the `machine` job ran on 12 pushes. On nine it took between 6.5 and 9.5 minutes. On the other three the archive slowed it or failed it. The first run took 28 minutes (above). The push of commit `df31970` on 2026-12-15 failed (run 49491401437). The merge of that change into `main` (commit `d69d7c0`, run 49540809333) was cancelled at the job's limit of 45 minutes, the limit T-29 names: its set-up took 31 minutes, 19 of them for the tools, and the build stage then printed nothing for 14 minutes, where it builds the stand-in with mkosi in about one. A run that is stopped from outside prints no line of its own. A slow archive is told by the times of the set-up's steps. The same afternoon a whole run on the laptop, on another network, took 49.5 minutes where it takes 16: its set-up took 31 minutes and mkosi's fetch 10.5, and it found no problems.
+To the afternoon of 2026-12-15 the `machine` job ran on 12 pushes. On nine it took between 6.5 and 9.5 minutes. On the other three the archive slowed it or failed it. The first run took 28 minutes (above). The push of commit `df31970` on 2026-12-15 failed (run 49491401437). The merge of that change into `main` (commit `d69d7c0`, run 49540809333) was cancelled at the job's limit, then 45 minutes, the limit T-29 names: its set-up took 31 minutes, 19 of them for the tools, and the build stage then printed nothing for 14 minutes, where it builds the stand-in with mkosi in about one. A run that is stopped from outside prints no line of its own. A slow archive is told by the times of the set-up's steps. The same afternoon a whole run on the laptop, on another network, took 49.5 minutes where it takes 16: its set-up took 31 minutes and mkosi's fetch 10.5, and it found no problems.
 
 The run that failed was of a change to documents. Its set-up took 16 minutes, of which 381 s went to one package from the live archive and 450 s to the tools from the snapshot. In the build stage Ubuntu's snapshot service then answered `503 Service Unavailable` to 11 of mkosi's package fetches and `502 Bad Gateway` to 2. mkosi ended with an error and the run with a problem after 27 minutes, as ADR-066 requires of a failed fetch. The failed job was started again 7 minutes later and passed in 17.5 minutes.
 
@@ -340,6 +340,30 @@ The set-up's functions and the build stage's were then run on both versions of a
 
 A wording that was not seen gets no line, and the run then fails as it did before. `tests::pins::a_fetch_the_archive_did_not_answer_is_said_plainly` and `tests::pins::the_build_stage_says_it_after_a_tool_that_failed` hold the wordings, the two kinds, and that a command that failed is run once. The run depends on Ubuntu's snapshot service until the project's own mirror exists and the pin file names it (ADR-066).
 
+### The archive's caches, and the job's limit
+
+Later on 2026-12-15 the push of the change that wrote the paragraphs above (commit `5326321`, run 49567071812) was cancelled at the limit as well. Its set-up took 33 minutes, and the build stage then printed nothing for 12. No fetch failed in it, or in the run cancelled before it, so neither printed the line.
+
+The snapshot service's own answers say where the time goes. Every file it serves carries a header, `x-cache-status`, which reads `HIT` or `MISS` and names one of three caches. That afternoon eight misses took 2.3 to 3.6 s to their first byte, and one hit took 0.5 s. Fourteen more fetches, timed without reading the header, fell into the same two groups: nine took 3.4 to 5.9 s and five about half a second. One file asked for three times was a hit from one cache and a miss from the two others. Six files that the cancelled run had fetched an hour before were all misses.
+
+apt keeps one queue for an archive, so the files of a run are asked for one after the other, and there are several hundred: the workshop holds 263 packages and the stand-in 102.
+
+| The `machine` job on 2026-12-15, by its start (UTC) | The tools, in the set-up | The job |
+|---|---|---|
+| 07:49, the push of `df31970` | 450 s | Failed after 27.5 minutes, with 13 fetches refused |
+| 08:23, that job again | 338 s | No problems, in 17.5 minutes |
+| 12:32, the merge `d69d7c0` | 1138 s | Cancelled at 45 minutes |
+| 14:46, the push of `5326321` | 1269 s | Cancelled at 45 minutes |
+| 16:38, that job again | 210 s | No problems, in 18 minutes |
+| 16:58, the job of `d69d7c0` again | 177 s | No problems, in 17 minutes |
+| 17:29, the merge `ca24dfb` | 87 s | No problems, in 11.5 minutes |
+
+On 2026-12-14 the tools took 57 s, and the job between 6.5 and 9.5 minutes.
+
+A run that came shortly after another was faster, and the two that came after a quiet spell were cancelled. That is not the whole of it. The run at 16:38 was fast though the six files had been misses a quarter of an hour before, and the run at 14:46 was slow two hours after the one at 12:32. How long a cache keeps a file is not known, and what a miss costs changed within the afternoon. Neither is in this project's hands until its own mirror exists (ADR-066).
+
+The limit decided the two cancelled runs, and not the image. With nothing cached, a run spent 31 to 33 minutes in the set-up and more than 14 in mkosi's fetch, which was never seen to its end on CI, and the boot stage takes 2.5 more. That is more than 50 minutes, against a limit of 45. The limit is now 90 minutes, twice the old one, which leaves room above what was seen. It still bounds a run that hangs (T-29). If a run needs longer, the times of its steps say so, and the limit is set again from them.
+
 ### The pins, broken by hand
 
 The workshop was built three times with its pins broken. Each build failed.
@@ -354,7 +378,7 @@ The same build showed what happens when the live archive is ahead of the snapsho
 
 ### The judge's own tests, broken by hand
 
-A copy of this folder was broken in 69 ways, one at a time, and the judge's own tests were run on each copy: a second place that signs, a boot stage with the network, a reset read as a power-off, a control taken off a check, a pin with no digest, a skipped test, a model that names a test that is not there, and so on through the laws of ADR-066. The first pass found three faults in the tests, and no fault in what they test. Two breaks were not caught: a cleanup that ends the script with 0 after a stage failed, and a boot stage started after a failed build. One test now runs the script with a stand-in for Docker and holds both. One break made the tests wait without end where they should fail, because a refusal that is gone let the boot stage go on to run the tests inside themselves. Those tests now fail at once. After that, and after the three corrections below, each of the 69 breaks failed the tests. On 2026-12-15 fifteen breaks were added for the archive that does not answer: a file that is not there said to be such an archive, a line made though another fetch failed too, a failed command run a second time, a run that goes on after the line, and so on. Each of the 84 fails the tests. The script that does this is not in the repository.
+A copy of this folder was broken in 69 ways, one at a time, and the judge's own tests were run on each copy: a second place that signs, a boot stage with the network, a reset read as a power-off, a control taken off a check, a pin with no digest, a skipped test, a model that names a test that is not there, and so on through the laws of ADR-066. The first pass found three faults in the tests, and no fault in what they test. Two breaks were not caught: a cleanup that ends the script with 0 after a stage failed, and a boot stage started after a failed build. One test now runs the script with a stand-in for Docker and holds both. One break made the tests wait without end where they should fail, because a refusal that is gone let the boot stage go on to run the tests inside themselves. Those tests now fail at once. After that, and after the three corrections below, each of the 69 breaks failed the tests. On 2026-12-15 fifteen breaks were added for the archive that does not answer: a file that is not there said to be such an archive, a line made though another fetch failed too, a failed command run a second time, a run that goes on after the line, and so on. Two more break the job's limit in the workflow. Each of the 86 fails the tests. The script that does this is not in the repository.
 
 ### What the change did elsewhere
 
@@ -398,6 +422,7 @@ The scores of the appendix were computed with the `cvss` library, version 3.6. T
 - 2026-12-13: version 1.
 - 2026-12-14: version 2. The CI job ran for the first time, on the push of version 1 and on its merge, and passed both times with hardware virtualisation (section 10). Gap G-01 is closed. The workshop's set-up now prints how long each of its steps took, because the first run spent 20 minutes there and its log did not say where. No threat, score or accepted risk changed.
 - 2026-12-15: version 3. Ubuntu's snapshot service refused 13 fetches and a run failed on a change to documents, and the next run was cancelled at the job's limit while the archive was slow (section 10). apt was measured: it asks once for a file that gets a 5xx answer, whatever its retry setting. The owner chose to build no retry. The set-up and the build stage now say in one line that the archive did not answer, and two tests hold the line and that a failed command is run once. Threat T-32 and duty 7 are new. No other threat, score or accepted risk changed.
+- 2026-12-15: version 4. Two runs were cancelled at the job's limit of 45 minutes with no failed fetch. The snapshot service's answers show why: a file that is not in its caches costs seconds, and a run with nothing cached needed more than 50 minutes (section 10). The job's limit is now 90 minutes. T-32 names a run that meets the limit, and duty 7 a job that was cancelled there. The note that left a slow archive out of C2 is gone. No score or accepted risk changed.
 
 ## Appendix: the CVSS 4.0 vectors
 

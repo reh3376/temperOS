@@ -37,6 +37,7 @@ This repository holds the design baseline (version 0.3, 2026-12-13) and its firs
 | What could go wrong in the reader, and what stops it | [The reader's threat model](agents/c14n/THREAT-MODEL.md) |
 | How a threat model is written here | [Threat model template](docs/security/threat-model-template.md) |
 | Which document serves which IEC 62443-4-1 requirement | [Evidence index](docs/security/evidence-index.md) |
+| What the cryptographic modules' certificates cover, and what they do not | [Module certificates](docs/security/module-certificates.md) |
 
 ## Repository layout
 

@@ -16,6 +16,8 @@ It needs Docker and nothing else. It ends with 0 only when every check held and 
 
 A run starts from nothing and keeps nothing: it builds its workshop without a cache, makes a new work folder, and removes both at the end, with what Docker's builder kept of the build. The folder for `--out` is refused inside a git work tree. On an arm64 laptop, where the machine is emulated, a run takes about 16 minutes. On CI, with hardware virtualisation, the first two runs took 8 and 28 minutes. The difference was the workshop's set-up, which fetches from the snapshot archive and prints how long each of its steps took.
 
+When the archive refuses a fetch or does not answer, the run fails, and one line of its record says so: `PROBLEM the archive did not answer`, with the number of fetches that failed and the first reason. Nothing fetches a second time. Run it again once the archive answers, and say that you did where the run is reported ([threat model](THREAT-MODEL.md), duty 7 of section 9).
+
 **Run it only on code you would run as root on that machine.** The build stage is a root container with the right to mount, because mkosi builds a disk image ([THREAT-MODEL.md](THREAT-MODEL.md), A-03).
 
 The judge's own tests need no container and no machine:

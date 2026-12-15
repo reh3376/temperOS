@@ -32,6 +32,12 @@ MODULE_MAGIC = b"~Module signature appended~\n"
 OS_NAME = b"Test machine stand-in"
 
 
+def noted(problem, output):
+    """A problem, with one more line when apt's output shows that the archive did not answer."""
+    note = pins.unanswered(output)
+    return f"{problem}\n{note}" if note else problem
+
+
 def run(*command, cwd=None, log=None):
     """Runs a tool and stops the build when it fails. With `log`, its output is kept there."""
     done = subprocess.run([str(word) for word in command], cwd=cwd, stdout=subprocess.PIPE,
@@ -40,7 +46,7 @@ def run(*command, cwd=None, log=None):
         pathlib.Path(log).write_text(done.stdout)
     if done.returncode != 0:
         tail = "\n".join(done.stdout.splitlines()[-30:])
-        raise RuntimeError(f"{command[0]} ended with {done.returncode}:\n{tail}")
+        raise RuntimeError(noted(f"{command[0]} ended with {done.returncode}:\n{tail}", done.stdout))
     return done.stdout
 
 
@@ -311,7 +317,7 @@ def standin(work):
     lists = {path.name for path in definition.glob("cache/*/lib/apt/lists/*")}
     problems = pins.image_problems(manifest, log, lists, snapshot)
     if problems:
-        raise RuntimeError("the stand-in is not held to the snapshot:\n" + "\n".join(problems))
+        raise RuntimeError(noted("the stand-in is not held to the snapshot:\n" + "\n".join(problems), log))
     say(f"the stand-in is held to the snapshot of {snapshot}")
 
     # The updates: the same kernel and initrd under a new version, each with its own command line.

@@ -21,7 +21,7 @@ from .work import Work
 
 SHOWN = r"BdsDxe: failed|[Aa]ccess [Dd]enied|Kernel panic|Error loading"
 # The fewest of the judge's own tests that a whole tests folder runs. It only grows.
-OWN_TESTS = 63
+OWN_TESTS = 65
 
 
 def say(text=""):

@@ -2,12 +2,15 @@
 
 import datetime
 import os
+import pathlib
 import re
 import shutil
 import subprocess
+import sys
+import tempfile
 import unittest
 
-from tm import names, pins
+from tm import build, names, pins
 
 SNAPSHOT = "20261212T000000Z"
 URL = "https://snapshot.ubuntu.com/ubuntu/20261212T000000Z"
@@ -34,6 +37,22 @@ FETCHED = f"""Get:1 {URL} resolute InRelease [136 kB]
 Get:2 {URL} resolute-updates InRelease [137 kB]
 Hit:3 {URL} resolute-security InRelease
 """
+# What apt 3.2.1 printed for a fetch the archive refused or never answered: the first two on CI on
+# 2026-12-15, the others against an archive made to fail (the model, section 10). Each is given
+# with what the one line then says of it.
+UNANSWERED = {
+    "503 Service Unavailable": f"E: Failed to fetch {URL}/pool/main/s/systemd/systemd_259.9-0ubuntu0.1_amd64.deb  503  Service Unavailable [IP: 185.125.189.69 443]",
+    "502 Bad Gateway": f"E: Failed to fetch {URL}/pool/main/k/kmod/libkmod2_34.2-2ubuntu2_amd64.deb  502  Bad Gateway [IP: 185.125.189.69 443]",
+    "500 Internal Server Error": "E: Failed to fetch http://127.0.0.1:8099/tinypkg_1.0_all.deb  500  Internal Server Error [IP: 127.0.0.1 8099]",
+    "504 Gateway Timeout": "E: Failed to fetch http://127.0.0.1:8099/tinypkg_1.0_all.deb  504  Gateway Timeout [IP: 127.0.0.1 8099]",
+    "Connection failed": "E: Failed to fetch http://127.0.0.1:8099/tinypkg_1.0_all.deb  Connection failed [IP: 127.0.0.1 8099]",
+    "Unable to connect to 127.0.0.1:9": "W: Failed to fetch http://127.0.0.1:9/./InRelease  Unable to connect to 127.0.0.1:9:",
+    "Temporary failure resolving 'archive.invalid'": "E: Failed to fetch http://archive.invalid/x/./InRelease  Temporary failure resolving 'archive.invalid'",
+}
+# And for a fetch that does not pass by waiting: a file that is not there, and a wrong hash.
+ANSWERED = ("E: Failed to fetch http://127.0.0.1:8099/tinypkg_1.0_all.deb  404  Not Found [IP: 127.0.0.1 8099]",
+            "E: Failed to fetch http://127.0.0.1:8098/tinypkg_1.0_all.deb  Hash Sum mismatch")
+SAID = "PROBLEM the archive did not answer. Fetches that failed: {}. The first: {}. Run again once it answers"
 
 
 class Pins(unittest.TestCase):
@@ -93,6 +112,64 @@ class Pins(unittest.TestCase):
         for failure in (f"Err:4 {URL} resolute-updates InRelease\n", "W: Failed to fetch https://snapshot.ubuntu.com/x  404\n",
                         "E: Some index files failed to download. They have been ignored, or old ones used instead.\n"):
             self.assertGreaterEqual(len(pins.fetch_problems(FETCHED + failure, SNAPSHOT)), 1, failure)
+
+    def test_a_fetch_the_archive_did_not_answer_is_said_plainly(self):
+        # apt asks once for a file that gets a 5xx answer, whatever its retry setting, so such a run
+        # passes only by running again. One line says so, and only when nothing else failed.
+        last = "E: Unable to fetch some archives, maybe run apt update or try with --fix-missing?\n"
+        for reason, printed in UNANSWERED.items():
+            self.assertEqual(pins.unanswered(FETCHED + printed + "\n" + last), SAID.format(1, reason), reason)
+        several = "".join(line + "\n" for line in UNANSWERED.values())
+        self.assertEqual(pins.unanswered(FETCHED + several + last), SAID.format(7, "503 Service Unavailable"))
+        for printed in ANSWERED:
+            self.assertIsNone(pins.unanswered(printed + "\n" + last), printed)
+            self.assertIsNone(pins.unanswered(several + printed + "\n" + last), printed)
+        for nothing in ("", FETCHED, last, "E: Unable to locate package tinypkg\n",
+                        "E: Some index files failed to download. They have been ignored, or old ones used instead.\n"):
+            self.assertIsNone(pins.unanswered(nothing), nothing)
+        # The set-up's shell makes the same line from the same pattern, after the command's last
+        # lines and before its own problem. It runs before the workshop has Python. The command
+        # that failed is run once: nothing fetches a second time (ADR-066, "The pins").
+        setup = (names.HOME / "workshop" / "setup.sh").read_text()
+        functions = re.findall(r"^(?:fail|unanswered|quiet)\(\) \{.*\}$", setup, re.M)
+        self.assertEqual([function.split("(")[0] for function in functions], ["fail", "unanswered", "quiet"])
+        script = ("set -euo pipefail\ntrap 'rm -f /tmp/apt-own-test-$$.log' EXIT\n. \"$CONF\"\n" + "\n".join(functions) +
+                  "\nquiet own-test-$$ bash -c 'echo ran >> \"$RAN\"; printf \"%s\" \"$PRINTED\"; exit 100'\necho 'the set-up went on'\n")
+        with tempfile.TemporaryDirectory() as folder:
+            ran = pathlib.Path(folder) / "ran"
+            for printed in (several + last, UNANSWERED["Connection failed"] + "\n", several + ANSWERED[0] + "\n" + last,
+                            ANSWERED[1] + "\n", FETCHED + "E: Unable to locate package tinypkg\n"):
+                done = subprocess.run([shutil.which("bash"), "-c", script], capture_output=True, text=True, timeout=60,
+                                      env={"CONF": str(names.HOME / "ubuntu.conf"), "PRINTED": printed, "RAN": str(ran),
+                                           "PATH": os.environ.get("PATH", "/usr/bin:/bin")})
+                self.assertEqual((done.returncode, done.stdout), (1, ""), printed)
+                self.assertEqual(ran.read_text(), "ran\n", printed)
+                ran.unlink()
+                said = done.stderr.splitlines()
+                self.assertEqual(said[:len(printed.splitlines())], printed.splitlines(), printed)
+                self.assertTrue(said[-1].startswith("PROBLEM bash -c "), said[-1])
+                expected = pins.unanswered(printed)
+                self.assertEqual(said[len(printed.splitlines()):-1], [expected] if expected else [], printed)
+
+    def test_the_build_stage_says_it_after_a_tool_that_failed(self):
+        several = "".join(line + "\n" for line in UNANSWERED.values())
+        with tempfile.TemporaryDirectory() as folder:
+            ran = pathlib.Path(folder) / "ran"
+            tool = "import sys; open(sys.argv[1], 'a').write('ran\\n'); sys.stdout.write(sys.argv[2]); sys.exit(100)"
+            for printed, expected in ((FETCHED + several, SAID.format(7, "503 Service Unavailable")), (several + ANSWERED[0] + "\n", None),
+                                      ("mkosi: the definition is wrong\n", None)):
+                with self.assertRaises(RuntimeError) as failed:
+                    build.run(sys.executable, "-c", tool, ran, printed)
+                # The tool that failed was run once: nothing fetches a second time.
+                self.assertEqual(ran.read_text(), "ran\n", printed)
+                ran.unlink()
+                said = str(failed.exception).splitlines()
+                self.assertTrue(said[0].endswith(" ended with 100:"), said[0])
+                self.assertEqual(said[1:], printed.splitlines() + ([expected] if expected else []), printed)
+        # The same line follows the pins' own problems: mkosi's apt-get update ends with success after a failed fetch.
+        self.assertEqual(build.noted("not held", several).splitlines(), ["not held", SAID.format(7, "503 Service Unavailable")])
+        self.assertEqual(build.noted("not held", FETCHED), "not held")
+        self.assertEqual(len(re.findall(r"RuntimeError\(noted\(", (names.HOME / "tm" / "build.py").read_text())), 2)
 
     def test_the_guests_kernel_packages_are_found_on_either_architecture(self):
         # On an arm64 machine x86-64 is a foreign architecture and apt writes ":amd64" after each

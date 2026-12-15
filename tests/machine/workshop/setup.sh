@@ -9,7 +9,10 @@ here=$(cd "$(dirname "$0")" && pwd)
 # shellcheck disable=SC1091
 . "$here/ubuntu.conf"
 fail() { echo "PROBLEM $*" >&2; exit 1; }
-quiet() { local log=/tmp/apt-$1.log; shift; "$@" > "$log" 2>&1 || { tail -20 "$log" >&2; fail "$*"; }; }
+# When every fetch that failed is one the archive refused or never answered, one line says so. apt
+# asks once for such a file, so the run passes only by running again (the model, sections 9 and 10).
+unanswered() { local all some first; all=$(grep -cE '^[EW]: Failed to fetch ' "$1") || return 0; some=$(grep -cE "$APT_NO_ANSWER" "$1") || return 0; [ "$some" -eq "$all" ] || return 0; first=$(grep -m1 -E "$APT_NO_ANSWER" "$1" | sed -E 's/^[EW]: Failed to fetch [^ ]+  //; s/ \[IP: [^]]*\]$//; s/:$//; s/  +/ /g'); echo "PROBLEM the archive did not answer. Fetches that failed: $some. The first: $first. Run again once it answers" >&2; }
+quiet() { local log=/tmp/apt-$1.log; shift; "$@" > "$log" 2>&1 || { tail -20 "$log" >&2; unanswered "$log"; fail "$*"; }; }
 # Each step says how long it took, so the log of a build shows where a slow archive cost its time.
 since=$SECONDS
 took() { echo "  $1: $((SECONDS - since)) s"; since=$SECONDS; }

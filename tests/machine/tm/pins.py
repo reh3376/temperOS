@@ -158,6 +158,21 @@ def fetch_problems(log, snapshot):
     return problems
 
 
+def unanswered(output):
+    """One line for apt's output when every fetch that failed is one the archive refused with a 5xx
+    answer or never answered, and None otherwise. apt asks once for such a file, whatever its
+    retry setting (the model, section 10), so the run passes only by running again. A 404 or a
+    wrong hash among the failures means reading the record, and no line is made. The set-up's
+    shell makes the same line from the same pattern."""
+    failed = re.findall(r"^[EW]: Failed to fetch .*$", output, re.M)
+    silent = [line for line in failed if re.search(names.UBUNTU["APT_NO_ANSWER"], line)]
+    if not silent or len(silent) != len(failed):
+        return None
+    first = re.sub(r"^[EW]: Failed to fetch [^ ]+  ", "", silent[0])
+    first = re.sub(r"  +", " ", re.sub(r":$", "", re.sub(r" \[IP: [^]]*\]$", "", first)))
+    return f"PROBLEM the archive did not answer. Fetches that failed: {len(silent)}. The first: {first}. Run again once it answers"
+
+
 def image_problems(manifest, log, lists, snapshot):
     """The image mkosi built: every package in it is the snapshot's, and apt read nothing else.
 

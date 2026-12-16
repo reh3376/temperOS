@@ -22,7 +22,7 @@
 
 6. **The security baseline is IEC 62443-4-1 and 4-2 at Security Level 2, with a path to SL3, and CMMC-ready controls.** That is what aerospace and defense supply chains and the EU Cyber Resilience Act ask for. Two limits are stated. CUI lives only on generic-kernel nodes, and FIPS is promised only once validated modules exist for the base ([ADR-060](adr/ADR-060-cui-on-generic-kernel-fips-when-validated.md)).
 
-7. **The business model is open core, and its terms are not settled.** The intent is that the core, contracts, conformance suites and reference implementations are Apache 2.0, that one site runs entirely free, and that enterprises pay for multi-site scale, certified long-life builds, compliance packs and support. Development builds use Ubuntu 26.04 LTS. Redistribution terms, the long-life support promise and the licence line are open until Canonical and counsel have answered. Debian is the recorded fallback ([ADR-052](adr/ADR-052-ubuntu-now-debian-fallback.md), [ADR-062](adr/ADR-062-commercial-decisions-held-open.md)).
+7. **The business model is open core, and its terms are not settled.** The intent is that the core, contracts, conformance suites and reference implementations are Apache 2.0, that one site runs entirely free, and that enterprises pay for multi-site scale, certified long-life builds, compliance packs and support. Development builds use Ubuntu 26.04 LTS. Redistribution terms, the long-life support promise and the licence line are open. Canonical is asked about Ubuntu Pro only when a release that uses it is planned ([ADR-068](adr/ADR-068-questions-to-canonical-not-sent.md)). Debian is the recorded fallback ([ADR-052](adr/ADR-052-ubuntu-now-debian-fallback.md), [ADR-062](adr/ADR-062-commercial-decisions-held-open.md)).
 
 8. **The first milestone proves the riskiest decisions on real equipment.** A lab rig with real PLCs, a PTP grandmaster and a TSN switch runs destructive power-cut and partition tests before temperOS touches a production batch line. The work starts smaller, on a bench of two or three machines that proves the boot chain, the update path and the layer approach ([ADR-063](adr/ADR-063-lab-bench-first.md)).
 
@@ -68,18 +68,19 @@ Every node runs the same read-only A/B core image (in a real-time or generic ker
 | Value identity with recorded conflicts; two of three plant nodes for a confirmed commit; the scope of the zero-loss claim | [ADR-055](adr/ADR-055-value-identity-and-conflicts.md), [ADR-056](adr/ADR-056-confirmed-commit-durability-level.md), [ADR-059](adr/ADR-059-scope-of-the-zero-loss-claim.md) |
 | temperOS's own Secure Boot keys; Ubuntu now, Debian as the fallback | [ADR-053](adr/ADR-053-secure-boot-own-keys.md), [ADR-052](adr/ADR-052-ubuntu-now-debian-fallback.md) |
 
-The full set of 67 decisions is indexed in [adr/README.md](adr/README.md).
+The full set of 68 decisions is indexed in [adr/README.md](adr/README.md).
 
 ## What happens next
 
-Phase 0 has two parts ([ADR-049](adr/ADR-049-phase-0-in-two-parts.md)). Part A is the work now:
+Phase 0 has two parts ([ADR-049](adr/ADR-049-phase-0-in-two-parts.md)). Part A is done ([ADR-068](adr/ADR-068-questions-to-canonical-not-sent.md)):
 
-1. Merge version 0.2 of this package.
-2. Send the written questions to Canonical.
-3. Prove that a Rust program and a Go program each reproduce the hash of an approved FxTS spec.
-4. Trademark clearance for "temperOS" in Classes 9 and 42 (US, EU, and Brazil if it is a target market). Domains temperos.dev and temper-os.com are registered.
+1. Version 0.2 of this package is merged.
+2. A Rust program and a Go program each reproduce the hash of an approved FxTS spec.
+3. The written questions to Canonical are not sent. The five on Ubuntu Pro wait for a release that uses it.
 
-Part B follows. First the bench proofs: boot with temperOS's own keys, one stateful service as a signed layer, rollback after boot, and disk unlock across an update. Then the FxTS work in Forge. Then the first contracts.
+Trademark clearance for "temperOS" in Classes 9 and 42 (US, EU, and Brazil if it is a target market) is still open. Domains temperos.dev and temper-os.com are registered.
+
+Part B is the work now. First the bench proofs: boot with temperOS's own keys, one stateful service as a signed layer, rollback after boot, and disk unlock across an update. Then the FxTS work in Forge. Then the first contracts.
 
 The phased plan with exit criteria is in [90-roadmap.md](90-roadmap.md).
 
@@ -89,7 +90,7 @@ The phased plan with exit criteria is in [90-roadmap.md](90-roadmap.md).
 |---|---|
 | Broker durability under correlated power loss | Agent-owned durability; destructive power-cut tests are a Phase 1 exit criterion |
 | "TEMPER" trademark conflict and the Portuguese meaning of "temperos" | Attorney clearance before public launch; "Metallurgy" held as a fallback name |
-| Canonical's terms for a rebranded image | Written questions in Phase 0, Part A; nothing is redistributed until terms are settled; Debian is the recorded fallback |
+| Canonical's view of a rebranded image, and its terms for Ubuntu Pro | Not asked, on the owner's decision ([ADR-068](adr/ADR-068-questions-to-canonical-not-sent.md)); nothing is redistributed before a release is scoped; Debian is the recorded fallback |
 | Scope is large for one person plus coding agents | No release promised; bench proofs first; contracts first; everything else behind conformance suites |
 | FxTS features that the first contracts need are not built | The work is pulled forward in Forge; no contract is called signed before FxTS can sign it |
 | Default terminal (Velocitty) is weeks old | Pinned, tracked third-party component with a fallback terminal |
@@ -99,3 +100,4 @@ The full register is in [91-risks-and-actions.md](91-risks-and-actions.md).
 ## Changes since version 0.2
 
 - 2026-12-14: the second tier is the area server, and the line store is the area store; the "line or cell server" wording is replaced ([ADR-067](adr/ADR-067-area-server-replaces-line-or-cell-server.md)). No requirement changes.
+- 2026-12-16: the questions to Canonical are not sent, and Part A is done ([ADR-068](adr/ADR-068-questions-to-canonical-not-sent.md)). Part B is the current work.

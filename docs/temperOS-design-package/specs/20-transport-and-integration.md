@@ -170,7 +170,7 @@ Later through the same contract: Siemens S7, PROFINET, BACnet, DNP3, serial inst
 
 Hard real-time cell traffic is exempt from in-site encryption and protected by segmentation of the cell zone ([ADR-027](../adr/ADR-027-security-baseline.md)).
 
-Scheduled traffic needs a network card with hardware offload. The Intel i210 has none in Linux 7.0, while the i225 and i226 do, so the bench uses the i226 ([ADR-063](../adr/ADR-063-lab-bench-first.md)).
+Scheduled traffic needs a network card whose driver offloads the gate schedule (IEEE 802.1Qbv). In Linux 7.0 the Intel i210's driver does not, while the driver of the i225 and i226 does, so the bench uses the i226 ([ADR-063](../adr/ADR-063-lab-bench-first.md)).
 
 A node on the real-time kernel never holds CUI ([ADR-060](../adr/ADR-060-cui-on-generic-kernel-fips-when-validated.md)).
 
@@ -197,3 +197,4 @@ A node on the real-time kernel never holds CUI ([ADR-060](../adr/ADR-060-cui-on-
 ## Changes since version 0.2
 
 - 2026-12-14: the second tier is the area server, and the line store is the area store; the "line or cell server" wording is replaced ([ADR-067](../adr/ADR-067-area-server-replaces-line-or-cell-server.md)). No requirement changes.
+- 2026-12-16: section 5's sentence on network cards is made exact. The i210 lacks the offload of the gate schedule, not every offload ([Spec 50](50-lifecycle-build-release.md), section 5). The conclusion is unchanged.

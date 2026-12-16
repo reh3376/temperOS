@@ -5,13 +5,13 @@
 | Date | 2026-12-10 |
 | Owner | Roger Henley |
 | Serves | [Phase 0 of the roadmap](90-roadmap.md#phase-0-part-a-decide-correct-and-ask), Part A and Part B |
-| Decisions | [ADR-049](adr/ADR-049-phase-0-in-two-parts.md), [ADR-050](adr/ADR-050-fxts-work-pulled-forward.md), [ADR-053](adr/ADR-053-secure-boot-own-keys.md), [ADR-054](adr/ADR-054-role-layers-on-proof.md), [ADR-063](adr/ADR-063-lab-bench-first.md), [ADR-065](adr/ADR-065-update-rollback-and-data-formats.md) |
+| Decisions | [ADR-049](adr/ADR-049-phase-0-in-two-parts.md), [ADR-050](adr/ADR-050-fxts-work-pulled-forward.md), [ADR-053](adr/ADR-053-secure-boot-own-keys.md), [ADR-054](adr/ADR-054-role-layers-on-proof.md), [ADR-063](adr/ADR-063-lab-bench-first.md), [ADR-065](adr/ADR-065-update-rollback-and-data-formats.md), [ADR-068](adr/ADR-068-questions-to-canonical-not-sent.md) |
 
 ## Summary
 
 This page is the order of work that finishes Phase 0. It adds no decision and no exit criterion. Those are in the [roadmap](90-roadmap.md) and the [decision records](adr/README.md), and where this page and they disagree, they are right.
 
-Part A lacks one thing: the letter to Canonical. Part B has seven exit criteria, and none is met yet. The work runs on three tracks: what only the owner can do, the FxTS work in Forge, and the work in this repository. The repository steps are taken one at a time, each through its own two gates.
+Part A is done ([ADR-068](adr/ADR-068-questions-to-canonical-not-sent.md)). Part B has seven exit criteria, and none is met yet. The work runs on three tracks: what only the owner can do, the FxTS work in Forge, and the work in this repository. The repository steps are taken one at a time, each through its own two gates.
 
 ## 1. Rules for every step
 
@@ -28,7 +28,7 @@ Part A lacks one thing: the letter to Canonical. Part B has seven exit criteria,
 
 | ID | Step | Serves | Status |
 |---|---|---|---|
-| O1 | Send the written questions to Canonical, and give the date | A2; Part A, exit criterion 2 | Drafted, not sent |
+| O1 | Send the written questions to Canonical, and give the date | A2; Part A, exit criterion 2 | Withdrawn 2026-12-15: not sent ([ADR-068](adr/ADR-068-questions-to-canonical-not-sent.md)) |
 | O2 | Order the bench, from the bill of materials of step S1 | A12 | Open |
 | O3 | Choose the hardware that protects the signing keys, and hold the key ceremony from the procedure of step S10 | A6 | Open |
 | O4 | Engage the trademark attorney | A1 | Open |
@@ -51,7 +51,7 @@ One gap is Forge's to close: no test holds Forge's Go reader to every stored spe
 
 ### 2.3 This repository
 
-Steps S1 to S4 start before Part A closes. S1, S3 and S4 are reading and bench preparation, which [ADR-049](adr/ADR-049-phase-0-in-two-parts.md) allows. S2 is there because the same record has IEC 62443-4-1 evidence recorded from the first commit of code, and code is merged. Nothing from S5 on starts before O1.
+Steps S1 to S4 started before Part A closed. S1, S3 and S4 are reading and bench preparation, which [ADR-049](adr/ADR-049-phase-0-in-two-parts.md) allows. S2 is there because the same record has IEC 62443-4-1 evidence recorded from the first commit of code, and code is merged. Part A closed on 2026-12-15 ([ADR-068](adr/ADR-068-questions-to-canonical-not-sent.md)), so S5 and the steps after it may start.
 
 | ID | Step | Starts when | Done when | Serves | Status |
 |---|---|---|---|---|---|
@@ -59,7 +59,7 @@ Steps S1 to S4 start before Part A closes. S1, S3 and S4 are reading and bench p
 | S2 | Process documents: a security policy, contribution rules, a threat model template, the first threat model (for the Rust reader in [agents/c14n](../../agents/c14n/)), and how a vulnerability is handled | Now | The template is filled in for the code that exists, and a report has a stated private channel | Part B, "Repository and process"; [Spec 40, section 9](specs/40-security.md#9-secure-development-lifecycle-iec-62443-4-1) | Done 2026-12-13 |
 | S3 | The test machine: one script that starts a virtual machine with Secure Boot firmware and a software TPM, a check for each of exit criteria 1 to 4, a decision record for the arrangement, and a CI step that runs it with hardware virtualisation | Now | Every check passes on the stand-in images and every control reports its problem, in a container and in CI. For the rotation half of criterion 4 the check is what is true today: a disk bound to a literal measurement stays locked after the signing key is rotated ([ADR-066](adr/ADR-066-images-tested-in-a-virtual-machine-first.md)) | Exit criteria 1 to 4, as preparation | Done 2026-12-14: it passes in a container and, with hardware virtualisation, on CI |
 | S4 | Which operating environments the certificates of Go's cryptographic module and of AWS-LC cover | Now | A dated note in the record. No claim is made from it | A14 | Done 2026-12-15: [module certificates](../security/module-certificates.md) |
-| S5 | The core image: one mkosi definition for the `rt` and `generic` variants, with mkosi pinned to an upstream commit, the archive pinned to a dated snapshot, UKIs, dm-verity on `/usr`, two slots, temperOS's own os-release identity, and an SBOM. Its design pass also chooses the SBOM format and the install media | O1, S3 | Two builds give the same hashes. The image boots in the test machine, and the checks for criteria 1 and 2 pass on it | Exit criteria 1, 2 and 6 | Not started |
+| S5 | The core image: one mkosi definition for the `rt` and `generic` variants, with mkosi pinned to an upstream commit, the archive pinned to a dated snapshot, UKIs, dm-verity on `/usr`, two slots, temperOS's own os-release identity, and an SBOM. Its design pass also chooses the SBOM format and the install media | S3 | Two builds give the same hashes. The image boots in the test machine, and the checks for criteria 1 and 2 pass on it | Exit criteria 1, 2 and 6 | Not started |
 | S6 | The layer proof, steps 1, 2 and 4 of [ADR-054](adr/ADR-054-role-layers-on-proof.md): install, update while the service runs, and refusal of an unsigned layer and of an altered one. The run records what a service layer needs that sysext does not provide | S5 | The three checks pass or fail on a signed layer, and the layer has an SBOM | Exit criteria 5 and 6 | Not started |
 | S7 | Disk unlock bound to a signed measurement policy, and not to literal measurements ([ADR-053](adr/ADR-053-secure-boot-own-keys.md)) | S5 | `/var` unlocks unattended after an update and after a signing-key rotation. The test machine's rotation check, which until then requires the disk to stay locked, is turned around | Exit criterion 4 | Not started |
 | S8 | The A/B update: systemd-sysupdate writes the inactive slot, boot counting reverts a boot that never completes, and a minimal form of the node's update agent reverts after a failed health check ([ADR-065](adr/ADR-065-update-rollback-and-data-formats.md)) | S5 | Both rollback cases pass with a real second slot | Exit criterion 3 | Not started |
@@ -79,7 +79,7 @@ The owner made these on 2026-12-10. Each is carried out, and written into a deci
 |---|---|---|
 | 1 | CI gains a step that runs the test machine with hardware virtualisation | S3 |
 | 2 | The test arrangement gets a decision record: what a virtual machine shows, and what only the bench shows | S3 |
-| 3 | For Part B the archive mirror is a private copy of exactly the packages each build used, and this repository holds a list of their names, versions and hashes. A public mirror is redistribution and waits for Canonical's answer ([ADR-052](adr/ADR-052-ubuntu-now-debian-fallback.md)) | S5 |
+| 3 | For Part B the archive mirror is a private copy of exactly the packages each build used, and this repository holds a list of their names, versions and hashes. A public mirror is redistribution and waits until a release is scoped ([ADR-068](adr/ADR-068-questions-to-canonical-not-sent.md)) | S5 |
 | 4 | The stateful service of the layer proof is PostgreSQL 18 from Ubuntu's archive, the engine the lab slice stores on ([ADR-061](adr/ADR-061-store-edition-for-the-lab-slice.md)) | S6 |
 | 5 | Outside code is not accepted until the licence line is decided ([ADR-062](adr/ADR-062-commercial-decisions-held-open.md)). Issues and security reports are welcome | S2 |
 | 6 | This plan is public. Prices, legal advice and who holds which key are not | This page |
@@ -102,3 +102,4 @@ Real firmware and its key enrolment, a hardware TPM, real-time latency, the netw
 - 2026-12-13: step S3 is built. The [test machine](../../tests/machine/README.md) runs 14 checks with 24 controls on stand-in images, and [ADR-066](adr/ADR-066-images-tested-in-a-virtual-machine-first.md) records the arrangement. Its "done when" is reworded, on the owner's word: until S7 the rotation half of criterion 4 is checked as what is true today, and S7's row says that it turns that check around. The step is done when its first CI run passes.
 - 2026-12-14: step S3 is done. Its CI job ran on the push of the change and on its merge, and passed both times with hardware virtualisation. What the two runs showed is in the test machine's [threat model](../../tests/machine/THREAT-MODEL.md), section 10.
 - 2026-12-15: step S4 is done. [Module certificates](../security/module-certificates.md) records the operating environments each certificate covers. Ubuntu 26.04 is vendor-affirmed for Go's module and listed for no AWS-LC module, and the Rust crate does not bundle the source AWS-LC's certificate names. Step S14 starts from those two facts.
+- 2026-12-16: step O1 is withdrawn. The owner decided on 2026-12-15 that the questions to Canonical are not sent ([ADR-068](adr/ADR-068-questions-to-canonical-not-sent.md)). Part A is closed, and step S5 may start. Choice 3 no longer waits on Canonical: a public mirror waits until a release is scoped.

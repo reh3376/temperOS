@@ -8,7 +8,7 @@
 
 ## Summary
 
-The roadmap proves the hardest properties first and widens scope only after they hold. No release is promised yet ([ADR-048](adr/ADR-048-delivery-solo-no-release-promised.md)). Phase 0 has two parts. Part A decides, corrects the record and asks Canonical. Part B proves the boot chain and the layer approach on a bench, builds the missing FxTS work in Forge, and then writes the first contracts. Phase 1 builds the vertical slice on a lab rig and tries to break it. Phase 2 runs it on a real batch line, first in shadow mode. Phase 3 hardens it for IEC 62443 and CMMC-ready customers. Phases 4 and 5 add breadth, then scale and AI. Each phase ends on exit criteria that a run can pass or fail. The team is one person plus coding agents, so phases carry no dates.
+The roadmap proves the hardest properties first and widens scope only after they hold. No release is promised yet ([ADR-048](adr/ADR-048-delivery-solo-no-release-promised.md)). Phase 0 has two parts. Part A decided and corrected the record, and it is done ([ADR-068](adr/ADR-068-questions-to-canonical-not-sent.md)). Part B proves the boot chain and the layer approach on a bench, builds the missing FxTS work in Forge, and then writes the first contracts. Phase 1 builds the vertical slice on a lab rig and tries to break it. Phase 2 runs it on a real batch line, first in shadow mode. Phase 3 hardens it for IEC 62443 and CMMC-ready customers. Phases 4 and 5 add breadth, then scale and AI. Each phase ends on exit criteria that a run can pass or fail. The team is one person plus coding agents, so phases carry no dates.
 
 ```mermaid
 flowchart LR
@@ -25,19 +25,19 @@ flowchart LR
 
 The order of work that finishes Phase 0 is in the [Phase 0 work plan](94-phase-0-plan.md).
 
-**Goal:** the record is right, and the long-lead questions are out.
+**Goal:** the record is right. Part A closed on 2026-12-15 ([ADR-068](adr/ADR-068-questions-to-canonical-not-sent.md)).
 
 | Workstream | Deliverables |
 |---|---|
 | Record | Version 0.2 of this design package: 18 new decision records, corrected specifications, this roadmap and the risk register |
-| Canonical | Written questions sent ([ADR-052](adr/ADR-052-ubuntu-now-debian-fallback.md)): redistribution of a rebranded image, free and paid; what must be removed from inside it; packages from Pro repositories inside images; devices that never attach; hardware Canonical has not certified; a dated FIPS roadmap for 26.04, including the real-time kernel; what the device fee covers |
+| Canonical | Withdrawn on 2026-12-15 ([ADR-068](adr/ADR-068-questions-to-canonical-not-sent.md)): the written questions are not sent. The two on redistributing a rebranded image are dropped. The five on Ubuntu Pro wait for a release that uses it (action A2 of the [risk register](91-risks-and-actions.md#2-actions)) |
 | FxTS hash | A Rust program and a Go program that each reproduce the hash of an approved FxTS spec ([ADR-050](adr/ADR-050-fxts-work-pulled-forward.md)). Done 2026-12-09: Go in Forge's `c14n` package, Rust in temperOS's `fxts-c14n` crate ([agents/c14n](../../agents/c14n/)), both held to Forge's vectors at the commit in [contracts/forge.pin](../../contracts/forge.pin). |
 | Name and brand | Trademark clearance for temperOS in Classes 9 and 42 (US, EU, and Brazil if targeted); intent-to-use filing if the attorney advises it. Domains temperos.dev and temper-os.com are registered (done 2026-12-07). |
 
 **Exit criteria**
 
 1. Version 0.2 is merged.
-2. The questions to Canonical are sent, and the date is recorded.
+2. Withdrawn on 2026-12-15 ([ADR-068](adr/ADR-068-questions-to-canonical-not-sent.md)). It read: "The questions to Canonical are sent, and the date is recorded."
 3. The Rust program and the Go program each produce the same hash as Forge's own tooling for the same approved spec, byte for byte. Met on 2026-12-09 for all 75 documents in Forge that recorded a spec hash at the commit pinned that day. This repository's tests hold the Rust program to it for every hashed document at whatever commit [contracts/forge.pin](../../contracts/forge.pin) names. Forge's own tests hold the Go program to Forge's vectors.
 
 ## Phase 0, Part B: Prove, then write contracts
@@ -168,7 +168,7 @@ The order of work that finishes Phase 0 is in the [Phase 0 work plan](94-phase-0
 | Dependency | Affects | Fallback |
 |---|---|---|
 | Trademark clearance | Public launch | Metallurgy as the fallback name |
-| Canonical's answers | Redistribution, long-life support | Debian as the base ([ADR-052](adr/ADR-052-ubuntu-now-debian-fallback.md)) |
+| Canonical's view of a rebranded image, and its terms for Ubuntu Pro. Neither has been asked for ([ADR-068](adr/ADR-068-questions-to-canonical-not-sent.md)) | Redistribution, long-life support, FIPS | Debian as the base ([ADR-052](adr/ADR-052-ubuntu-now-debian-fallback.md)) |
 | The FxTS work in Forge | Phase 0, Part B contracts | None in place: ADR-050 is reopened at its own gate |
 | FSMTS and forge-display in Forge | Phase 2 | Extend lab testing; shadow mode itself needs neither |
 | Validated FIPS modules for Ubuntu 26.04 | Phase 3 FIPS profile, the Phase 5 aerospace pilot | None: no claim is made until they exist |
@@ -190,3 +190,4 @@ The order of work that finishes Phase 0 is in the [Phase 0 work plan](94-phase-0
 - 2026-12-10: the Forge pin moves to `d647775`, where the first part of signed approvals landed. The canonical form is unchanged. 77 documents now record a spec hash. The Rust reader reproduces each in this repository's tests, and Forge's Go reader did when run by hand at that commit.
 - 2026-12-10: the order of work for the rest of Phase 0 is written down in the [Phase 0 work plan](94-phase-0-plan.md). It adds no decision and no exit criterion.
 - 2026-12-14: the second tier is the area server, and the line store is the area store; the "line or cell server" wording is replaced ([ADR-067](adr/ADR-067-area-server-replaces-line-or-cell-server.md)). No requirement changes.
+- 2026-12-16: the questions to Canonical are not sent, on the owner's decision of 2026-12-15 ([ADR-068](adr/ADR-068-questions-to-canonical-not-sent.md)). Part A's exit criterion 2 is withdrawn, and Part A is closed: criteria 1 and 3 were met on 2026-12-07 and 2026-12-09. Part B is the current work.

@@ -2,7 +2,7 @@
 
 | Field | Value |
 |---|---|
-| Status | Accepted |
+| Status | Accepted; amended by [ADR-068](ADR-068-questions-to-canonical-not-sent.md) |
 | Date | 2026-12-07 |
 | Decider | Roger Henley |
 | Area | Delivery |

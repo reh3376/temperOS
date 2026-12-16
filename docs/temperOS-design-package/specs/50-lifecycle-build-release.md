@@ -109,7 +109,8 @@ Final values are set in Phase 1 from lab rig measurements.
 
 - The first measurements come from a bench of two or three x86-64 machines ([ADR-063](../adr/ADR-063-lab-bench-first.md)).
 - The profile carries a list of drive models that have passed the power-cut rig. Whether a drive honours a flush belongs to its model and firmware ([ADR-059](../adr/ADR-059-scope-of-the-zero-loss-claim.md)).
-- Scheduled traffic needs a network card with hardware offload. The Intel i225 and i226 have it in Linux 7.0, and the i210 does not.
+- Scheduled traffic needs a network card whose driver offloads the gate schedule (IEEE 802.1Qbv). In Linux 7.0 the Intel i225 and i226 have that. The i210 does not: its driver offloads launch time and credit-based shaping only, and it has no frame preemption.
+- Of the i226 parts, Intel supports time-sensitive networking on the I226-LM and the I226-IT, and not on the I226-V. Linux's driver treats the three alike, so the profile names the part and not the family.
 
 ## 6. Redistribution and branding
 
@@ -154,3 +155,4 @@ Velocitty notes: it comes from the Linux Mint XApp project, is written in Python
 ## Changes since version 0.2
 
 - 2026-12-14: the second tier is the area server, and the line store is the area store; the "line or cell server" wording is replaced ([ADR-067](../adr/ADR-067-area-server-replaces-line-or-cell-server.md)). No requirement changes.
+- 2026-12-16: section 5 is made exact on network cards. The i210's driver offloads launch time and credit-based shaping, and lacks the gate schedule and frame preemption. Intel supports time-sensitive networking on the I226-LM and the I226-IT only. Both were read for the bench's bill of materials (step S1 of the [Phase 0 work plan](../94-phase-0-plan.md)): the first from the kernel's `igb` and `igc` drivers at v7.0, the second from Intel's product brief for the I225 and I226. The conclusion is unchanged.

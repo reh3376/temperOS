@@ -4,7 +4,7 @@
 |---|---|
 | Version | 0.2 |
 | Date | 2026-12-07 |
-| Decisions | [ADR-003](../adr/ADR-003-image-based-ubuntu-server.md), [ADR-005](../adr/ADR-005-ubuntu-2604-and-kernel-variants.md), [ADR-024](../adr/ADR-024-plant-update-server.md), [ADR-025](../adr/ADR-025-state-gated-activation.md), [ADR-026](../adr/ADR-026-lts-release-model.md), [ADR-036](../adr/ADR-036-default-terminal-velocitty.md), [ADR-040](../adr/ADR-040-hardware-profiles.md), [ADR-041](../adr/ADR-041-mkosi-build-and-sbom.md), [ADR-042](../adr/ADR-042-canonical-agreement.md), [ADR-052](../adr/ADR-052-ubuntu-now-debian-fallback.md), [ADR-053](../adr/ADR-053-secure-boot-own-keys.md), [ADR-054](../adr/ADR-054-role-layers-on-proof.md), [ADR-059](../adr/ADR-059-scope-of-the-zero-loss-claim.md), [ADR-062](../adr/ADR-062-commercial-decisions-held-open.md), [ADR-063](../adr/ADR-063-lab-bench-first.md), [ADR-065](../adr/ADR-065-update-rollback-and-data-formats.md) |
+| Decisions | [ADR-003](../adr/ADR-003-image-based-ubuntu-server.md), [ADR-005](../adr/ADR-005-ubuntu-2604-and-kernel-variants.md), [ADR-024](../adr/ADR-024-plant-update-server.md), [ADR-025](../adr/ADR-025-state-gated-activation.md), [ADR-026](../adr/ADR-026-lts-release-model.md), [ADR-036](../adr/ADR-036-default-terminal-velocitty.md), [ADR-040](../adr/ADR-040-hardware-profiles.md), [ADR-041](../adr/ADR-041-mkosi-build-and-sbom.md), [ADR-042](../adr/ADR-042-canonical-agreement.md), [ADR-052](../adr/ADR-052-ubuntu-now-debian-fallback.md), [ADR-053](../adr/ADR-053-secure-boot-own-keys.md), [ADR-054](../adr/ADR-054-role-layers-on-proof.md), [ADR-059](../adr/ADR-059-scope-of-the-zero-loss-claim.md), [ADR-062](../adr/ADR-062-commercial-decisions-held-open.md), [ADR-063](../adr/ADR-063-lab-bench-first.md), [ADR-065](../adr/ADR-065-update-rollback-and-data-formats.md), [ADR-068](../adr/ADR-068-questions-to-canonical-not-sent.md) |
 
 ## Summary
 
@@ -114,10 +114,10 @@ Final values are set in Phase 1 from lab rig measurements.
 
 ## 6. Redistribution and branding
 
-- temperOS carries its own brand. The intent is to build on Ubuntu under a Canonical embedding or partner agreement covering redistribution, preinstalled hardware and Ubuntu Pro for Devices ([ADR-042](../adr/ADR-042-canonical-agreement.md)).
-- Canonical's IP policy requires a modified redistribution to remove Ubuntu trademarks and rebuild binaries unless Canonical approves it, and preinstalling Ubuntu on shipped hardware requires an agreement. The agreement settles both.
-- Statements about being built on Ubuntu follow the agreement's terms.
-- Until terms are settled, development builds do not leave the owner's machines and nothing is redistributed. Written questions go to Canonical, and Debian is the recorded fallback ([ADR-052](../adr/ADR-052-ubuntu-now-debian-fallback.md)).
+- temperOS carries its own brand and is built from Ubuntu 26.04 LTS packages. An agreement with Canonical is not a condition of building. Whether one is sought, for redistribution, preinstalled hardware or Ubuntu Pro for Devices, is decided when a release is scoped ([ADR-068](../adr/ADR-068-questions-to-canonical-not-sent.md), which amends [ADR-042](../adr/ADR-042-canonical-agreement.md)).
+- Canonical's IP policy requires a modified redistribution to remove Ubuntu trademarks and rebuild binaries unless Canonical approves it, and preinstalling Ubuntu on shipped hardware requires an agreement. How a release meets this is decided when one is scoped.
+- Statements about being built on Ubuntu follow Canonical's published trademark policy, and the terms of an agreement if one is made.
+- Development builds do not leave the owner's machines, and nothing is redistributed before a release is scoped. Canonical is not asked first ([ADR-068](../adr/ADR-068-questions-to-canonical-not-sent.md)). Debian is the recorded fallback ([ADR-052](../adr/ADR-052-ubuntu-now-debian-fallback.md)).
 - Canonical allows images built from Ubuntu Pro content only where they are deployed to Pro-covered machines. "Customers supply their own Ubuntu Pro" therefore does not settle redistribution.
 
 ## 7. Default desktop software
@@ -156,3 +156,4 @@ Velocitty notes: it comes from the Linux Mint XApp project, is written in Python
 
 - 2026-12-14: the second tier is the area server, and the line store is the area store; the "line or cell server" wording is replaced ([ADR-067](../adr/ADR-067-area-server-replaces-line-or-cell-server.md)). No requirement changes.
 - 2026-12-16: section 5 is made exact on network cards. The i210's driver offloads launch time and credit-based shaping, and lacks the gate schedule and frame preemption. Intel supports time-sensitive networking on the I226-LM and the I226-IT only. Both were read for the bench's bill of materials (step S1 of the [Phase 0 work plan](../94-phase-0-plan.md)): the first from the kernel's `igb` and `igc` drivers at v7.0, the second from Intel's product brief for the I225 and I226. The conclusion is unchanged.
+- 2026-12-16: section 6 follows [ADR-068](../adr/ADR-068-questions-to-canonical-not-sent.md). An agreement with Canonical is not a condition of building, the written questions are not sent, and how a release is redistributed is decided when one is scoped.

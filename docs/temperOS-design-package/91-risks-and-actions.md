@@ -8,7 +8,7 @@
 
 ## Summary
 
-The biggest technical risk is durability under correlated power loss, and the design already keeps it out of the broker's hands. The biggest delivery risks are the scope against one person plus coding agents, and FxTS features that the first contracts need and that are not built. The biggest business risks are the name (a pending "TEMPER" trademark application and the Portuguese meaning of "temperos") and Canonical's terms for a rebranded image. Seven decisions are open and are listed in section 3. Everything else in this file is an action or a detail to set during Phases 0 and 1.
+The biggest technical risk is durability under correlated power loss, and the design already keeps it out of the broker's hands. The biggest delivery risks are the scope against one person plus coding agents, and FxTS features that the first contracts need and that are not built. The biggest business risks are the name (a pending "TEMPER" trademark application and the Portuguese meaning of "temperos") and Canonical's terms for a rebranded image. Eight decisions are open and are listed in section 3. Everything else in this file is an action or a detail to set during Phases 0 and 1.
 
 ## 1. Risk register
 
@@ -19,7 +19,7 @@ Likelihood and impact: H high, M medium, L low.
 | R1 | NATS JetStream loses acknowledged writes under correlated power failure or file corruption (Jepsen, NATS 2.12.1) | M | H | Durability owned by the data plane agent; release only on an upstream commit at the required level; idempotent stores with recorded conflicts; destructive tests. The four issues Jepsen left open were still open on 2026-12-07 | Phase 1 exit |
 | R2 | "TEMPER" trademark conflict: Unnbound Inc's pending Class 42 application (filed 2025-12-10); Tempered Networks registrations in network security | M | H | Attorney clearance in Classes 9 and 42; consider an intent-to-use filing; Metallurgy as the fallback | Before public launch |
 | R3 | "temperos" means "seasonings" in Portuguese; spice brands share the word; search results dominated by food | H | M | Consistent "temperOS" styling and context; decide market strategy for Brazil and Portugal | Phase 0 |
-| R4 | Canonical will not license a rebranded image on workable terms. No public precedent covers a free download of a rebranded image built from Canonical's binaries | M | H | Written questions in Phase 0, Part A; nothing is redistributed until terms are settled; the image definition stays portable; Debian is the recorded fallback ([ADR-052](adr/ADR-052-ubuntu-now-debian-fallback.md)) | Phase 0, Part A |
+| R4 | Canonical objects to a rebranded image built from its binaries, or its terms for Ubuntu Pro do not fit a plant. No public precedent covers a free download of such an image, and Canonical has not been asked ([ADR-068](adr/ADR-068-questions-to-canonical-not-sent.md)) | M | H | Accepted by the owner on 2026-12-15 without asking. Development builds do not leave the owner's machines; how a release ships is decided when one is scoped; the image definition stays portable; Debian is the recorded fallback ([ADR-052](adr/ADR-052-ubuntu-now-debian-fallback.md)) | When a release is scoped |
 | R5 | Scope is large for one person plus coding agents | H | H | No release promised; bench proofs first; contracts first; vertical slice first; defaults behind conformance suites so work can be shared or bought ([ADR-048](adr/ADR-048-delivery-solo-no-release-promised.md)) | Every phase gate |
 | R6 | Rust skills for the core agents | M | M | Keep the core small; language-neutral contracts; external review of core code | Phase 0 |
 | R7 | Velocitty is weeks old, has no security policy file yet, and is outside Ubuntu Pro coverage | M | L | Pin a tested version; track as a third-party component; keep the stock terminal as fallback | Each point release |
@@ -59,7 +59,7 @@ Likelihood and impact: H high, M medium, L low.
 | ID | Action | Phase |
 |---|---|---|
 | A1 | Engage a trademark attorney for clearance of temperOS in Classes 9 and 42 (US, EU, and Brazil if targeted); ask about Unnbound's pending TEMPER application and an intent-to-use filing | 0 |
-| A2 | Send the written questions to Canonical: redistribution of a rebranded image, Pro content inside images, devices that never attach, hardware Canonical has not certified, a dated FIPS roadmap for 26.04 including the real-time kernel, and what the device fee covers ([ADR-052](adr/ADR-052-ubuntu-now-debian-fallback.md)) | 0, Part A |
+| A2 | When a release that uses Ubuntu Pro is planned, ask Canonical the five questions on it: Pro content inside images, devices that never attach, hardware Canonical has not certified, a dated FIPS roadmap for 26.04 including the real-time kernel, and what the device fee covers. The two questions on redistributing a rebranded image are dropped ([ADR-068](adr/ADR-068-questions-to-canonical-not-sent.md)) | When a release is scoped |
 | A3 | Check temperos.io availability at a registrar (the registry lookup was inconclusive) and decide whether to register it | 0 |
 | A4 | Reserve the temperOS organization name on GitHub (or the chosen code host) | 0 |
 | A6 | Choose the SBOM format. Hold the key ceremony and set custody for the signing keys, which are also the keys enrolled in firmware ([ADR-053](adr/ADR-053-secure-boot-own-keys.md)) | 0, Part B |
@@ -72,7 +72,7 @@ Likelihood and impact: H high, M medium, L low.
 
 ## 3. Open decisions
 
-Seven decisions are open. Each has a point by which it must be taken.
+Eight decisions are open. Each has a point by which it must be taken.
 
 | # | Decision | Decide by | Record |
 |---|---|---|---|
@@ -83,6 +83,7 @@ Seven decisions are open. Each has a point by which it must be taken.
 | 5 | Who owns the platform key at a site, and how a recovery key is obtained when the plant is cut off | Phase 1, with the identity work | [ADR-053](adr/ADR-053-secure-boot-own-keys.md) |
 | 6 | The remedy for a dead disk on an edge gateway or an area server | Phase 1 exit | [ADR-059](adr/ADR-059-scope-of-the-zero-loss-claim.md) |
 | 7 | The scope of a first release | After the lab slice passes its power-cut tests | [ADR-048](adr/ADR-048-delivery-solo-no-release-promised.md) |
+| 8 | On what terms a release built from Ubuntu's packages is redistributed, and whether Canonical is asked | When a release is scoped | [ADR-068](adr/ADR-068-questions-to-canonical-not-sent.md) |
 
 **Emergency remote access fallback.** When the remote relay or the broker is down during an emergency, the choices are:
 
@@ -118,3 +119,4 @@ These are not open decisions; they are values and schemas to set during Phases 0
 - 2026-12-13: A15's row is corrected. Its second rollback case was reverted by the boot counter, not by an agent ([ADR-066](adr/ADR-066-images-tested-in-a-virtual-machine-first.md)).
 - 2026-12-14: the second tier is the area server, and the line store is the area store; the "line or cell server" wording is replaced ([ADR-067](adr/ADR-067-area-server-replaces-line-or-cell-server.md)). No requirement changes.
 - 2026-12-15: A14 is done. Ubuntu 26.04 is not among the environments either module was tested on: it is vendor-affirmed for Go's module and listed for no AWS-LC module ([module certificates](../security/module-certificates.md)).
+- 2026-12-16: the questions to Canonical are not sent, on the owner's decision of 2026-12-15 ([ADR-068](adr/ADR-068-questions-to-canonical-not-sent.md)). R4 is accepted without asking, and its check point moves to the day a release is scoped. A2 becomes the five questions on Ubuntu Pro, with no date. How a release is redistributed is open decision 8.

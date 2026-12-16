@@ -2,7 +2,7 @@
 
 The decisions below were made by Roger Henley, ADR-001 to ADR-065 on 2026-12-07. ADR-001 to ADR-047 come from the temperOS design interview and form version 0.1. ADR-048 to ADR-065 were added in version 0.2, after the plan review of the same day. Version 0.3 holds the records made since, each with its own date. Each record states the decision first, then its context, consequences and the alternatives considered.
 
-Total: 67 decisions. 47 are from version 0.1, and 27 of those are amended by a version 0.2 record. 18 were added in version 0.2 and are listed in [Added in version 0.2](#added-in-version-02). Two were added in version 0.3 and are listed in [Added in version 0.3](#added-in-version-03).
+Total: 68 decisions. 47 are from version 0.1, and 27 of those are amended by a version 0.2 record. 18 were added in version 0.2 and are listed in [Added in version 0.2](#added-in-version-02). Three were added in version 0.3 and are listed in [Added in version 0.3](#added-in-version-03).
 
 ## Scope
 
@@ -104,7 +104,7 @@ Total: 67 decisions. 47 are from version 0.1, and 27 of those are amended by a v
 
 | ADR | Title | Decision in one line | Status |
 |---|---|---|---|
-| [ADR-042](ADR-042-canonical-agreement.md) | temperOS brand under a Canonical agreement | Own brand, built on Ubuntu under an embedding or partner agreement | Accepted; amended by ADR-052, ADR-062 |
+| [ADR-042](ADR-042-canonical-agreement.md) | temperOS brand under a Canonical agreement | Own brand, built on Ubuntu under an embedding or partner agreement | Accepted; amended by ADR-052, ADR-062, ADR-068 |
 | [ADR-043](ADR-043-open-core-licensing.md) | Open-core licensing under Apache 2.0 | Core, contracts, conformance suites and reference implementations open | Accepted; amended by ADR-062 |
 | [ADR-044](ADR-044-open-core-line.md) | Open-core line: one site free, scale paid | Everything for one site is open; enterprise, certified builds, compliance packs paid | Accepted; amended by ADR-062 |
 | [ADR-045](ADR-045-name-temperos.md) | Name: temperOS | temperOS, pending trademark clearance; Metallurgy as fallback | Accepted, pending trademark clearance |
@@ -123,10 +123,10 @@ These records follow the plan review of 2026-12-07. Each one names the records i
 | ADR | Title | Decision in one line | Status |
 |---|---|---|---|
 | [ADR-048](ADR-048-delivery-solo-no-release-promised.md) | Delivery: one person plus coding agents, and no release promised yet | The lab slice is a research milestone; release scope is set after it passes | Accepted |
-| [ADR-049](ADR-049-phase-0-in-two-parts.md) | Phase 0 in two parts, with exit criteria that can be tested | Part A decides, corrects and asks; Part B proves, then writes contracts | Accepted |
+| [ADR-049](ADR-049-phase-0-in-two-parts.md) | Phase 0 in two parts, with exit criteria that can be tested | Part A decides, corrects and asks; Part B proves, then writes contracts | Accepted; amended by ADR-068 |
 | [ADR-050](ADR-050-fxts-work-pulled-forward.md) | The missing FxTS work is pulled forward, in Forge, before the first contracts | Hash, signed approvals, register, conformance driver and frameworks come first | Accepted |
 | [ADR-051](ADR-051-fsmts-and-forge-as-it-stands.md) | One state framework, FSMTS, and Forge as it stands today | FSMTS replaces FmsTS and FpsTS; statements about Forge are corrected | Accepted |
-| [ADR-052](ADR-052-ubuntu-now-debian-fallback.md) | Ubuntu 26.04 now, Debian as the recorded fallback, and temperOS's own OS identity | Builds stay private; questions go to Canonical; the image definition stays portable | Accepted |
+| [ADR-052](ADR-052-ubuntu-now-debian-fallback.md) | Ubuntu 26.04 now, Debian as the recorded fallback, and temperOS's own OS identity | Builds stay private; questions go to Canonical; the image definition stays portable | Accepted; amended by ADR-068 |
 | [ADR-053](ADR-053-secure-boot-own-keys.md) | Secure Boot with temperOS's own keys and no shim | Keys enrolled in firmware at commissioning; systemd-boot loads signed UKIs | Accepted |
 | [ADR-054](ADR-054-role-layers-on-proof.md) | Role layers stay on proof until one stateful service passes as a layer | ADR-002 stands or is narrowed on a bench proof | Accepted |
 | [ADR-055](ADR-055-value-identity-and-conflicts.md) | Value identity: a permanent signal key, a payload digest and a recorded conflict | A second payload under one identity is recorded, never dropped | Accepted |
@@ -149,6 +149,7 @@ These records are made while Phase 0 is carried out. Each one carries its own da
 |---|---|---|---|
 | [ADR-066](ADR-066-images-tested-in-a-virtual-machine-first.md) | Images are tested in a virtual machine first, and the bench decides | QEMU with Secure Boot firmware and a software TPM; the host judges; every check has a control | Accepted |
 | [ADR-067](ADR-067-area-server-replaces-line-or-cell-server.md) | The area server replaces the line or cell server | The second tier is the area server; read area server wherever the records say line, cell or line or cell server | Accepted |
+| [ADR-068](ADR-068-questions-to-canonical-not-sent.md) | The questions to Canonical are not sent, and the Ubuntu Pro questions wait for a release | The letter is not sent and Part A is done; the five questions on Ubuntu Pro wait for a release that uses it | Accepted |
 
 ## Changing a decision
 

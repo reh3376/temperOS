@@ -122,20 +122,20 @@ Every candidate has a `.json` file of the same name next to it, written by a scr
 
 ## The index of the pieces
 
-The filed art is hundreds of files and far fewer pieces: the index's `counts` gives both numbers. A piece is what someone chooses: the boot splash, one wallpaper, one icon. Its files are that piece in its themes, sizes and formats. Two files say what there is, so that nobody has to open the images again to choose one.
+The filed art is hundreds of files and far fewer pieces: `python3 -I images/tools/build_index.py check` prints both numbers. A piece is what someone chooses: the boot splash, one wallpaper, one icon. Its files are that piece in its themes, sizes and formats. Two files say what there is, so that nobody has to open the images again to choose one.
 
 | File | Kept by | Holds |
 |---|---|---|
 | `images/pieces.json` | Hand | One entry for each piece: its `name`, its `type`, a `description` of what it shows, the `use` it is meant for, the `set` it belongs to when several pieces serve one use, and a `note` |
 | `images/index.json` | `images/tools/build_index.py` | Every piece with its files. For each file: its theme, variant and shape, its size in pixels, its bytes, whether it is a master or an export and from which master, whether it is animated, the colour of its top-left pixel, and where it is `in_use` |
 
-No fact is typed twice. A name and a description come from the list. A size comes from the record beside the file. The corner colour and the animation come from the file. Where a file is in use comes from the files that use it. The list holds no size and no format, because a typed size goes out of date.
+No fact is typed twice. A name and a description come from the list. A size comes from the record beside the file. The corner colour and the animation come from the file. Where a file is in use comes from the files that use it. The list holds no size and no format, because a typed size goes out of date. The index holds no total, because git merges two changes that each raise a total by one into a total that is one short, and reports no conflict.
 
 **How to read it.** `grep -v '^        {' images/index.json` prints the pieces without their files, about a fifth of the whole. Each file is one line, so `grep boot-splash images/index.json` prints the files of one piece.
 
 **How a piece claims its files.** A piece has a folder (`dir`) and a `stem`. Its files are those in that folder named by the stem alone, or by the stem and then any of: a theme (`dark`, `light`), a shape (`16x9`, `16x10`, `5x4`), a size (`256`, `1920x1080`) and the words `mono`, `symbolic`, `still`, `loop`, `banner`, `welcome`, `installing`, `done` and `error`. Dark is made for a dark screen and light for a light one. A new word is added to the script on purpose. A name with any other word belongs to no piece, and the check says so.
 
-**When a file is in use.** A file is in use when a file outside `images/` names its path, and only then. So whatever puts an image into the distribution names it by its whole path from the repository's root, for example `images/boot/boot-splash-1920x1080.png`, and not by a folder or a pattern. `in_use` then lists the file that named it.
+**When a file is in use.** A file is in use when a file that git tracks outside `images/` names its path, and only then. So whatever puts an image into the distribution names it by its whole path from the repository's root, for example `images/boot/boot-splash-1920x1080.png`, and not by a folder or a pattern. The path may follow `../`, or a variable that holds the root, as in `$ROOT/images/boot/boot-splash-1920x1080.png`. `in_use` then lists the file that named it. A file that names a folder of filed art, or a path under one that is not filed, puts nothing in use, and the script prints a note that says so. A path put together from parts is not seen. A file that git does not track is not read, so the index is the same on every machine and never holds the name of a file that is not committed with it.
 
 **The laws the check holds:**
 
@@ -147,7 +147,7 @@ No fact is typed twice. A name and a description come from the list. A size come
 6. The list and the index hold no path of a person's machine and no word of the private word list, where that list exists. The list does not hold the distribution's name, so it survives a rename.
 7. The committed index is the file the script writes.
 
-**How it is kept.** After a change to the list, to the filed art or to a file that uses an image, run `python3 -I images/tools/build_index.py write` and commit the index with the change. `python3 -I images/tools/tests/test_index.py` runs the proofs of these laws and then holds this repository to them. It runs before every push ([CLAUDE.md](../CLAUDE.md), rule 3) and in CI's `art` job, with the standard library only.
+**How it is kept.** After a change to the list, to the filed art or to a file that uses an image, run `python3 -I images/tools/build_index.py write` and commit the index with the change. A new file is staged with `git add` first, because the script reads only what git tracks. `python3 -I images/tools/tests/test_index.py` runs the proofs of these laws and then holds this repository to them. It runs before every push ([CLAUDE.md](../CLAUDE.md), rule 3) and in CI's `art` job, with the standard library only.
 
 **What the index does not say.** It does not say that a piece looks right: that is the owner's approval, and the record holds it. It does not look inside an ICO, and it reads the corner of a PNG only. An option number in a file's name is the piece's number: the brief in a record may still carry the number the candidate had in its review round.
 

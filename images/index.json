@@ -1,7 +1,6 @@
 {
   "schema": 1,
   "about": "Made by images/tools/build_index.py from images/pieces.json, the record beside each file, the files themselves and the files that name them. Do not edit it: change the list or the art, then run the script.",
-  "counts": {"pieces": 91, "files": 930, "files_in_use": 0},
   "types": {
     "agent-icon": "The icon of one core agent.",
     "app-icon": "The icon of a program.",

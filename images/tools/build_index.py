@@ -8,8 +8,9 @@ the list, from a record, from the file, or from the files that name the image.
     python3 -I images/tools/build_index.py write    make images/index.json again
     python3 -I images/tools/build_index.py check    exit 1 when a law is broken or the index is out of date
 
-Standard library only, so it runs before a push and in CI with nothing installed. The laws are
-written in images/temper_images.md, under "The index of the pieces".
+Standard library only, so it runs before a push and in CI with nothing installed. It reads the
+files that git tracks and no others, so it says here what it says on a fresh checkout. The laws
+are written in images/temper_images.md, under "The index of the pieces".
 """
 
 from __future__ import annotations
@@ -44,9 +45,10 @@ THEMES = ("dark", "light")
 SHAPES = {"16x9": (16, 9), "16x10": (16, 10), "5x4": (5, 4)}
 WORDS = ("mono", "symbolic", "still", "loop", "banner", "welcome", "installing", "done", "error")
 
-# A path under images/ as a file outside it would write it: from the root, or by way of ../.
-# The same words inside another folder, as in docs/images/, are not this folder.
-NAMED = re.compile(r"(?<![\w-]/)(?<![\w.-])images/[A-Za-z0-9._/-]+")
+# A path under images/ as a file outside it would write it: from the root, by way of ../, or after
+# a variable that holds the root, as in $ROOT/images/ and ${ROOT}/images/. The same words inside
+# another folder, as in docs/images/, are not this folder: the first group then holds its last letter.
+NAMED = re.compile(r"(\$\{?\w+\}?/|[\w-]/)?(?<![\w.-])(images/[A-Za-z0-9._/-]+)")
 MOVES = re.compile(r"<(?:animate|animateTransform|animateMotion|set)\b")
 
 
@@ -105,15 +107,22 @@ def png_facts(data: bytes) -> tuple[str, bool, tuple[int, int]]:
 
 
 def listed(repo: Repo) -> list[str]:
-    """Every file of the repository that git would commit and that is on disk, as a path from its root."""
-    out = repo.git("ls-files", "-z", "--cached", "--others", "--exclude-standard")
+    """Every file that git tracks and that is on disk, as a path from the repository's root.
+
+    A file that git does not track is not read. So the index is the same here and on a fresh
+    checkout, and it never holds the name of a file that is not committed with it.
+    """
+    out = repo.git("ls-files", "-z")
     if out.returncode != 0:
         raise SystemExit("build_index: git could not list the files: " + out.stderr.strip())
     return sorted(path for path in out.stdout.split("\0") if path and (repo.root / path).is_file())
 
 
 def uses(repo: Repo, files: list[str]) -> dict[str, list[str]]:
-    """For each path under images/ that a file outside images/ names: the files that name it."""
+    """For each path under images/ that a file outside images/ names: the files that name it.
+
+    A path is kept without images/ before it and without a full stop or a slash after it.
+    """
     found: dict[str, set[str]] = {}
     for path in files:
         if path.startswith("images/"):
@@ -122,8 +131,10 @@ def uses(repo: Repo, files: list[str]) -> dict[str, list[str]]:
             text = (repo.root / path).read_text(encoding="utf-8")
         except (UnicodeDecodeError, OSError):
             continue
-        for named in NAMED.findall(text):
-            found.setdefault(named.rstrip(".")[len("images/"):], set()).add(path)
+        for before, named in NAMED.findall(text):
+            if before and not before.startswith("$"):
+                continue
+            found.setdefault(named.rstrip("./")[len("images/"):], set()).add(path)
     return {named: sorted(by) for named, by in found.items()}
 
 
@@ -183,6 +194,13 @@ def build(repo: Repo) -> tuple[dict, list[str], list[str]]:
              if path.endswith(".json") and "." + path[: -len(".json")].rpartition(".")[2] in IMAGE_SUFFIXES}
     problems += [f"{path}: is a record without its image" for path in alone]
     art = sorted(here - records - alone)
+    for path, users in sorted(named.items()):
+        if path in here or path.split("/")[0] not in PERMANENT_TOPS:
+            continue
+        folder = any(filed.startswith(path + "/") for filed in here)
+        said = (f"names the folder images/{path}: a folder puts no file in use" if folder
+                else f"names images/{path}, which is not a filed file")
+        notes += [f"{user}: {said}" for user in users]
 
     by_dir: dict[str, list[dict]] = {}
     for piece in listing["pieces"]:
@@ -275,16 +293,25 @@ def build(repo: Repo) -> tuple[dict, list[str], list[str]]:
                 "files": [{key: value for key, value in e.items() if not key.startswith("_")} for e in entries]}
         pieces.append(made)
 
-    index = {"schema": SCHEMA, "about": ABOUT,
-             "counts": {"pieces": len(pieces), "files": sum(len(p["files"]) for p in pieces),
-                        "files_in_use": sum(1 for p in pieces for f in p["files"] if f["in_use"])},
-             "types": listing["types"], "pieces": pieces}
+    # The index holds no total. Two changes made apart that each raise a total by one change its
+    # line alike, git merges the two without a conflict, and the merged total is one short.
+    index = {"schema": SCHEMA, "about": ABOUT, "types": listing["types"], "pieces": pieces}
     terms = load_terms()
     if terms is None:
         notes.append("the private word list is not on this machine: only the general patterns were looked for")
-    for name, text in ((LIST, json.dumps(listing, ensure_ascii=False)), (INDEX, dump(index))):
+    try:
+        typed = (repo.images / LIST).read_text(encoding="utf-8")
+    except (OSError, ValueError):
+        typed = ""  # read_list has said that the list cannot be read
+    for name, text in ((LIST, typed), (INDEX, dump(index))):
         problems += scan_text(text, name, terms or [])
     return index, sorted(set(problems)), notes
+
+
+def totals(index: dict) -> str:
+    """How much the index holds, for a person to read. The numbers are counted and never stored."""
+    files = [entry for piece in index["pieces"] for entry in piece["files"]]
+    return f"{len(index['pieces'])} pieces, {len(files)} files, {sum(1 for entry in files if entry['in_use'])} in use"
 
 
 def dump(index: dict) -> str:
@@ -292,8 +319,7 @@ def dump(index: dict) -> str:
     def line(value) -> str:
         return json.dumps(value, ensure_ascii=False)
 
-    out = ["{", f'  "schema": {line(index["schema"])},', f'  "about": {line(index["about"])},',
-           f'  "counts": {line(index["counts"])},', '  "types": {']
+    out = ["{", f'  "schema": {line(index["schema"])},', f'  "about": {line(index["about"])},', '  "types": {']
     types = sorted(index["types"].items())
     out += [f"    {line(key)}: {line(value)}{',' if at < len(types) - 1 else ''}" for at, (key, value) in enumerate(types)]
     out += ["  },", '  "pieces": [']
@@ -328,9 +354,9 @@ def main(argv: list[str]) -> int:
         print("note:", note)
     if argv == ["write"]:
         (repo.images / INDEX).write_text(text, encoding="utf-8")
-        print(f"wrote images/{INDEX}: {index['counts']['pieces']} pieces, {index['counts']['files']} files, "
-              f"{index['counts']['files_in_use']} in use")
+        print(f"wrote images/{INDEX}: {totals(index)}")
     else:
+        print(f"the filed art: {totals(index)}")
         problems += out_of_date(repo, text)
     for problem in problems:
         print("problem:", problem)

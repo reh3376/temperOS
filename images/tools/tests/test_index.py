@@ -95,15 +95,24 @@ class Laws(unittest.TestCase):
         full.parent.mkdir(parents=True, exist_ok=True)
         full.write_text(text)
 
+    def built(self) -> tuple[dict, list[str], list[str]]:
+        """The index, the problems and the notes of the tree as a commit would hold it.
+
+        The script reads the files that git tracks, so each file of the tree is staged first.
+        """
+        subprocess.run(["git", "add", "-A"], cwd=self.root, check=True, capture_output=True)
+        return build_index.build(self.repo)
+
     def problems(self) -> list[str]:
-        return build_index.build(self.repo)[1]
+        return self.built()[1]
 
     def entry(self, path: str) -> dict:
-        index = build_index.build(self.repo)[0]
+        index = self.built()[0]
         return next(entry for piece in index["pieces"] for entry in piece["files"] if entry["path"] == path)
 
     def run_main(self, command: str) -> tuple[int, str]:
         said = io.StringIO()
+        subprocess.run(["git", "add", "-A"], cwd=self.root, check=True, capture_output=True)
         with contextlib.redirect_stdout(said):
             code = build_index.main([command])
         return code, said.getvalue()
@@ -115,13 +124,13 @@ class Laws(unittest.TestCase):
     # ---- the laws -----------------------------------------------------------
     def test_a_sound_tree_has_no_problem_and_each_fact_is_read(self):
         self.sound()
-        index, problems, _ = build_index.build(self.repo)
-        self.assertEqual(problems, [])
+        index, problems, notes = self.built()
+        self.assertEqual((problems, notes), ([], []))
         piece = index["pieces"][0]
         self.assertEqual((piece["id"], piece["themes"], piece["formats"], piece["items"]),
                          ("icons/dot", ["dark"], ["png", "svg"], ["ART-0.7"]))
         self.assertEqual(piece["png_sizes"], ["16x16"])
-        self.assertEqual(index["counts"], {"pieces": 1, "files": 2, "files_in_use": 0})
+        self.assertEqual(build_index.totals(index), "1 pieces, 2 files, 0 in use")
         made = self.entry("icons/dot-dark-16.png")
         self.assertEqual(made, {
             "path": "icons/dot-dark-16.png", "format": "png", "theme": "dark", "variant": None, "shape": None,
@@ -134,7 +143,7 @@ class Laws(unittest.TestCase):
 
     def test_the_same_tree_gives_the_same_bytes_and_they_are_json(self):
         self.sound()
-        first, second = build_index.build(self.repo)[0], build_index.build(self.repo)[0]
+        first, second = self.built()[0], self.built()[0]
         self.assertEqual(build_index.dump(first), build_index.dump(second))
         self.assertEqual(json.loads(build_index.dump(first)), first)
 
@@ -203,19 +212,65 @@ class Laws(unittest.TestCase):
         self.write("images/notes.md", "See images/icons/dot-dark.svg here.\n")
         self.write("docs/b.md", "A copy is kept at site/images/icons/dot-dark.svg and its record is images/icons/dot-dark.svg.json\n")
         self.write("kept-out/c.md", "images/icons/dot-dark.svg\n")
-        index = build_index.build(self.repo)[0]
+        index = self.built()[0]
         self.assertEqual(self.entry("icons/dot-dark-16.png")["in_use"], ["build/splash.conf", "docs/a.md"])
         self.assertEqual(self.entry("icons/dot-dark.svg")["in_use"], [])
         self.assertEqual(index["pieces"][0]["in_use"], ["build/splash.conf", "docs/a.md"])
-        self.assertEqual(index["counts"]["files_in_use"], 1)
+        self.assertEqual(build_index.totals(index), "1 pieces, 2 files, 1 in use")
+
+    def test_a_variable_before_the_folder_is_a_use_and_another_folder_is_not(self):
+        self.sound()
+        self.write("build/a.sh", 'cp "$ROOT/images/icons/dot-dark-16.png" "$DEST"\n')
+        self.write("build/b.sh", 'cp "${ROOT}/images/icons/dot-dark-16.png" "$DEST"\n')
+        self.write("build/c.sh", 'cp "$ROOT"/images/icons/dot-dark-16.png "$DEST"\n')
+        self.write("build/d.sh", 'cp "$ROOT/site/images/icons/dot-dark-16.png" "$DEST"\n')
+        self.write("build/e.sh", 'cp myimages/icons/dot-dark-16.png "$DEST"\n')
+        self.assertEqual(self.entry("icons/dot-dark-16.png")["in_use"], ["build/a.sh", "build/b.sh", "build/c.sh"])
+
+    def test_a_file_that_git_does_not_track_is_not_read(self):
+        self.sound()
+        self.built()
+        self.write("scratch/notes.txt", "images/icons/dot-dark-16.png\n")
+        self.art("icons/stray.svg", SVG, (64, 64))
+        index, problems, _ = build_index.build(self.repo)
+        self.assertEqual(problems, [])
+        self.assertNotIn("scratch", build_index.dump(index))
+        self.assertEqual(self.entry("icons/dot-dark-16.png")["in_use"], ["scratch/notes.txt"])
+        self.assertNamed("icons/stray.svg: belongs to no piece")
+
+    def test_a_folder_or_a_file_that_is_not_filed_puts_nothing_in_use_and_gets_a_note(self):
+        self.sound()
+        self.write("build/copy.conf", "Tree=images/icons/\nOne=images/icons/gone-dark-16.png\nTool=images/tools/run.py\n")
+        index, problems, notes = self.built()
+        self.assertEqual(problems, [])
+        self.assertEqual(notes, ["build/copy.conf: names the folder images/icons: a folder puts no file in use",
+                                 "build/copy.conf: names images/icons/gone-dark-16.png, which is not a filed file"])
+        self.assertEqual(index["pieces"][0]["in_use"], [])
+
+    def test_two_changes_made_apart_merge_to_the_index_of_both(self):
+        """Why the index holds no total: git merges two totals that each rose by one into a wrong one."""
+        self.sound()
+        self.art("icons/ring-dark.svg", SVG.replace("223344", "445566"), (64, 64))
+        self.pieces({"dir": "icons", "stem": "dot"}, {"dir": "icons", "stem": "ring"})
+        uses = {"a": "Art=images/icons/dot-dark-16.png\n", "b": "Art=images/icons/ring-dark.svg\n"}
+        with tempfile.TemporaryDirectory() as aside:
+            for name, there in (("base", ""), ("ours", "a"), ("theirs", "b"), ("both", "ab")):
+                for letter, text in uses.items():
+                    (self.root / f"build-{letter}.conf").unlink(missing_ok=True)
+                    if letter in there:
+                        self.write(f"build-{letter}.conf", text)
+                (Path(aside) / name).write_text(build_index.dump(self.built()[0]))
+            merged = subprocess.run(["git", "merge-file", "-p", "ours", "base", "theirs"],
+                                    cwd=aside, capture_output=True, text=True)
+            self.assertEqual((merged.returncode, merged.stdout), (0, (Path(aside) / "both").read_text()))
 
     def test_an_index_that_is_behind_or_missing_fails_the_check(self):
         self.sound()
         code, said = self.run_main("check")
         self.assertEqual(code, 1)
         self.assertIn("index.json: is not there", said)
-        self.assertEqual(self.run_main("write")[0], 0)
-        self.assertEqual(self.run_main("check")[0], 0)
+        self.assertEqual(self.run_main("write"), (0, "wrote images/index.json: 1 pieces, 2 files, 0 in use\n0 problem(s)\n"))
+        self.assertEqual(self.run_main("check"), (0, "the filed art: 1 pieces, 2 files, 0 in use\n0 problem(s)\n"))
         self.write("build/splash.conf", "Splash=images/icons/dot-dark-16.png\n")
         code, said = self.run_main("check")
         self.assertEqual(code, 1)
@@ -267,6 +322,8 @@ class Laws(unittest.TestCase):
         problems = self.problems()
         self.assertIn("pieces.json: contains a word from the deny list", problems)
         self.assertIn("index.json: contains a word from the deny list", problems)
+        self.pieces({"dir": "icons", "stem": "dot"}, about="Kept for Secretword.")
+        self.assertEqual(self.problems(), ["pieces.json: contains a word from the deny list"])
         self.pieces({"dir": "icons", "stem": "dot", "use": "Copied to /Users/someone/art."})
         self.assertNamed("pieces.json: contains a absolute path")
 

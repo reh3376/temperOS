@@ -1,6 +1,7 @@
 # The outside inputs of the test machine: the container image the workshop is built from, by
 # digest, and the date of Ubuntu's archive snapshot that every package comes from. They move
-# together, in a change of their own, and the whole suite is that change's check (ADR-066).
+# together, in a change of their own, and the whole suite is that change's check (ADR-066). A
+# move of the snapshot also moves the two kernel packages the core image names (os/core/).
 image=ubuntu:26.04@sha256:a8417def3fc37c2d8cf513fe69ef871d415a45a27847779fae461c5047710edd
 snapshot=20261212T000000Z
 # The mkosi that builds the core image (Spec 50, section 2.3): upstream's source at one commit,

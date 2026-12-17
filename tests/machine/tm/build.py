@@ -374,6 +374,22 @@ def core_command(release, variant, snapshot, packages):
             "--incremental=yes", "--cache-directory=cache", "build"]
 
 
+# What can be in the definition's folder and is never the definition: the folders a build in
+# place leaves there, a developer's own settings, which mkosi reads when it finds them, and a file
+# manager's notes. The definition's .dockerignore keeps the same names out of the workshop.
+LEFT_BY_HAND = ("out", "pkgcache", "cache", "mkosi.local", "mkosi.local.conf")
+LEFT_ANYWHERE = (".DS_Store",)
+
+
+def not_the_definition(top):
+    """For shutil.copytree: the names above. The first five are left out of the definition's own
+    folder only, because a folder of that name deeper in it is the image's."""
+    def aside(folder, entries):
+        here = LEFT_BY_HAND if pathlib.Path(folder) == pathlib.Path(top) else ()
+        return {entry for entry in entries if entry in here or entry in LEFT_ANYWHERE}
+    return aside
+
+
 def core(work):
     """Builds each variant of the core image from a copy of its definition, holds what went into
     it to the snapshot, and signs its boot files with the run's key."""
@@ -389,7 +405,7 @@ def core(work):
     name = f"{release['ID']}_{release['VERSION_ID']}"
     for variant in CORE_VARIANTS:
         definition = work.core / f"def-{variant}"
-        shutil.copytree(names.core(), definition, symlinks=True)
+        shutil.copytree(names.core(), definition, symlinks=True, ignore=not_the_definition(names.core()))
         snapshot_sources(definition, snapshot)
         began = time.monotonic()
         log = run(*core_command(release, variant, snapshot, packages), cwd=definition,

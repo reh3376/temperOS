@@ -7,14 +7,14 @@ One script builds stand-in images and temperOS's [core image](../../os/core/READ
 ## Running it
 
 ```sh
-tests/machine/run                    # on any machine with Docker
+tests/machine/run                    # on any machine with Docker and BuildKit
 tests/machine/run --require-kvm      # as CI runs it: no hardware virtualisation is a problem
 tests/machine/run --out ~/tm-records # keep each scenario's record and the build logs
 ```
 
-It needs Docker and nothing else. It ends with 0 only when every check held and every control reported its problem, with 2 for an argument it does not know, and with another number for any problem. Nothing skips: a missing tool, a scenario that did not run and a test that did not run are problems.
+It needs Docker with BuildKit as its builder, which is Docker's `buildx` plugin, and nothing else: the workshop's recipe takes a second folder and fetches an archive that is held to its hash, and Docker's older builder does neither. It ends with 0 only when every check held and every control reported its problem, with 2 for an argument it does not know, and with another number for any problem. Nothing skips: a missing tool, a scenario that did not run and a test that did not run are problems.
 
-A run starts from nothing and keeps nothing: it builds its workshop without a cache, makes a new work folder, and removes both at the end, with what Docker's builder kept of the build. The folder for `--out` is refused inside a git work tree. On an arm64 laptop, where the machine is emulated, a run takes about 17 minutes. On CI, with hardware virtualisation, a run took 6.5 to 9.5 minutes before the core image was added, when the snapshot archive had the packages in its caches. How long it takes there with the core image is known after its first run. On 2026-12-15, when it had none, a run needed more than 50, and the job's limit is 90 for that reason. The difference is the fetching, and the set-up prints how long each of its steps took.
+A run starts from nothing and keeps nothing: it builds its workshop without a cache, makes a new work folder, and removes both at the end, with what Docker's builder kept of the build. It finds the builder's records by words of its own recipe: the two folders the workshop's steps name, the step that checks the pins, and the address of mkosi's archive with its commit. The builder is shared with every other project on the machine, so a build of another project whose steps name `/opt/workshop/` or `/opt/test-machine` loses its cached steps too. The folder for `--out` is refused inside a git work tree. On an arm64 laptop, where the machine is emulated, a run takes about 17 minutes. On CI, with hardware virtualisation, a run took 6.5 to 9.5 minutes before the core image was added, when the snapshot archive had the packages in its caches. How long it takes there with the core image is known after its first run. On 2026-12-15, when it had none, a run needed more than 50, and the job's limit is 90 for that reason. The difference is the fetching, and the set-up prints how long each of its steps took.
 
 When the archive refuses a fetch or does not answer, the run fails, and one line of its record says so: `PROBLEM the archive did not answer`, with the number of fetches that failed and the first reason. Nothing fetches a second time. Run it again once the archive answers. A job that GitHub cancelled at its limit, with a slow set-up in its record, is run again at once. Either way, say that you did where the run is reported ([threat model](THREAT-MODEL.md), duty 7 of section 9).
 
@@ -60,7 +60,7 @@ The last check states what is true today. With the key sealed to the literal val
 
 ## The core image
 
-The build stage builds the core image from [os/core/](../../os/core/) of the repository, with upstream's mkosi at the commit of [workshop.pin](workshop.pin) and from the same archive snapshot as everything else, and signs its boot files with the run's key. Today it builds the `generic` variant.
+The build stage builds the core image from [os/core/](../../os/core/) of the repository, with upstream's mkosi at the commit of [workshop.pin](workshop.pin) and from the same archive snapshot as everything else, and signs its boot files with the run's key. Today it builds the `generic` variant. The workshop is given that folder as it stands in the checkout, without what a build in place leaves in it and without a developer's own settings for mkosi ([.dockerignore](../../os/core/.dockerignore)). The build stage leaves the same names out of the copy it hands mkosi.
 
 The image is booted as it is built. Nothing is added to it for the test, and it is told nothing: it has no scenario file and takes no word from the host. A stand-in powers itself off when it has said everything. The core image stays up, as it does on a bench, so the host presses the machine's power button once, when the console first holds the last line of the image's report, and the image powers itself off. A run that needs more than that press to end is a problem.
 

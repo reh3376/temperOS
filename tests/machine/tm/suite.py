@@ -21,7 +21,7 @@ from .work import Work
 
 SHOWN = r"BdsDxe: failed|[Aa]ccess [Dd]enied|Kernel panic|Error loading"
 # The fewest of the judge's own tests that a whole tests folder runs. It only grows.
-OWN_TESTS = 78
+OWN_TESTS = 79
 # The disk the core image is put on. The image is as large as what the build made. A real disk is
 # larger, and the first boot makes the node's own partition in the space behind the image.
 CORE_DISK = 12 * 1024 ** 3

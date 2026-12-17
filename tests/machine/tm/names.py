@@ -30,8 +30,8 @@ WORKSHOP_HOME = pathlib.Path("/opt/test-machine")
 def core():
     """The core image's definition, `os/core/` of the repository. The workshop is built from this
     folder and not from the whole repository, so its recipe puts a copy of the definition at
-    /opt/core. Run from a checkout, the folder itself is read."""
-    return pathlib.Path("/opt/core") if HOME == WORKSHOP_HOME else HOME.parent.parent / "os" / "core"
+    /opt/workshop/core. Run from a checkout, the folder itself is read."""
+    return pathlib.Path("/opt/workshop/core") if HOME == WORKSHOP_HOME else HOME.parent.parent / "os" / "core"
 
 
 def mkosi():

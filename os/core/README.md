@@ -36,6 +36,7 @@ mkosi is upstream's, at one commit, and the packages come from Ubuntu's archive 
 
 - **mkosi signs nothing.** It builds unsigned boot files. Whoever holds the key signs them: today the test machine's [signing module](../../tests/machine/tm/sign.py) with a key made for the run, later the keys of the key ceremony.
 - **The kernel variant is a profile.** `--profile=generic` or `--profile=rt`. [mkosi.finalize](mkosi.finalize) writes it into os-release as `VARIANT_ID`, and stops a build that was given no profile, two, or another name or version than os-release holds.
+- **What a build in place leaves is not the definition.** Run in this folder, the command above writes `out/` and `pkgcache/` here. git ignores them, as it does a `mkosi.local.conf` or a `mkosi.local/` of your own, which mkosi reads when it finds one. The test machine's workshop is not given any of them ([.dockerignore](.dockerignore)), and its build stage leaves them out of the copy it hands mkosi. Any other file put in this folder is part of the definition for a run on that machine.
 - **The same inputs are meant to give the same image.** Every partition's identifier is derived from the `Seed=` of mkosi.conf, and every file's time is the snapshot's date. In the lab, three builds of one definition on one machine gave the same `/usr` hash, the same disk and the same kernel image, byte for byte. No test holds that yet.
 
 ## What is where

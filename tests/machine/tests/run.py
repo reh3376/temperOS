@@ -48,10 +48,10 @@ exit 0
 """
 
 
-def staged(core=True, **fails):
+def staged(core=True, pin=None, **fails):
     """Runs a copy of the script with a docker that does nothing, and that fails at the stages named.
     Returns how the script ended and what docker was asked, in order. Without `core` the copy's
-    repository holds no definition of the core image."""
+    repository holds no definition of the core image. With `pin` the copy's pin file is changed."""
     with tempfile.TemporaryDirectory() as folder:
         folder = pathlib.Path(folder)
         home, tools, workflows = folder / "repo/tests/machine", folder / "tools", folder / "repo/.github/workflows"
@@ -63,6 +63,8 @@ def staged(core=True, **fails):
             (folder / "repo/os/core/mkosi.conf").write_text("[Output]\nFormat=disk\n")
         for name in ("run", "workshop.pin"):
             shutil.copyfile(names.HOME / name, home / name)
+        if pin:
+            (home / "workshop.pin").write_text(pin((home / "workshop.pin").read_text()))
         for tool in ("dirname", "mkdir", "sed", "date"):
             os.symlink(shutil.which(tool), tools / tool)
         (tools / "docker").write_text(DOCKER)
@@ -111,19 +113,33 @@ class Run(unittest.TestCase):
             self.assertIn(f"\n  {line}\n" if line.startswith("docker") else f"\n{line}\n", text)
         # Docker's builder keeps each step of a build, also of one made with --no-cache. The script
         # finds those records by words, and every step of the workshop's recipe holds one of them.
-        words = re.findall(r"""^kept_by_the_builder='description~="([^"]+)"'$""", text, re.M)
+        words = re.findall(r'''^kept_by_the_builder="description~=\\"([^"\\]+)\\""$''', text, re.M)
         self.assertEqual(len(words), 1)
         self.assertIn('\n  docker buildx prune --all --force --filter "$kept_by_the_builder" >/dev/null 2>&1\n', text)
+        # The builder is shared with every other project on the machine, and a word finds a record
+        # wherever it stands in a description. So no word is only the beginning of a folder's name,
+        # and the archive is named with its commit.
+        self.assertEqual(words[0].split("|"), ["/opt/workshop/", "systemd/mkosi/archive/$mkosi", "/opt/test-machine", "stage.py pins"])
+        commit = names.PINS["mkosi"]
+        kept = re.compile(words[0].replace("$mkosi", commit))
         recipe = (names.HOME / "workshop" / "Dockerfile").read_text()
         steps = [line for line in recipe.split("\n") if line.startswith(("COPY ", "RUN ", "WORKDIR ", "ADD "))]
         self.assertEqual(len(steps), 8)
         for step in steps:
-            self.assertTrue(any(word in step for word in words[0].split("|")), step)
-        # A step that fetches leaves a second record, which the builder describes by the address
-        # alone. One of the words is in the address too.
+            self.assertIsNotNone(kept.search(step), step)
+        # A step that fetches leaves a second record, which the builder describes by the address alone.
         fetched = re.findall(r"^ADD .*?(https://\S+)", recipe, re.M)
         self.assertEqual(len(fetched), 1)
-        self.assertTrue(any(word in fetched[0] for word in words[0].split("|")), fetched[0])
+        self.assertIsNotNone(kept.search(fetched[0].replace("${MKOSI}", commit)), fetched[0])
+        # What another project's build may have left with the builder stays.
+        for other in ("[3/6] COPY . /opt/core", "[2/5] COPY ./coredns /opt/coredns", "mount / from exec /bin/sh -c make -C /opt/core-api",
+                      "https://github.com/systemd/mkosi/archive/main.tar.gz", "https://github.com/systemd/mkosi/archive/refs/tags/v25.3.tar.gz",
+                      "https://github.com/systemd/mkosi/archive/" + "0" * 40 + ".tar.gz", "[4/4] COPY app /srv/app"):
+            self.assertIsNone(kept.search(other), other)
+        # The commit becomes part of those words, so the script takes it only as hex.
+        done, told = staged(pin=lambda text: text.replace("\nmkosi=", "\nmkosi=.|", 1))
+        self.assertEqual((done.returncode, told), (1, []))
+        self.assertRegex(done.stderr, r"^PROBLEM workshop\.pin's commit of mkosi is not written in hex: \.\|[0-9a-f]{40}\n$")
         # The script ends with the stages' own result, and nothing after them turns a failure into a pass.
         self.assertTrue(text.endswith('exit "$status"\n'))
         self.assertEqual(text.count("status=0"), 1)
@@ -141,11 +157,11 @@ class Run(unittest.TestCase):
         self.assertIn("\ncore=$here/../../os/core\n", RUN.read_text())
         recipe = (names.HOME / "workshop" / "Dockerfile").read_text()
         self.assertEqual(re.findall(r"^COPY .*$", recipe, re.M),
-                         ["COPY ubuntu.conf workshop/setup.sh /opt/workshop/", "COPY --from=core . /opt/core", "COPY . /opt/test-machine"])
+                         ["COPY ubuntu.conf workshop/setup.sh /opt/workshop/", "COPY --from=core . /opt/workshop/core", "COPY . /opt/test-machine"])
         # Inside the workshop the code reads the copy the recipe made. From a checkout it reads the
         # repository's own folder.
         with mock.patch.object(names, "HOME", names.WORKSHOP_HOME):
-            self.assertEqual((names.WORKSHOP_HOME, names.core()), (pathlib.Path("/opt/test-machine"), pathlib.Path("/opt/core")))
+            self.assertEqual((names.WORKSHOP_HOME, names.core()), (pathlib.Path("/opt/test-machine"), pathlib.Path("/opt/workshop/core")))
         with mock.patch.object(names, "HOME", pathlib.Path("/a/checkout/tests/machine")):
             self.assertEqual(names.core(), pathlib.Path("/a/checkout/os/core"))
         done, told = staged()
@@ -170,7 +186,8 @@ class Run(unittest.TestCase):
             self.assertTrue(told[0].startswith("build --no-cache "), fails)
             self.assertRegex("\n".join(told[-4:]),
                              r"^rm -f (\S+)-build \1-boot \1-out\nvolume rm -f \S+\nimage rm -f temperos-test-machine:\S+\n"
-                             r"buildx prune --all --force --filter description~=\S+ pins\"$", fails)
+                             r"buildx prune --all --force --filter description~=\"/opt/workshop/\|systemd/mkosi/archive/[0-9a-f]{40}"
+                             r"\|/opt/test-machine\|stage\.py pins\"$", fails)
             self.assertEqual("test machine: no problems" in done.stdout, ending == 0, fails)
             self.assertEqual("PROBLEM" in done.stderr, ending != 0, fails)
 

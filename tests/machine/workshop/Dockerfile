@@ -14,7 +14,7 @@ RUN bash /opt/workshop/setup.sh "${SNAPSHOT}"
 ADD --checksum=sha256:${MKOSI_SHA256} https://github.com/systemd/mkosi/archive/${MKOSI}.tar.gz /opt/workshop/mkosi.tar.gz
 RUN tar -xzf /opt/workshop/mkosi.tar.gz -C /opt && test -x "/opt/mkosi-${MKOSI}/bin/mkosi"
 # ../run finds what Docker's builder keeps of this build by these paths, and removes it.
-COPY --from=core . /opt/core
+COPY --from=core . /opt/workshop/core
 COPY . /opt/test-machine
 WORKDIR /opt/test-machine
 # Every installed package is held to the snapshot, the archive of mkosi's source to its hash, and

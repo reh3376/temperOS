@@ -24,11 +24,15 @@ MOUNT = pathlib.PurePath("mkosi.initrd.conf/mkosi.extra/usr/lib/systemd/system/s
 
 
 def definition():
-    """Every file of the definition that a build reads, by its path inside it: not its documents."""
+    """Every file of the definition that a build is handed, by its path inside it: not its
+    documents, and not what the build stage leaves out of its copy."""
     found = {}
     for path in sorted(CORE.rglob("*")):
+        inside = path.relative_to(CORE)
+        if inside.parts[0] in build.LEFT_BY_HAND or path.name in build.LEFT_ANYWHERE:
+            continue
         if path.is_file() and not path.is_symlink() and path.suffix != ".md":
-            found[path.relative_to(CORE)] = path.read_text()
+            found[inside] = path.read_text()
     return found
 
 
@@ -188,3 +192,38 @@ class Core(unittest.TestCase):
         self.assertIn("\nMakeDirectories=/etc /.etc-work\n", root)
         # The definition is copied with its links, as the stand-in's is.
         self.assertEqual((names.HOME / "tm" / "build.py").read_text().count("symlinks=True"), 2)
+
+    def test_what_a_build_by_hand_leaves_is_not_the_definition(self):
+        # The folders a build in place leaves, a developer's own settings for mkosi, which mkosi
+        # reads when it finds them, and a file manager's notes. The workshop is not given them,
+        # and the build stage does not hand them to mkosi wherever it is run.
+        kept_out = [line for line in (CORE / ".dockerignore").read_text().split("\n") if line and not line.startswith("#")]
+        self.assertEqual(kept_out, [*build.LEFT_BY_HAND, *(f"**/{name}" for name in build.LEFT_ANYWHERE)])
+        self.assertEqual((build.LEFT_BY_HAND, build.LEFT_ANYWHERE), (("out", "pkgcache", "cache", "mkosi.local", "mkosi.local.conf"), (".DS_Store",)))
+        # The three folders are the ones the definition and the build's own command name.
+        main = (CORE / "mkosi.conf").read_text()
+        self.assertIn("\nOutputDirectory=out\n", main)
+        self.assertIn("\nPackageCacheDirectory=pkgcache\n", main)
+        self.assertIn("--cache-directory=cache", build.core_command({"ID": "a", "VERSION_ID": "1"}, "generic", "20261212T000000Z", "/p"))
+        with tempfile.TemporaryDirectory() as folder:
+            source, copy = pathlib.Path(folder) / "core", pathlib.Path(folder) / "copy"
+            shutil.copytree(CORE, source, symlinks=True, ignore=build.not_the_definition(CORE))
+            before = sorted(path.relative_to(source).as_posix() for path in source.rglob("*"))
+            self.assertIn("mkosi.conf", before)
+            self.assertIn(".dockerignore", before)
+            for left in ("out/temperos_0.0.1.raw", "pkgcache/archives/a.deb", "cache/x", "mkosi.local/a.conf"):
+                (source / left).parent.mkdir(parents=True)
+                (source / left).write_text("left")
+            for left in ("mkosi.local.conf", ".DS_Store", "mkosi.extra/usr/lib/.DS_Store"):
+                (source / left).write_text("left")
+            # A folder of one of those names deeper in the definition is the image's own.
+            (source / "mkosi.extra/usr/lib/out").mkdir()
+            (source / "mkosi.extra/usr/lib/out/kept").write_text("kept")
+            shutil.copytree(source, copy, symlinks=True, ignore=build.not_the_definition(source))
+            after = sorted(path.relative_to(copy).as_posix() for path in copy.rglob("*"))
+            self.assertEqual(after, sorted(before + ["mkosi.extra/usr/lib/out", "mkosi.extra/usr/lib/out/kept"]))
+            self.assertTrue((copy / MOUNT.parent / "initrd-fs.target.requires" / MOUNT.name).is_symlink())
+        # The build stage copies the definition this way and no other.
+        source = (names.HOME / "tm" / "build.py").read_text()
+        self.assertIn("        shutil.copytree(names.core(), definition, symlinks=True, ignore=not_the_definition(names.core()))\n",
+                      source[source.index("def core(work):"):])

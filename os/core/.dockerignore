@@ -1,0 +1,9 @@
+# What can be in this folder and is never the definition. The workshop is not given it: the
+# folders a build in place leaves, a developer's own settings for mkosi, and a file manager's
+# notes. The build stage leaves the same names out of the copy it hands mkosi.
+out
+pkgcache
+cache
+mkosi.local
+mkosi.local.conf
+**/.DS_Store

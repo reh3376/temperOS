@@ -2,7 +2,7 @@
 
 | Field | Value |
 |---|---|
-| Status | Accepted; amended by [ADR-068](ADR-068-questions-to-canonical-not-sent.md) |
+| Status | Accepted; amended by [ADR-068](ADR-068-questions-to-canonical-not-sent.md), [ADR-069](ADR-069-ci-builds-the-core-image-and-keeps-nothing.md) |
 | Date | 2026-12-07 |
 | Decider | Roger Henley |
 | Area | Platform |

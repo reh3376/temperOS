@@ -1,0 +1,22 @@
+# /etc is the image's base configuration with the node's own changes on top (Spec 50, section 1).
+# The base is the built /etc, kept in /usr and so under dm-verity: it follows the slot. The
+# node's layer is the /etc folder of the root partition, which no update writes.
+#
+# It is mounted here, in the initrd, because systemd reads /etc the moment it starts in the real
+# system. initrd-fs.target requires it: a boot whose /etc cannot be put together stops here.
+[Unit]
+Description=/etc: the image's base configuration under this node's own changes
+DefaultDependencies=no
+Requires=sysroot.mount sysroot-usr.mount
+After=sysroot.mount sysroot-usr.mount
+Before=initrd-fs.target initrd-parse-etc.service
+AssertPathIsDirectory=/sysroot/usr/share/factory/etc
+
+[Mount]
+What=overlay
+Where=/sysroot/etc
+Type=overlay
+# The three settings after the folders are the kernel's defaults in Ubuntu's build. They are said
+# here because an overlay whose lower layer changes, as this one's does at an update, is sound
+# only with them off.
+Options=lowerdir=/sysroot/usr/share/factory/etc,upperdir=/sysroot/etc,workdir=/sysroot/.etc-work,redirect_dir=off,index=off,metacopy=off

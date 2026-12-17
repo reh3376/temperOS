@@ -21,7 +21,10 @@ from .work import Work
 
 SHOWN = r"BdsDxe: failed|[Aa]ccess [Dd]enied|Kernel panic|Error loading"
 # The fewest of the judge's own tests that a whole tests folder runs. It only grows.
-OWN_TESTS = 65
+OWN_TESTS = 79
+# The disk the core image is put on. The image is as large as what the build made. A real disk is
+# larger, and the first boot makes the node's own partition in the space behind the image.
+CORE_DISK = 12 * 1024 ** 3
 
 
 def say(text=""):
@@ -63,6 +66,19 @@ def rotate(work, disk):
                 artefacts.write_boot_file(disk, ahead, path)
 
 
+def command_lines(disk):
+    """What the host reads from a disk's kernel images before it hands the disk over: for each
+    unified kernel image under /EFI/Linux, the command line it carries, which is signed with it."""
+    said = {}
+    with tempfile.TemporaryDirectory() as scratch:
+        program = pathlib.Path(scratch) / "program.efi"
+        for path in artefacts.boot_files(disk):
+            if path.upper().startswith("/EFI/LINUX/") and path.lower().endswith(".efi"):
+                artefacts.read_boot_file(disk, path, program)
+                said[path] = artefacts.section_text(program, ".cmdline")
+    return said
+
+
 def copy(source, target):
     subprocess.run(["cp", "--sparse=always", str(source), str(target)], check=True)
 
@@ -82,6 +98,10 @@ def prepare(work, scenario, folder):
         copy(work.standin / f"{scenario.disk.removeprefix('standin:')}.raw", disk)
         os.truncate(disk, 4 * 1024 ** 3)
         shutil.copyfile(work.stores / f"{scenario.store}.fd", store)
+    elif scenario.disk.startswith("core:"):
+        copy(work.core / f"{scenario.disk.removeprefix('core:')}.raw", disk)
+        os.truncate(disk, CORE_DISK)
+        shutil.copyfile(work.stores / f"{scenario.store}.fd", store)
     else:
         copy(work.small / f"{scenario.disk}.raw", disk)
         shutil.copyfile(work.stores / f"{scenario.store}.fd", store)
@@ -99,7 +119,11 @@ def prepare(work, scenario, folder):
         artefacts.write_boot_file(disk, word, "/standin/scenario")
     given = {"disk": scenario.disk, "store": scenario.store, "tpm": scenario.tpm, "from": scenario.after,
              "witness": scenario.witness, "word": scenario.word, "files": signers(work, disk)}
-    return machine.Boot(tuple(disks), store, tpm, scenario.limit, scenario.may_reset), given
+    if scenario.disk.startswith("core:"):
+        # What the build stage said of the image, and what the host itself reads from the disk.
+        given["built"] = json.loads((work.core / f"{scenario.disk.removeprefix('core:')}.json").read_text())
+        given["command_lines"] = command_lines(disk)
+    return machine.Boot(tuple(disks), store, tpm, scenario.limit, scenario.may_reset, scenario.button), given
 
 
 def read_back(folder):
@@ -117,13 +141,13 @@ def read_back(folder):
 def run_scenario(work, scenario, public):
     folder = work.runs / scenario.name
     folder.mkdir(parents=True)
-    record = {"scenario": scenario.name, "ending": "DRIVER", "detail": "", "resets": 0, "seconds": 0.0,
+    record = {"scenario": scenario.name, "ending": "DRIVER", "detail": "", "resets": 0, "seconds": 0.0, "pressed": None,
               "given": {}, "left": {}, "public": public, "console": ""}
     try:
         boot, record["given"] = prepare(work, scenario, folder)
         run = machine.start(boot, folder)
         record.update(ending=run.ending.name, detail=run.detail, resets=run.resets, seconds=round(run.seconds, 1),
-                      console=run.console.decode("utf-8", errors="replace"))
+                      pressed=run.pressed, console=run.console.decode("utf-8", errors="replace"))
         record["left"] = read_back(folder)
         if run.ending is machine.Ending.POWER_OFF:
             (folder / "ended-with-power-off").touch()
@@ -135,6 +159,7 @@ def run_scenario(work, scenario, public):
         if not any(other.after == scenario.name for other in SCENARIOS):
             (folder / big).unlink(missing_ok=True)
     say(f"  {scenario.name}: {machine.Ending[record['ending']].value} after {record['seconds']:.0f} s"
+        + (f", the power button pressed at {record['pressed']:.0f} s" if record["pressed"] is not None else "")
         + (f" ({record['detail']})" if record["ending"] != "POWER_OFF" else ""))
     return record
 
@@ -176,12 +201,21 @@ def show(record):
         say(f"      left in the key store: {' '.join(sorted(variable['name'] for variable in left.get('store', [])))}")
 
 
+def on_the_core_image(check):
+    """True when the check reads the core image and no stand-in: every scenario in its roles is
+    given a disk of the core image."""
+    disks = {scenario.name: scenario.disk for scenario in SCENARIOS}
+    return all(disks.get(name, "").startswith("core:") for _, name in check.uses)
+
+
 def shows(outcomes, kvm):
     """What a run shows and on what, said at the end of every run, whatever its result."""
     lines = ["what this run shows, and on what:"]
     for criterion in sorted({outcome.check.criterion for outcome in outcomes}):
         mine = [outcome for outcome in outcomes if outcome.check.criterion == criterion]
-        lines.append(f"  exit criterion {criterion}: {sum(outcome.ok for outcome in mine)} of {len(mine)} checks hold, on stand-in images "
+        core = sum(on_the_core_image(outcome.check) for outcome in mine)
+        on = "on stand-in images" if not core else f"{core} of them on the core image and the others on stand-in images,"
+        lines.append(f"  exit criterion {criterion}: {sum(outcome.ok for outcome in mine)} of {len(mine)} checks hold, {on} "
                      f"signed with a throwaway key, in a virtual machine {'with hardware virtualisation' if kvm else 'that is emulated'}")
     lines.append("  This is preparation. An exit criterion is met only by a recorded run on the bench (ADR-066).")
     return lines

@@ -68,7 +68,7 @@ Every node runs the same read-only A/B core image (in a real-time or generic ker
 | Value identity with recorded conflicts; two of three plant nodes for a confirmed commit; the scope of the zero-loss claim | [ADR-055](adr/ADR-055-value-identity-and-conflicts.md), [ADR-056](adr/ADR-056-confirmed-commit-durability-level.md), [ADR-059](adr/ADR-059-scope-of-the-zero-loss-claim.md) |
 | temperOS's own Secure Boot keys; Ubuntu now, Debian as the fallback | [ADR-053](adr/ADR-053-secure-boot-own-keys.md), [ADR-052](adr/ADR-052-ubuntu-now-debian-fallback.md) |
 
-The full set of 68 decisions is indexed in [adr/README.md](adr/README.md).
+The full set of 69 decisions is indexed in [adr/README.md](adr/README.md).
 
 ## What happens next
 
@@ -101,3 +101,4 @@ The full register is in [91-risks-and-actions.md](91-risks-and-actions.md).
 
 - 2026-12-14: the second tier is the area server, and the line store is the area store; the "line or cell server" wording is replaced ([ADR-067](adr/ADR-067-area-server-replaces-line-or-cell-server.md)). No requirement changes.
 - 2026-12-16: the questions to Canonical are not sent, and Part A is done ([ADR-068](adr/ADR-068-questions-to-canonical-not-sent.md)). Part B is the current work.
+- 2026-12-17: CI may build the core image, and keeps nothing of it. A build that is made and deleted on a throwaway runner is handed to nobody ([ADR-069](adr/ADR-069-ci-builds-the-core-image-and-keeps-nothing.md)). No requirement changes.

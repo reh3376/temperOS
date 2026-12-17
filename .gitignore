@@ -32,6 +32,13 @@ mkosi.builddir/
 mkosi.tools/
 *.raw
 *.efi
+# What a build in place leaves in the core image's definition, and a developer's own mkosi
+# settings. The test machine is not given either (os/core/.dockerignore).
+/os/core/out/
+/os/core/pkgcache/
+/os/core/cache/
+mkosi.local/
+mkosi.local.conf
 
 # What a virtual machine leaves: firmware variable stores and software TPM state. A run of
 # tests/machine keeps its work in a Docker volume, and these are for whatever escapes one.

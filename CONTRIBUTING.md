@@ -33,13 +33,13 @@ cargo clippy --all-targets --locked -- -D warnings
 cargo test --locked
 ```
 
-CI also runs the test machine, which boots stand-in images in a virtual machine and needs Docker ([tests/machine](tests/machine/README.md)). Run it only on code you would run as root on your machine:
+CI also runs the test machine, which builds the core image and stand-in images, boots them in a virtual machine and needs Docker ([tests/machine](tests/machine/README.md)). Run it only on code you would run as root on your machine:
 
 ```sh
 tests/machine/run
 ```
 
-A change to the reader, to what it reads, to what it is built from or to the Forge pin also means reading its [threat model](agents/c14n/THREAT-MODEL.md) again, by the [template](docs/security/threat-model-template.md)'s rules. The same holds for the test machine, its pins and its CI job, and [its threat model](tests/machine/THREAT-MODEL.md). A change to the CI workflow means reading both.
+A change to the reader, to what it reads, to what it is built from or to the Forge pin also means reading its [threat model](agents/c14n/THREAT-MODEL.md) again, by the [template](docs/security/threat-model-template.md)'s rules. The same holds for the test machine, its pins, its CI job and the core image's definition in [os/core](os/core/README.md), and [its threat model](tests/machine/THREAT-MODEL.md). A change to the CI workflow means reading both.
 
 ## Conduct
 

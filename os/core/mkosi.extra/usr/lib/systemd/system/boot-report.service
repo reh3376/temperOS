@@ -1,0 +1,13 @@
+[Unit]
+Description=Report what this boot sees
+After=multi-user.target
+
+[Service]
+Type=oneshot
+RemainAfterExit=yes
+ExecStart=/usr/lib/boot-report/report boot
+ExecStop=/usr/lib/boot-report/report end
+StandardOutput=journal+console
+
+[Install]
+WantedBy=graphical.target

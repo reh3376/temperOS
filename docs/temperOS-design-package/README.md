@@ -2,7 +2,7 @@
 
 temperOS is a Linux distribution for manufacturing, built on Ubuntu 26.04 LTS around the Forge framework. It puts the collection, governance, storage, curation and service of reliable, temporally correct data at the user's fingertips, on every tier of a plant, and lets new technology in without disturbing the base system.
 
-This package is the design baseline (version 0.3, 2026-12-13). It records 68 decisions, the specifications that follow from them, a phased roadmap and a risk register.
+This package is the design baseline (version 0.3, 2026-12-13). It records 69 decisions, the specifications that follow from them, a phased roadmap and a risk register.
 
 - Version 0.1 holds the 47 decisions of the design interview. It is frozen at commit `822eaf4`.
 - Version 0.2 adds 18 decisions that followed a plan review of the same day. It corrects the specifications, the roadmap and the risk register ([ADR-064](adr/ADR-064-baseline-versions-merges-and-rules.md)).

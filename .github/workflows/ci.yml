@@ -51,6 +51,21 @@ jobs:
       - name: Test
         run: cargo test --locked
 
+  # The art index (images/temper_images.md, "The index of the pieces"). Every filed image matches
+  # its approved record and belongs to one piece of the list, and images/index.json is the file
+  # the script writes. The script uses the standard library only, so nothing is installed.
+  art:
+    name: art
+    if: github.event_name == 'push' || github.event.pull_request.head.repo.full_name != github.repository
+    timeout-minutes: 5
+    runs-on: ubuntu-24.04
+    steps:
+      - uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7.0.1
+        with:
+          persist-credentials: false
+      - name: Hold the art index to its laws
+        run: python3 -I images/tools/tests/test_index.py
+
   # The test machine (ADR-066). Stand-in images, signed with keys made for the run and deleted in
   # it, are booted in a virtual machine with Secure Boot firmware and a software TPM, and a judge
   # outside the machine reads what they did. A pass here is preparation: the bench decides.

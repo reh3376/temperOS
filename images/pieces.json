@@ -1,0 +1,875 @@
+{
+  "schema": 1,
+  "about": "Kept by hand: one entry for each piece of approved art, with no personal name and without the distribution's name, so the list survives a rename. A piece is every file in the folder dir whose name is stem, or stem followed by a theme (dark, light), a shape, a size or a word such as still. Dark is made for a dark screen and light for a light one. Sizes, formats and where a file is in use are not typed here: the index reads them from the files. After a change here, run images/tools/build_index.py write. How it is kept is in images/temper_images.md, under 'The index of the pieces'.",
+  "types": {
+    "mark": "The distribution's symbol. It carries no letters.",
+    "wordmark": "The name, in drawn lettering.",
+    "lockup": "The mark and the wordmark set together.",
+    "palette": "The colour set, as data.",
+    "notes": "A written note that belongs to the art.",
+    "boot-splash": "The first picture after power-on.",
+    "boot-progress": "The picture shown while the system starts.",
+    "installer-art": "A banner and slides for an installer.",
+    "login-background": "The background of the login and lock screens.",
+    "wallpaper": "A desktop background for an engineering station.",
+    "progress-bar": "An animated bar for boot, loading and saving.",
+    "kiosk-screen": "A full screen for the operator kiosk when it shows no process screen.",
+    "screen-saver": "A calm picture for an idle engineering station.",
+    "state-glyph": "A small one-colour sign of a platform state or of a level of the plant hierarchy.",
+    "distributor-logo": "The icon that os-release names.",
+    "tier-icon": "The icon of one kind of node.",
+    "agent-icon": "The icon of one core agent.",
+    "app-icon": "The icon of a program.",
+    "favicon": "The icon a browser shows for a page.",
+    "touch-icon": "The icon a phone or tablet shows for a saved page.",
+    "social-card": "The picture a link shows when it is shared.",
+    "banner": "The picture a code host shows for the repository."
+  },
+  "pieces": [
+    {
+      "dir": "boot",
+      "stem": "boot-progress-1",
+      "name": "Boot progress 1, stepped traces",
+      "type": "boot-progress",
+      "description": "The mark with two stepped traces below it that rise from left to right. The ink trace runs ahead, the accent trace follows, and the part not yet reached is dim.",
+      "use": "Shown while the system starts, after the splash. First needed in Phase 0, Part B.",
+      "set": "boot-progress",
+      "note": "One of four options. The owner approved all four on 2026-12-14 and chose none over the others. The loop is an animated SVG of under six seconds. The stills show 60 percent, for a boot stack that cannot play an animated file."
+    },
+    {
+      "dir": "boot",
+      "stem": "boot-progress-2",
+      "name": "Boot progress 2, two rails",
+      "type": "boot-progress",
+      "description": "The mark with two thin straight rails below it. The lower rail is offset and lags the upper one.",
+      "use": "Shown while the system starts, after the splash. First needed in Phase 0, Part B.",
+      "set": "boot-progress",
+      "note": "One of four options. The owner approved all four on 2026-12-14 and chose none over the others. The loop is an animated SVG of under six seconds. The stills show 60 percent, for a boot stack that cannot play an animated file."
+    },
+    {
+      "dir": "boot",
+      "stem": "boot-progress-3",
+      "name": "Boot progress 3, the mark fills",
+      "type": "boot-progress",
+      "description": "The mark alone. Its lower stroke, the accent one, fills along its own stepped path.",
+      "use": "Shown while the system starts, after the splash. First needed in Phase 0, Part B.",
+      "set": "boot-progress",
+      "note": "One of four options. The owner approved all four on 2026-12-14 and chose none over the others. The loop is an animated SVG of under six seconds. The stills show 60 percent, for a boot stack that cannot play an animated file."
+    },
+    {
+      "dir": "boot",
+      "stem": "boot-progress-4",
+      "name": "Boot progress 4, one rail",
+      "type": "boot-progress",
+      "description": "The mark with one hairline rail below it.",
+      "use": "Shown while the system starts, after the splash. First needed in Phase 0, Part B.",
+      "set": "boot-progress",
+      "note": "One of four options. The owner approved all four on 2026-12-14 and chose none over the others. The loop is an animated SVG of under six seconds. The stills show 60 percent, for a boot stack that cannot play an animated file."
+    },
+    {
+      "dir": "boot",
+      "stem": "boot-splash",
+      "name": "Boot splash",
+      "type": "boot-splash",
+      "description": "The mark centred on a flat dark field, light on dark. There is one version and no light one.",
+      "use": "The first picture after power-on, before boot progress. First needed in Phase 0, Part B, as a placeholder for the boot proofs.",
+      "note": "The format the boot stack needs is exported when the core image decides the stack."
+    },
+    {
+      "dir": "boot",
+      "stem": "installer-1",
+      "name": "Installer art 1, staircase of stages",
+      "type": "installer-art",
+      "description": "The two stepped traces of the mark run on as a staircase with a node at each stage. Done ends in a ringed check mark. Error breaks the staircase under a warning triangle and leaves the rest dashed.",
+      "use": "The banner and slides of an installer, if install media exists. That is not decided: it belongs to the core image step.",
+      "set": "installer-art",
+      "note": "One of four options. The owner approved all four on 2026-12-14 and chose none over the others. Each has a wide banner and four slides with no words: welcome, installing, done and error."
+    },
+    {
+      "dir": "boot",
+      "stem": "installer-2",
+      "name": "Installer art 2, long traces",
+      "type": "installer-art",
+      "description": "The two traces of the mark continue as one long rising staircase. Error cuts it with a slash and leaves the rest dotted.",
+      "use": "The banner and slides of an installer, if install media exists. That is not decided: it belongs to the core image step.",
+      "set": "installer-art",
+      "note": "One of four options. The owner approved all four on 2026-12-14 and chose none over the others. Each has a wide banner and four slides with no words: welcome, installing, done and error."
+    },
+    {
+      "dir": "boot",
+      "stem": "installer-3",
+      "name": "Installer art 3, strata",
+      "type": "installer-art",
+      "description": "A core slab with role layers stacked on it, under a small mark. Done tops the stack with an accent layer. Error shows one layer tilted and hatched.",
+      "use": "The banner and slides of an installer, if install media exists. That is not decided: it belongs to the core image step.",
+      "set": "installer-art",
+      "note": "One of four options. The owner approved all four on 2026-12-14 and chose none over the others. Each has a wide banner and four slides with no words: welcome, installing, done and error."
+    },
+    {
+      "dir": "boot",
+      "stem": "installer-4",
+      "name": "Installer art 4, horizon",
+      "type": "installer-art",
+      "description": "The mark on a hairline horizon, with progress as an accent line toward a ring at the right. Done puts a check mark in the ring. Error is a snapped line under an outlined triangle.",
+      "use": "The banner and slides of an installer, if install media exists. That is not decided: it belongs to the core image step.",
+      "set": "installer-art",
+      "note": "One of four options. The owner approved all four on 2026-12-14 and chose none over the others. Each has a wide banner and four slides with no words: welcome, installing, done and error."
+    },
+    {
+      "dir": "brand",
+      "stem": "lockup-horizontal",
+      "name": "Lockup, horizontal",
+      "type": "lockup",
+      "description": "The mark on its tile with the wordmark to its right. The one-colour version has the mark without its tile.",
+      "use": "A header or an About screen that has more width than height."
+    },
+    {
+      "dir": "brand",
+      "stem": "lockup-stacked",
+      "name": "Lockup, stacked",
+      "type": "lockup",
+      "description": "The mark on its tile with the wordmark below it. The one-colour version has the mark without its tile.",
+      "use": "A space that is about square, such as a login panel or a title page."
+    },
+    {
+      "dir": "brand",
+      "stem": "palette",
+      "name": "Colour set",
+      "type": "palette",
+      "description": "The brand colours for dark and for light, the tempering gradient, and the contrast of each pair, as data.",
+      "use": "The source of every colour the image sets: the boot background, a terminal theme, desktop accents. Brand colours are for chrome and artwork, never for an alarm or a state.",
+      "note": "The file names one known contrast gap."
+    },
+    {
+      "dir": "brand",
+      "stem": "type-notes",
+      "name": "Lettering notes",
+      "type": "notes",
+      "description": "How the wordmark's lettering is drawn and spaced, and that no font is used or shipped.",
+      "use": "Read before the name is set anywhere new. There is no brand text face yet: the distribution's own font is a separate decision."
+    },
+    {
+      "dir": "brand",
+      "stem": "wordmark",
+      "name": "Wordmark",
+      "type": "wordmark",
+      "description": "The distribution's name in drawn monoline lettering with round caps, on a transparent background. Dark has light letters, light has dark letters, and the one-colour version is black.",
+      "use": "Wherever the name is shown as a picture. The files are strokes and not text, so no font is needed to show them.",
+      "note": "The name waits for trademark clearance. The lettering holds only the letters of this name, so another name needs its letters drawn first."
+    },
+    {
+      "dir": "brand/mark",
+      "stem": "mark",
+      "name": "The mark",
+      "type": "mark",
+      "description": "Two stepped strokes, one above the other and offset: the upper in the ink colour, the lower in the accent colour. Dark and light sit on a rounded tile. The one-colour version is black strokes with no tile.",
+      "use": "The symbol wherever the distribution shows itself. It carries no letters, so it survives a rename.",
+      "note": "Drawn on a 64-unit grid. The symbolic SVG is the one-colour version."
+    },
+    {
+      "dir": "desktop/login",
+      "stem": "login",
+      "name": "Login and lock background",
+      "type": "login-background",
+      "description": "A soft radial field with a small mark centred above the middle, made to survive the desktop's blur.",
+      "use": "The background of the login and lock screens of an engineering station. First needed in Phase 4."
+    },
+    {
+      "dir": "desktop/progress",
+      "stem": "progress-standard",
+      "name": "Progress bar, standard",
+      "type": "progress-bar",
+      "description": "Two plain bars on a rounded panel: the upper fills once for the whole job, the lower fills once for each file.",
+      "use": "A progress bar for boot, loading and saving on a station's desktop.",
+      "set": "progress-bar",
+      "note": "One of four designs. The owner approved all four. Each is an animated SVG with no still."
+    },
+    {
+      "dir": "desktop/progress",
+      "stem": "progress-strata",
+      "name": "Progress bar, strata",
+      "type": "progress-bar",
+      "description": "Six bars stacked on a rounded panel. Counting from the bottom, bar n fills in 2 to the n seconds, and all restart when the top bar is full.",
+      "use": "A progress bar for boot, loading and saving on a station's desktop.",
+      "set": "progress-bar",
+      "note": "One of four designs. The owner approved all four. Each is an animated SVG with no still."
+    },
+    {
+      "dir": "desktop/progress",
+      "stem": "progress-tempering",
+      "name": "Progress bar, tempering",
+      "type": "progress-bar",
+      "description": "Two thin bars on a rounded panel, filled with the tempering gradient: the upper for the whole job, the lower for each file.",
+      "use": "A progress bar for boot, loading and saving on a station's desktop.",
+      "set": "progress-bar",
+      "note": "One of four designs. The owner approved all four. Each is an animated SVG with no still."
+    },
+    {
+      "dir": "desktop/progress",
+      "stem": "progress-traces",
+      "name": "Progress bar, traces",
+      "type": "progress-bar",
+      "description": "Stepped traces on a rounded panel that fill from left to right.",
+      "use": "A progress bar for boot, loading and saving on a station's desktop.",
+      "set": "progress-bar",
+      "note": "One of four designs. The owner approved all four. Each is an animated SVG with no still."
+    },
+    {
+      "dir": "desktop/wallpapers",
+      "stem": "wallpaper-blocks",
+      "name": "Wallpaper, blocks",
+      "type": "wallpaper",
+      "description": "A plant in flat blocks: a saw-tooth roof, stacks, a tank, a blue silo and a cooling tower above a road.",
+      "use": "A desktop background of an engineering station, offered as a choice. First needed in Phase 4. Not for an operator kiosk.",
+      "set": "wallpaper"
+    },
+    {
+      "dir": "desktop/wallpapers",
+      "stem": "wallpaper-pid",
+      "name": "Wallpaper, piping and instrument sheet",
+      "type": "wallpaper",
+      "description": "Four panels of piping and instrument drawings: tanks, pumps, a heat exchanger and a filling line.",
+      "use": "A desktop background of an engineering station, offered as a choice. First needed in Phase 4. Not for an operator kiosk.",
+      "set": "wallpaper"
+    },
+    {
+      "dir": "desktop/wallpapers",
+      "stem": "wallpaper-piperun",
+      "name": "Wallpaper, pipe run",
+      "type": "wallpaper",
+      "description": "Parallel pipes that snake across the screen in long runs.",
+      "use": "A desktop background of an engineering station, offered as a choice. First needed in Phase 4. Not for an operator kiosk.",
+      "set": "wallpaper"
+    },
+    {
+      "dir": "desktop/wallpapers",
+      "stem": "wallpaper-skyline",
+      "name": "Wallpaper, skyline",
+      "type": "wallpaper",
+      "description": "The silhouette of a process plant: columns, stacks and spheres.",
+      "use": "A desktop background of an engineering station, offered as a choice. First needed in Phase 4. Not for an operator kiosk.",
+      "set": "wallpaper"
+    },
+    {
+      "dir": "desktop/wallpapers",
+      "stem": "wallpaper-steel",
+      "name": "Wallpaper, steel",
+      "type": "wallpaper",
+      "description": "Brushed steel with one thin accent line across it.",
+      "use": "A desktop background of an engineering station, offered as a choice. First needed in Phase 4. Not for an operator kiosk.",
+      "set": "wallpaper"
+    },
+    {
+      "dir": "desktop/wallpapers",
+      "stem": "wallpaper-strata",
+      "name": "Wallpaper, strata",
+      "type": "wallpaper",
+      "description": "Flat horizontal layers that change tone toward the bottom, with one thin accent line.",
+      "use": "A desktop background of an engineering station, offered as a choice. First needed in Phase 4. Not for an operator kiosk.",
+      "set": "wallpaper"
+    },
+    {
+      "dir": "desktop/wallpapers",
+      "stem": "wallpaper-tanks",
+      "name": "Wallpaper, tanks",
+      "type": "wallpaper",
+      "description": "A row of cylindrical tanks, each with its level shown in blue.",
+      "use": "A desktop background of an engineering station, offered as a choice. First needed in Phase 4. Not for an operator kiosk.",
+      "set": "wallpaper"
+    },
+    {
+      "dir": "desktop/wallpapers",
+      "stem": "wallpaper-timeline",
+      "name": "Wallpaper, batch timeline",
+      "type": "wallpaper",
+      "description": "A batch trend: a ramp and soak profile with the trace that follows it, and four time markers.",
+      "use": "A desktop background of an engineering station, offered as a choice. First needed in Phase 4. Not for an operator kiosk.",
+      "set": "wallpaper"
+    },
+    {
+      "dir": "icons/agents",
+      "stem": "agent-data-plane",
+      "name": "Agent icon, data plane",
+      "type": "agent-icon",
+      "description": "Three stacked layers, the lowest in the accent colour.",
+      "use": "Wherever a station names this core agent. First needed with the first station that shows it.",
+      "note": "An outline icon with one accent detail, drawn on a 24-unit grid."
+    },
+    {
+      "dir": "icons/agents",
+      "stem": "agent-governance",
+      "name": "Agent icon, governance",
+      "type": "agent-icon",
+      "description": "A document with a ringed check mark.",
+      "use": "Wherever a station names this core agent. First needed with the first station that shows it.",
+      "note": "An outline icon with one accent detail, drawn on a 24-unit grid."
+    },
+    {
+      "dir": "icons/agents",
+      "stem": "agent-identity",
+      "name": "Agent icon, identity",
+      "type": "agent-icon",
+      "description": "A key whose bow holds the letters id.",
+      "use": "Wherever a station names this core agent. First needed with the first station that shows it.",
+      "note": "An outline icon with one accent detail, drawn on a 24-unit grid."
+    },
+    {
+      "dir": "icons/agents",
+      "stem": "agent-time-authority",
+      "name": "Agent icon, time authority",
+      "type": "agent-icon",
+      "description": "A clock face with its hands in the accent colour.",
+      "use": "Wherever a station names this core agent. First needed with the first station that shows it.",
+      "note": "An outline icon with one accent detail, drawn on a 24-unit grid."
+    },
+    {
+      "dir": "icons/apps/forge",
+      "stem": "appicon-forge",
+      "name": "Program icon, Forge",
+      "type": "app-icon",
+      "description": "An anvil in a fine outline, with the trace of a process variable that settles onto the anvil's mid-line after a disturbance.",
+      "use": "The icon of the Forge program on a station's desktop.",
+      "note": "The distribution's own drawing for the Forge program, not Forge's mark."
+    },
+    {
+      "dir": "icons/apps/generic",
+      "stem": "appicon-generic-calendar",
+      "name": "Program icon, calendar",
+      "type": "app-icon",
+      "description": "A calendar page with three dots.",
+      "use": "A small program that has no icon of its own.",
+      "set": "generic-app-icon",
+      "note": "There is no symbolic version."
+    },
+    {
+      "dir": "icons/apps/generic",
+      "stem": "appicon-generic-chart",
+      "name": "Program icon, chart",
+      "type": "app-icon",
+      "description": "Two axes with a rising line.",
+      "use": "A small program that has no icon of its own.",
+      "set": "generic-app-icon",
+      "note": "There is no symbolic version."
+    },
+    {
+      "dir": "icons/apps/generic",
+      "stem": "appicon-generic-database",
+      "name": "Program icon, database",
+      "type": "app-icon",
+      "description": "A cylinder with an accent band.",
+      "use": "A small program that has no icon of its own.",
+      "set": "generic-app-icon",
+      "note": "There is no symbolic version."
+    },
+    {
+      "dir": "icons/apps/generic",
+      "stem": "appicon-generic-document",
+      "name": "Program icon, document",
+      "type": "app-icon",
+      "description": "A page with a folded corner and two lines.",
+      "use": "A small program that has no icon of its own.",
+      "set": "generic-app-icon",
+      "note": "There is no symbolic version."
+    },
+    {
+      "dir": "icons/apps/generic",
+      "stem": "appicon-generic-folder",
+      "name": "Program icon, folder",
+      "type": "app-icon",
+      "description": "A folder with an accent line across it.",
+      "use": "A small program that has no icon of its own.",
+      "set": "generic-app-icon",
+      "note": "There is no symbolic version."
+    },
+    {
+      "dir": "icons/apps/generic",
+      "stem": "appicon-generic-form",
+      "name": "Program icon, form",
+      "type": "app-icon",
+      "description": "A clipboard with a check mark.",
+      "use": "A small program that has no icon of its own.",
+      "set": "generic-app-icon",
+      "note": "There is no symbolic version."
+    },
+    {
+      "dir": "icons/apps/generic",
+      "stem": "appicon-generic-network",
+      "name": "Program icon, network",
+      "type": "app-icon",
+      "description": "Three nodes joined in a triangle.",
+      "use": "A small program that has no icon of its own.",
+      "set": "generic-app-icon",
+      "note": "There is no symbolic version."
+    },
+    {
+      "dir": "icons/apps/generic",
+      "stem": "appicon-generic-notebook",
+      "name": "Program icon, notebook",
+      "type": "app-icon",
+      "description": "A bound notebook with two lines.",
+      "use": "A small program that has no icon of its own.",
+      "set": "generic-app-icon",
+      "note": "There is no symbolic version."
+    },
+    {
+      "dir": "icons/apps/generic",
+      "stem": "appicon-generic-package",
+      "name": "Program icon, package",
+      "type": "app-icon",
+      "description": "A box with a strip of tape in the accent colour.",
+      "use": "A small program that has no icon of its own.",
+      "set": "generic-app-icon",
+      "note": "There is no symbolic version."
+    },
+    {
+      "dir": "icons/apps/generic",
+      "stem": "appicon-generic-settings",
+      "name": "Program icon, settings",
+      "type": "app-icon",
+      "description": "A ring with eight rays.",
+      "use": "A small program that has no icon of its own.",
+      "set": "generic-app-icon",
+      "note": "There is no symbolic version."
+    },
+    {
+      "dir": "icons/apps/generic",
+      "stem": "appicon-generic-terminal",
+      "name": "Program icon, terminal",
+      "type": "app-icon",
+      "description": "A window with a prompt and a cursor.",
+      "use": "A small program that has no icon of its own.",
+      "set": "generic-app-icon",
+      "note": "There is no symbolic version."
+    },
+    {
+      "dir": "icons/apps/generic",
+      "stem": "appicon-generic-tool",
+      "name": "Program icon, tool",
+      "type": "app-icon",
+      "description": "A hand tool with two handles that holds a round fitting.",
+      "use": "A small program that has no icon of its own.",
+      "set": "generic-app-icon",
+      "note": "There is no symbolic version."
+    },
+    {
+      "dir": "icons/distributor",
+      "stem": "distributor-logo",
+      "name": "Distributor logo",
+      "type": "distributor-logo",
+      "description": "The mark on its rounded tile, dark and light, with a symbolic version that has no tile.",
+      "use": "The logo that os-release names, shown on About screens.",
+      "note": "The same drawing as the mark, filed again under the name that os-release uses."
+    },
+    {
+      "dir": "icons/state",
+      "stem": "gov-break-glass",
+      "name": "State glyph, break-glass active",
+      "type": "state-glyph",
+      "description": "A shield with a crack through it.",
+      "use": "A status area or a health screen that shows this state. First needed in Phase 2, with the operator kiosk.",
+      "note": "One colour: the state is shown by shape, never by colour. Drawn on a 24-unit grid."
+    },
+    {
+      "dir": "icons/state",
+      "stem": "gov-conformant",
+      "name": "State glyph, conformant",
+      "type": "state-glyph",
+      "description": "A shield with a check mark.",
+      "use": "A status area or a health screen that shows this state. First needed in Phase 2, with the operator kiosk.",
+      "note": "One colour: the state is shown by shape, never by colour. Drawn on a 24-unit grid."
+    },
+    {
+      "dir": "icons/state",
+      "stem": "gov-refused",
+      "name": "State glyph, refused",
+      "type": "state-glyph",
+      "description": "A shield with a cross.",
+      "use": "A status area or a health screen that shows this state. First needed in Phase 2, with the operator kiosk.",
+      "note": "One colour: the state is shown by shape, never by colour. Drawn on a 24-unit grid."
+    },
+    {
+      "dir": "icons/state",
+      "stem": "id-enrolled",
+      "name": "State glyph, enrolled",
+      "type": "state-glyph",
+      "description": "A badge with a filled disc and two lines.",
+      "use": "A status area or a health screen that shows this state. First needed in Phase 2, with the operator kiosk.",
+      "note": "One colour: the state is shown by shape, never by colour. Drawn on a 24-unit grid."
+    },
+    {
+      "dir": "icons/state",
+      "stem": "id-not-enrolled",
+      "name": "State glyph, not enrolled",
+      "type": "state-glyph",
+      "description": "A badge in a dashed outline with an empty ring.",
+      "use": "A status area or a health screen that shows this state. First needed in Phase 2, with the operator kiosk.",
+      "note": "One colour: the state is shown by shape, never by colour. Drawn on a 24-unit grid."
+    },
+    {
+      "dir": "icons/state",
+      "stem": "isa-area",
+      "name": "Hierarchy glyph, area",
+      "type": "state-glyph",
+      "description": "One tree stands for the four upper levels: a triangle for the enterprise, two circles for sites, three squares for areas and a bar for the line. The squares are filled.",
+      "use": "A screen that says at which level of the plant hierarchy (ISA-95) a node or a value sits.",
+      "note": "One colour: the state is shown by shape, never by colour. Drawn on a 24-unit grid."
+    },
+    {
+      "dir": "icons/state",
+      "stem": "isa-area-top",
+      "name": "Hierarchy glyph, area, top level",
+      "type": "state-glyph",
+      "description": "One tree stands for the four upper levels: a triangle for the enterprise, two circles for sites, three squares for areas and a bar for the line. The squares are filled. A small star in the corner marks this as the top level.",
+      "use": "A screen that says at which level of the plant hierarchy (ISA-95) a node or a value sits.",
+      "note": "One colour: the state is shown by shape, never by colour. Drawn on a 24-unit grid."
+    },
+    {
+      "dir": "icons/state",
+      "stem": "isa-cell",
+      "name": "Hierarchy glyph, cell or equipment group",
+      "type": "state-glyph",
+      "description": "A rounded square that holds four cells, two of them filled.",
+      "use": "A screen that says at which level of the plant hierarchy (ISA-95) a node or a value sits.",
+      "note": "One colour: the state is shown by shape, never by colour. Drawn on a 24-unit grid."
+    },
+    {
+      "dir": "icons/state",
+      "stem": "isa-device",
+      "name": "Hierarchy glyph, instrument or device",
+      "type": "state-glyph",
+      "description": "A round gauge on a stand.",
+      "use": "A screen that says at which level of the plant hierarchy (ISA-95) a node or a value sits.",
+      "note": "One colour: the state is shown by shape, never by colour. Drawn on a 24-unit grid."
+    },
+    {
+      "dir": "icons/state",
+      "stem": "isa-enterprise",
+      "name": "Hierarchy glyph, enterprise",
+      "type": "state-glyph",
+      "description": "One tree stands for the four upper levels: a triangle for the enterprise, two circles for sites, three squares for areas and a bar for the line. The triangle is filled.",
+      "use": "A screen that says at which level of the plant hierarchy (ISA-95) a node or a value sits.",
+      "note": "One colour: the state is shown by shape, never by colour. Drawn on a 24-unit grid."
+    },
+    {
+      "dir": "icons/state",
+      "stem": "isa-enterprise-top",
+      "name": "Hierarchy glyph, enterprise, top level",
+      "type": "state-glyph",
+      "description": "One tree stands for the four upper levels: a triangle for the enterprise, two circles for sites, three squares for areas and a bar for the line. The triangle is filled. A small star in the corner marks this as the top level.",
+      "use": "A screen that says at which level of the plant hierarchy (ISA-95) a node or a value sits.",
+      "note": "One colour: the state is shown by shape, never by colour. Drawn on a 24-unit grid."
+    },
+    {
+      "dir": "icons/state",
+      "stem": "isa-line",
+      "name": "Hierarchy glyph, line or process",
+      "type": "state-glyph",
+      "description": "One tree stands for the four upper levels: a triangle for the enterprise, two circles for sites, three squares for areas and a bar for the line. The bar is filled.",
+      "use": "A screen that says at which level of the plant hierarchy (ISA-95) a node or a value sits.",
+      "note": "One colour: the state is shown by shape, never by colour. Drawn on a 24-unit grid."
+    },
+    {
+      "dir": "icons/state",
+      "stem": "isa-line-top",
+      "name": "Hierarchy glyph, line or process, top level",
+      "type": "state-glyph",
+      "description": "One tree stands for the four upper levels: a triangle for the enterprise, two circles for sites, three squares for areas and a bar for the line. The bar is filled. A small star in the corner marks this as the top level.",
+      "use": "A screen that says at which level of the plant hierarchy (ISA-95) a node or a value sits.",
+      "note": "One colour: the state is shown by shape, never by colour. Drawn on a 24-unit grid."
+    },
+    {
+      "dir": "icons/state",
+      "stem": "isa-site",
+      "name": "Hierarchy glyph, site",
+      "type": "state-glyph",
+      "description": "One tree stands for the four upper levels: a triangle for the enterprise, two circles for sites, three squares for areas and a bar for the line. The circles are filled.",
+      "use": "A screen that says at which level of the plant hierarchy (ISA-95) a node or a value sits.",
+      "note": "One colour: the state is shown by shape, never by colour. Drawn on a 24-unit grid."
+    },
+    {
+      "dir": "icons/state",
+      "stem": "isa-site-top",
+      "name": "Hierarchy glyph, site, top level",
+      "type": "state-glyph",
+      "description": "One tree stands for the four upper levels: a triangle for the enterprise, two circles for sites, three squares for areas and a bar for the line. The circles are filled. A small star in the corner marks this as the top level.",
+      "use": "A screen that says at which level of the plant hierarchy (ISA-95) a node or a value sits.",
+      "note": "One colour: the state is shown by shape, never by colour. Drawn on a 24-unit grid."
+    },
+    {
+      "dir": "icons/state",
+      "stem": "link-buffering",
+      "name": "State glyph, link buffering",
+      "type": "state-glyph",
+      "description": "Two discs joined by a broken bar.",
+      "use": "A status area or a health screen that shows this state. First needed in Phase 2, with the operator kiosk.",
+      "note": "One colour: the state is shown by shape, never by colour. Drawn on a 24-unit grid. The link group needs 24 pixels or more."
+    },
+    {
+      "dir": "icons/state",
+      "stem": "link-connected",
+      "name": "State glyph, link connected",
+      "type": "state-glyph",
+      "description": "Two discs joined by a solid bar.",
+      "use": "A status area or a health screen that shows this state. First needed in Phase 2, with the operator kiosk.",
+      "note": "One colour: the state is shown by shape, never by colour. Drawn on a 24-unit grid. The link group needs 24 pixels or more."
+    },
+    {
+      "dir": "icons/state",
+      "stem": "link-cut-off",
+      "name": "State glyph, link cut off",
+      "type": "state-glyph",
+      "description": "Two discs with a slash through the gap between them.",
+      "use": "A status area or a health screen that shows this state. First needed in Phase 2, with the operator kiosk.",
+      "note": "One colour: the state is shown by shape, never by colour. Drawn on a 24-unit grid. The link group needs 24 pixels or more."
+    },
+    {
+      "dir": "icons/state",
+      "stem": "time-holdover",
+      "name": "State glyph, time in holdover",
+      "type": "state-glyph",
+      "description": "The letter t in a dashed ring.",
+      "use": "A status area or a health screen that shows this state. First needed in Phase 2, with the operator kiosk.",
+      "note": "One colour: the state is shown by shape, never by colour. Drawn on a 24-unit grid."
+    },
+    {
+      "dir": "icons/state",
+      "stem": "time-locked",
+      "name": "State glyph, time locked",
+      "type": "state-glyph",
+      "description": "The letter t in a solid ring.",
+      "use": "A status area or a health screen that shows this state. First needed in Phase 2, with the operator kiosk.",
+      "note": "One colour: the state is shown by shape, never by colour. Drawn on a 24-unit grid."
+    },
+    {
+      "dir": "icons/state",
+      "stem": "time-lost",
+      "name": "State glyph, time lost",
+      "type": "state-glyph",
+      "description": "The letter t in a ring, struck through.",
+      "use": "A status area or a health screen that shows this state. First needed in Phase 2, with the operator kiosk.",
+      "note": "One colour: the state is shown by shape, never by colour. Drawn on a 24-unit grid."
+    },
+    {
+      "dir": "icons/state",
+      "stem": "upd-pending",
+      "name": "State glyph, update pending",
+      "type": "state-glyph",
+      "description": "Two empty slots with a dot and a downward chevron below them.",
+      "use": "A status area or a health screen that shows this state. First needed in Phase 2, with the operator kiosk.",
+      "note": "One colour: the state is shown by shape, never by colour. Drawn on a 24-unit grid."
+    },
+    {
+      "dir": "icons/state",
+      "stem": "upd-rolled-back",
+      "name": "State glyph, update rolled back",
+      "type": "state-glyph",
+      "description": "Two empty slots with three dots and a chevron to the right below them.",
+      "use": "A status area or a health screen that shows this state. First needed in Phase 2, with the operator kiosk.",
+      "note": "One colour: the state is shown by shape, never by colour. Drawn on a 24-unit grid."
+    },
+    {
+      "dir": "icons/state",
+      "stem": "upd-slot-a",
+      "name": "State glyph, slot A active",
+      "type": "state-glyph",
+      "description": "Two slots side by side, the left one filled.",
+      "use": "A status area or a health screen that shows this state. First needed in Phase 2, with the operator kiosk.",
+      "note": "One colour: the state is shown by shape, never by colour. Drawn on a 24-unit grid."
+    },
+    {
+      "dir": "icons/state",
+      "stem": "upd-slot-b",
+      "name": "State glyph, slot B active",
+      "type": "state-glyph",
+      "description": "Two slots side by side, the right one filled.",
+      "use": "A status area or a health screen that shows this state. First needed in Phase 2, with the operator kiosk.",
+      "note": "One colour: the state is shown by shape, never by colour. Drawn on a 24-unit grid."
+    },
+    {
+      "dir": "icons/tiers",
+      "stem": "tier-area-server",
+      "name": "Tier icon, area server",
+      "type": "tier-icon",
+      "description": "Two stacked server units inside a dashed outline.",
+      "use": "Wherever a station names this kind of node. First needed with the first station that shows it.",
+      "note": "An outline icon with one accent detail, drawn on a 24-unit grid."
+    },
+    {
+      "dir": "icons/tiers",
+      "stem": "tier-edge-gateway",
+      "name": "Tier icon, edge gateway",
+      "type": "tier-icon",
+      "description": "A gateway box with an antenna and a signal arc.",
+      "use": "Wherever a station names this kind of node. First needed with the first station that shows it.",
+      "note": "An outline icon with one accent detail, drawn on a 24-unit grid."
+    },
+    {
+      "dir": "icons/tiers",
+      "stem": "tier-engineering-station",
+      "name": "Tier icon, engineering station",
+      "type": "tier-icon",
+      "description": "A monitor that shows a pair of angle brackets.",
+      "use": "Wherever a station names this kind of node. First needed with the first station that shows it.",
+      "note": "An outline icon with one accent detail, drawn on a 24-unit grid."
+    },
+    {
+      "dir": "icons/tiers",
+      "stem": "tier-enterprise",
+      "name": "Tier icon, enterprise",
+      "type": "tier-icon",
+      "description": "A rounded square that holds the letters tOS.",
+      "use": "Wherever a station names this kind of node. First needed with the first station that shows it.",
+      "note": "An outline icon with one accent detail, drawn on a 24-unit grid."
+    },
+    {
+      "dir": "icons/tiers",
+      "stem": "tier-operator-station",
+      "name": "Tier icon, operator station",
+      "type": "tier-icon",
+      "description": "A monitor that shows one filled panel.",
+      "use": "Wherever a station names this kind of node. First needed with the first station that shows it.",
+      "note": "An outline icon with one accent detail, drawn on a 24-unit grid."
+    },
+    {
+      "dir": "icons/tiers",
+      "stem": "tier-plant-cluster",
+      "name": "Tier icon, plant cluster",
+      "type": "tier-icon",
+      "description": "Four nodes joined to a hub at the centre.",
+      "use": "Wherever a station names this kind of node. First needed with the first station that shows it.",
+      "note": "An outline icon with one accent detail, drawn on a 24-unit grid."
+    },
+    {
+      "dir": "kiosk",
+      "stem": "idle",
+      "name": "Kiosk idle screen",
+      "type": "kiosk-screen",
+      "description": "A very quiet field with a faint mark at the centre. No text and no motion.",
+      "use": "The idle and lock screen of the operator kiosk. First needed in Phase 2. It never covers a live process screen.",
+      "note": "Low in luminance, with no red, amber or green."
+    },
+    {
+      "dir": "kiosk",
+      "stem": "waiting",
+      "name": "Kiosk waiting screen",
+      "type": "kiosk-screen",
+      "description": "The quiet field with a faint mark and a short faint line below it. No text and no motion.",
+      "use": "Shown on the operator kiosk while the run client connects to its area server. First needed in Phase 2.",
+      "note": "Low in luminance, with no red, amber or green."
+    },
+    {
+      "dir": "screensaver",
+      "stem": "saver-bands",
+      "name": "Screen saver, bands",
+      "type": "screen-saver",
+      "description": "Horizontal bands in greys with one cool blue band.",
+      "use": "A screen saver for an idle engineering station. Nothing covers an operator kiosk's live process screen.",
+      "set": "screen-saver",
+      "note": "A still, with no motion."
+    },
+    {
+      "dir": "screensaver",
+      "stem": "saver-cip",
+      "name": "Screen saver, clean-in-place circuit",
+      "type": "screen-saver",
+      "description": "A clean-in-place circuit: three small vessels, pumps and two tanks.",
+      "use": "A screen saver for an idle engineering station. Nothing covers an operator kiosk's live process screen.",
+      "set": "screen-saver",
+      "note": "The animated SVG draws the scene, runs its process as scripted, clears and draws again. It starts from an empty field, so the still, taken from mid-process, is the file to use where motion cannot play."
+    },
+    {
+      "dir": "screensaver",
+      "stem": "saver-drift",
+      "name": "Screen saver, drift",
+      "type": "screen-saver",
+      "description": "Soft wavy lines across a quiet field.",
+      "use": "A screen saver for an idle engineering station. Nothing covers an operator kiosk's live process screen.",
+      "set": "screen-saver",
+      "note": "A still, with no motion."
+    },
+    {
+      "dir": "screensaver",
+      "stem": "saver-feed-hex",
+      "name": "Screen saver, feed and heat exchanger",
+      "type": "screen-saver",
+      "description": "A feed tank, a pump and a heat exchanger that feed a fermenter.",
+      "use": "A screen saver for an idle engineering station. Nothing covers an operator kiosk's live process screen.",
+      "set": "screen-saver",
+      "note": "The animated SVG draws the scene, runs its process as scripted, clears and draws again. It starts from an empty field, so the still, taken from mid-process, is the file to use where motion cannot play."
+    },
+    {
+      "dir": "screensaver",
+      "stem": "saver-filling",
+      "name": "Screen saver, bottle filling line",
+      "type": "screen-saver",
+      "description": "A bottle filling line: a hopper, a filler and bottles on a conveyor.",
+      "use": "A screen saver for an idle engineering station. Nothing covers an operator kiosk's live process screen.",
+      "set": "screen-saver",
+      "note": "The animated SVG draws the scene, runs its process as scripted, clears and draws again. It starts from an empty field, so the still, taken from mid-process, is the file to use where motion cannot play."
+    },
+    {
+      "dir": "screensaver",
+      "stem": "saver-reactor",
+      "name": "Screen saver, transfer and overflow circuit",
+      "type": "screen-saver",
+      "description": "A transfer and overflow circuit: a feed tank, pumps, a large vessel, a heat exchanger and a receiver.",
+      "use": "A screen saver for an idle engineering station. Nothing covers an operator kiosk's live process screen.",
+      "set": "screen-saver",
+      "note": "The animated SVG draws the scene, runs its process as scripted, clears and draws again. It starts from an empty field, so the still, taken from mid-process, is the file to use where motion cannot play."
+    },
+    {
+      "dir": "screensaver",
+      "stem": "saver-rings",
+      "name": "Screen saver, rings",
+      "type": "screen-saver",
+      "description": "Concentric rings, set off centre, on a quiet field.",
+      "use": "A screen saver for an idle engineering station. Nothing covers an operator kiosk's live process screen.",
+      "set": "screen-saver",
+      "note": "A still, with no motion."
+    },
+    {
+      "dir": "web",
+      "stem": "apple-touch-icon",
+      "name": "Touch icon",
+      "type": "touch-icon",
+      "description": "The mark on a dark square that runs to the edges.",
+      "use": "The icon a phone or tablet shows for a saved page of the distribution. First needed at public launch.",
+      "note": "Publishing the art waits for trademark clearance."
+    },
+    {
+      "dir": "web",
+      "stem": "favicon",
+      "name": "Favicon set",
+      "type": "favicon",
+      "description": "The mark on a dark rounded tile. The ICO holds 16, 32 and 48 pixels.",
+      "use": "The icon of one of the distribution's web pages or web applications. First needed at public launch.",
+      "note": "Publishing the art waits for trademark clearance."
+    },
+    {
+      "dir": "web",
+      "stem": "mermaid-theme",
+      "name": "Diagram colours",
+      "type": "notes",
+      "description": "The palette as one line of Mermaid theme settings, for light and for dark.",
+      "use": "Pasted as the first line of a Mermaid diagram so that it matches the brand colours. Existing diagrams are restyled only if the owner asks."
+    },
+    {
+      "dir": "web",
+      "stem": "repo-banner",
+      "name": "Repository banner",
+      "type": "banner",
+      "description": "The mark and the wordmark on a dark field with an accent line along the bottom, in the shape of a repository preview.",
+      "use": "The social preview of the repository, at the size GitHub shows. First needed at public launch.",
+      "note": "Publishing the art waits for trademark clearance."
+    },
+    {
+      "dir": "web",
+      "stem": "social-card",
+      "name": "Social card",
+      "type": "social-card",
+      "description": "The mark and the wordmark on a dark field with an accent line along the bottom.",
+      "use": "The picture shown when a link to the distribution is shared. First needed at public launch.",
+      "note": "Publishing the art waits for trademark clearance."
+    }
+  ]
+}

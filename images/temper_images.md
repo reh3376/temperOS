@@ -2,9 +2,9 @@
 
 | | |
 |---|---|
-| Version | 0.6 |
-| Date | 2026-12-14 |
-| Status | Complete on 2026-12-14. Approved by the owner on 2026-12-12 (version 0.1), with the owner's answers to Q1 to Q8 recorded in version 0.2. Every step is done and every image is approved and filed. Only ART-6.4 (icons for other programs) stays held until those programs exist, and the boot stack and install media are still open. |
+| Version | 0.7 |
+| Date | 2026-12-16 |
+| Status | Complete on 2026-12-14. Approved by the owner on 2026-12-12 (version 0.1), with the owner's answers to Q1 to Q8 recorded in version 0.2. Every step is done and every image is approved and filed. Only ART-6.4 (icons for other programs) stays held until those programs exist, and the boot stack and install media are still open. On 2026-12-16 the owner handed the filed art to the image build, and version 0.7 adds [the index of the pieces](#the-index-of-the-pieces). |
 | Place | Off the [main roadmap](../docs/temperOS-design-package/90-roadmap.md). The owner asked for it on 2026-12-10 as a separate roadmap. |
 | Decisions | [ADR-035](../docs/temperOS-design-package/adr/ADR-035-station-desktops.md), [ADR-042](../docs/temperOS-design-package/adr/ADR-042-canonical-agreement.md), [ADR-045](../docs/temperOS-design-package/adr/ADR-045-name-temperos.md), [ADR-052](../docs/temperOS-design-package/adr/ADR-052-ubuntu-now-debian-fallback.md), [ADR-062](../docs/temperOS-design-package/adr/ADR-062-commercial-decisions-held-open.md) |
 
@@ -73,7 +73,7 @@ flowchart LR
 2. **The image-generator agent makes the candidates** and looks at each one before it reports. It writes only under `images/temp/<step>/`. It never moves a file out of `temp/`, never opens a gate and never pushes ([CLAUDE.md](../CLAUDE.md), rule 9).
 3. **The report for the step** lists each candidate with its path, how it was made, and the agent's own verdict (pass, weak or fail, with the reason). The owner reviews the files themselves.
 4. **For each image the owner answers** approve, change (with what to change) or reject.
-5. **Approved files move.** The agent that started the work, not the image-generator, moves the image and its record into the folder for its use and marks the record approved, with the date and the owner's note. An approved file is not edited in place: a change is a new file, and git keeps the old one.
+5. **Approved files move.** The agent that started the work, not the image-generator, moves the image and its record into the folder for its use and marks the record approved, with the date and the owner's note. An approved file is not edited in place: a change is a new file, and git keeps the old one. A new piece is then added to the list of the pieces, and the index is written again ([the index of the pieces](#the-index-of-the-pieces)).
 6. **The owner closes the step.** Only then does the next step open.
 
 ## Where things live
@@ -81,6 +81,8 @@ flowchart LR
 ```
 images/
   temper_images.md   this roadmap; its status columns are kept current
+  pieces.json        the list of the pieces, kept by hand
+  index.json         the index of every filed file, written by a script
   tools/             scripts that draw, export and file images (no art in here)
   temp/              candidates waiting for review, one folder per step; ignored by git
   brand/             approved: mark, wordmark, lockups, palette, type notes
@@ -117,6 +119,37 @@ Every candidate has a `.json` file of the same name next to it, written by a scr
 - whether any part is AI-generated;
 - any third-party element (a font or a texture) with its source and licence;
 - the review: pending, approved or rejected, with the date and the owner's note.
+
+## The index of the pieces
+
+The filed art is hundreds of files and far fewer pieces: `python3 -I images/tools/build_index.py check` prints both numbers. A piece is what someone chooses: the boot splash, one wallpaper, one icon. Its files are that piece in its themes, sizes and formats. Two files say what there is, so that nobody has to open the images again to choose one.
+
+| File | Kept by | Holds |
+|---|---|---|
+| `images/pieces.json` | Hand | One entry for each piece: its `name`, its `type`, a `description` of what it shows, the `use` it is meant for, the `set` it belongs to when several pieces serve one use, and a `note` |
+| `images/index.json` | `images/tools/build_index.py` | Every piece with its files. For each file: its theme, variant and shape, its size in pixels, its bytes, whether it is a master or an export and from which master, whether it is animated, the colour of its top-left pixel, and where it is `in_use` |
+
+No fact is typed twice. A name and a description come from the list. A size comes from the record beside the file. The corner colour and the animation come from the file. Where a file is in use comes from the files that use it. The list holds no size and no format, because a typed size goes out of date. The index holds no total, because git merges two changes that each raise a total by one into a total that is one short, and reports no conflict.
+
+**How to read it.** `grep -v '^        {' images/index.json` prints the pieces without their files, about a fifth of the whole. Each file is one line, so `grep boot-splash images/index.json` prints the files of one piece.
+
+**How a piece claims its files.** A piece has a folder (`dir`) and a `stem`. Its files are those in that folder named by the stem alone, or by the stem and then any of: a theme (`dark`, `light`), a shape (`16x9`, `16x10`, `5x4`), a size (`256`, `1920x1080`) and the words `mono`, `symbolic`, `still`, `loop`, `banner`, `welcome`, `installing`, `done` and `error`. Dark is made for a dark screen and light for a light one. A new word is added to the script on purpose. A name with any other word belongs to no piece, and the check says so.
+
+**When a file is in use.** A file is in use when a file that git tracks outside `images/` names its path, and only then. So whatever puts an image into the distribution names it by its whole path from the repository's root, for example `images/boot/boot-splash-1920x1080.png`, and not by a folder or a pattern. The path may follow `../`, or a variable that holds the root, as in `$ROOT/images/boot/boot-splash-1920x1080.png`. `in_use` then lists the file that named it. A file that names a folder of filed art, or a path under one that is not filed, puts nothing in use, and the script prints a note that says so. A path put together from parts is not seen. A file that git does not track is not read, so the index is the same on every machine and never holds the name of a file that is not committed with it.
+
+**The laws the check holds:**
+
+1. Every file in a folder for approved art belongs to exactly one piece.
+2. Every piece has a file.
+3. Every image has a record that says approved, and the file's bytes are the bytes the record names. An image changed after its approval fails here.
+4. A size or a shape in a file's name is the size or shape in its record, and a PNG's own size is the size in its record.
+5. An export's master is a file of the same piece. An export left behind when its master was redrawn fails here.
+6. The list and the index hold no path of a person's machine and no word of the private word list, where that list exists. The list does not hold the distribution's name, so it survives a rename.
+7. The committed index is the file the script writes.
+
+**How it is kept.** After a change to the list, to the filed art or to a file that uses an image, run `python3 -I images/tools/build_index.py write` and commit the index with the change. A new file is staged with `git add` first, because the script reads only what git tracks. `python3 -I images/tools/tests/test_index.py` runs the proofs of these laws and then holds this repository to them. It runs before every push ([CLAUDE.md](../CLAUDE.md), rule 3) and in CI's `art` job, with the standard library only.
+
+**What the index does not say.** It does not say that a piece looks right: that is the owner's approval, and the record holds it. It does not look inside an ICO, and it reads the corner of a PNG only. An option number in a file's name is the piece's number: the brief in a record may still carry the number the candidate had in its review round.
 
 ## Style brief (draft for the owner to correct)
 
@@ -246,7 +279,7 @@ The kiosk runs forge-display full-screen ([ADR-035](../docs/temperOS-design-pack
 | ART-6.2 | Tier icons (6): edge gateway, area server, plant cluster (site, as a hub and spokes), operator station, engineering station, enterprise (with tOS). There is no cell server ([executive summary](../docs/temperOS-design-package/00-executive-summary.md)) | `icons/tiers/` | Hand-built SVG | Done: approved 2026-12-14 after review, filed in `icons/tiers/`. |
 | ART-6.3 | Core-agent icons (4): time authority, data plane, governance, identity ([ADR-004](../docs/temperOS-design-package/adr/ADR-004-core-agent-scope.md)) | `icons/agents/` | Hand-built SVG | Done: approved 2026-12-14 after review (check mark added to governance, id added to identity), filed in `icons/agents/`. |
 | ART-6.4 | Application icons for temperOS's own graphical programs | `icons/apps/` | Hand-built SVG | Held, except the Forge program icon (ART-6.6): none other is named in the design, and forge-display and Velocitty bring their own ([Q3](#open-questions)) |
-| ART-6.5 | The export set for every icon: SVG, PNG at 16, 24, 32, 48, 64, 128, 256 and 512, and a one-colour symbolic SVG | Next to each icon | Script | Done: SVG, eight PNG sizes and a symbolic SVG for each icon, approved 2026-12-13. |
+| ART-6.5 | The export set for every icon: SVG, PNG at 16, 24, 32, 48, 64, 128, 256 and 512, and a one-colour symbolic SVG | Next to each icon | Script | Done: SVG, eight PNG sizes and a symbolic SVG for each icon, approved 2026-12-13. Six icons now stop at 256 pixels ([open items](#open-items)). |
 | ART-6.6 | The Forge program icon: an anvil in a fine outline with the trace of a process variable settling onto the anvil's mid-line after a disturbance. The owner's exception to Q2 and Q3, made on 2026-12-14 | `icons/apps/forge/` | Code (`gen/forgeicon.py`) | Done: candidate FG-01 of round 5, approved 2026-12-14 after five review rounds, filed in `icons/apps/forge/` (SVG dark, light and one-colour, PNG at 16 to 256). It is temperOS's own drawing for the Forge program, not Forge's mark. |
 
 **Review:** the owner sees every icon at 16 px and at full size, in light and dark, next to the base theme's icons.
@@ -343,3 +376,4 @@ State on 2026-12-14, when the program was complete. None of these blocks the art
 | Publishing the art | Not before trademark clearance, and the owner decides at each approval whether a file is committed ([Q5](#open-questions)). | The owner |
 | Licence for the art files | Held open for counsel ([Q6](#open-questions)). | Counsel |
 | Lettering | The drawn lettering holds only the letters t, e, m, p, r, O, S, i and d. A different name needs its letters drawn first. | Whoever renames |
+| The 512 pixel PNGs of four icons | Removed on 2026-12-16, on the owner's word. The governance and identity agent icons and the enterprise and plant cluster tier icons were redrawn on 2026-12-14. Their PNGs from 16 to 256 pixels were made again and their 512 pixel PNGs were not, so those eight files still showed the earlier drawing. The check of [the index](#the-index-of-the-pieces) found them. These four icons, the area server icon and the Forge icon now have PNGs up to 256 pixels, and the SVG covers any larger size. | None needed |

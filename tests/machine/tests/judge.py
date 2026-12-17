@@ -5,6 +5,7 @@ at least once, by a control or by a break of the record (ADR-066, L2).
 """
 
 import ast
+import hashlib
 import unittest
 
 from tm import artefacts, checks, judge, names
@@ -42,6 +43,17 @@ def on_menu(record, old, new):
 def ids(record, where, change):
     """Changes the set of key ids the kernel says it holds."""
     each(record, where, lambda fact: {**fact, "ids": ",".join(sorted(change(set(fact["ids"].split(",")))))})
+
+
+def core_image(recorded):
+    """The one kernel image on the core image's disk, as the host named it before the run."""
+    (path,) = [path for path in files(recorded["core-generic"]) if path.startswith("/EFI/Linux/")]
+    return path
+
+
+def signed_line(recorded):
+    """The command line the host read from that kernel image."""
+    return recorded["core-generic"]["given"]["command_lines"][core_image(recorded)]
 
 
 def tries(recorded, given, started):
@@ -127,6 +139,74 @@ BREAKS = (
      lambda r: unsay(r["kernel-image"], "failed to start")),
     ("c1-refuse-kernel-image", "boot-count", "the firmware started one boot option, so the loader never ran",
      lambda r: rewrite(r["kernel-image"], {"role": "witness", "phase": "facts"}, bootcalls="1")),
+
+    ("c1-core-boot-generic", "not-as-stated", "the host says the kernel image is signed with another key",
+     lambda r: put(files(r["core-generic"])[core_image(r)], "own", "other")),
+    ("c1-core-boot-generic", "not-as-stated", "the host says the boot loader's second copy is unsigned",
+     lambda r: put(files(r["core-generic"])["/EFI/systemd/systemd-bootx64.efi"], "own", "unsigned")),
+    ("c1-core-boot-generic", "not-as-stated", "a second kernel image is on the disk",
+     lambda r: put(files(r["core-generic"]), "/EFI/Linux/second.efi", {"own": "own", "second": "other"})),
+    ("c1-core-boot-generic", "no-report", "the image never says what it sees",
+     lambda r: drop(r["core-generic"], role="core", phase="facts")),
+    ("c1-core-boot-generic", "many-reports", "the image says its keys twice",
+     lambda r: twice(r["core-generic"], role="core", phase="keys")),
+    ("c1-core-boot-generic", "wrong-image", "the image says it is another version",
+     lambda r: rewrite(r["core-generic"], {"phase": "facts"}, version="0.0.2")),
+    ("c1-core-boot-generic", "wrong-image", "the image says it is the real-time variant",
+     lambda r: rewrite(r["core-generic"], {"phase": "facts"}, variant="rt")),
+    ("c1-core-boot-generic", "wrong-image", "the image says it is something else",
+     lambda r: rewrite(r["core-generic"], {"phase": "facts"}, id="standin")),
+    ("c1-core-boot-generic", "wrong-image", "the build stage says it built the real-time variant",
+     lambda r: put(r["core-generic"]["given"]["built"], "variant", "rt")),
+    ("c1-core-boot-generic", "wrong-kernel", "the kernel is the real-time one",
+     lambda r: rewrite(r["core-generic"], {"phase": "facts"}, preempt="rt")),
+    ("c1-core-boot-generic", "secure-boot-off", "Secure Boot is not enforcing",
+     lambda r: rewrite(r["core-generic"], {"phase": "facts"}, secureboot="0")),
+    ("c1-core-boot-generic", "setup-mode", "the firmware is in Setup Mode",
+     lambda r: rewrite(r["core-generic"], {"phase": "facts"}, setupmode="1")),
+    ("c1-core-boot-generic", "key-store-hash", "the guest reads another PK",
+     lambda r: rewrite(r["core-generic"], {"phase": "facts"}, pk=OTHER_HASH)),
+    ("c1-core-boot-generic", "command-line-changed", "the kernel was given one more word than the signed command line holds",
+     lambda r: rewrite(r["core-generic"], {"phase": "facts"}, cmdline=checks.words(signed_line(r) + " init=/bin/sh")[1])),
+    ("c1-core-boot-generic", "command-line-changed", "the host reads another command line from the kernel image",
+     lambda r: put(r["core-generic"]["given"]["command_lines"], core_image(r), signed_line(r) + " quiet")),
+    ("c1-core-boot-generic", "command-line-changed", "the image gives no hash of its command line",
+     lambda r: rewrite(r["core-generic"], {"phase": "facts"}, cmdline="none")),
+    ("c1-core-boot-generic", "usr-hash", "the image runs a /usr with another hash than the build made",
+     lambda r: rewrite(r["core-generic"], {"phase": "facts"}, usrhash=OTHER_HASH)),
+    ("c1-core-boot-generic", "usr-hash", "the build stage states another hash",
+     lambda r: put(r["core-generic"]["given"]["built"], "usrhash", OTHER_HASH)),
+    ("c1-core-boot-generic", "usr-hash", "the build stage states no hash, and the image none either",
+     lambda r: (put(r["core-generic"]["given"]["built"], "usrhash", ""), rewrite(r["core-generic"], {"phase": "facts"}, usrhash=""))),
+    ("c1-core-boot-generic", "usr-hash", "the signed command line names no hash of /usr",
+     lambda r: (put(r["core-generic"]["given"]["command_lines"], core_image(r), "console=ttyS0 rw"),
+                rewrite(r["core-generic"], {"phase": "facts"}, cmdline=checks.words("console=ttyS0 rw")[1]))),
+    ("c1-core-boot-generic", "usr-not-verified", "/usr is mounted from the partition and not from the dm-verity device",
+     lambda r: rewrite(r["core-generic"], {"phase": "facts"}, usr="/dev/vda3:erofs")),
+    ("c1-core-boot-generic", "usr-not-verified", "dm-verity says it found corruption",
+     lambda r: rewrite(r["core-generic"], {"phase": "facts"}, verity="verity:C")),
+    ("c1-core-boot-generic", "usr-not-verified", "no dm-verity device is there",
+     lambda r: rewrite(r["core-generic"], {"phase": "facts"}, verity="none")),
+    ("c1-core-boot-generic", "units-failed", "a unit failed",
+     lambda r: rewrite(r["core-generic"], {"phase": "facts"}, failed="systemd-repart.service")),
+    ("c1-core-boot-generic", "platform-ring", "the kernel took two keys from the firmware",
+     lambda r: rewrite(r["core-generic"], {"phase": "keys"}, platform="2")),
+    ("c1-core-boot-generic", "our-key-absent", "the kernel does not hold our key",
+     lambda r: ids(r["core-generic"], {"phase": "keys"}, lambda held: held - {r["core-generic"]["public"]["own"]["key_id"]})),
+    ("c1-core-boot-generic", "unexpected-key", "the kernel holds one more key, and the count of its key ring does not show it",
+     lambda r: ids(r["core-generic"], {"phase": "keys"}, lambda held: held | {OTHER_ID})),
+    ("c1-core-boot-generic", "baseline-unsound", "the baseline did not run with an empty key store",
+     lambda r: rewrite(r["setup-core-generic"], {"phase": "facts"}, setupmode="0")),
+    ("c1-core-boot-generic", "baseline-unsound", "the baseline ran another /usr",
+     lambda r: rewrite(r["setup-core-generic"], {"phase": "facts"}, usrhash=OTHER_HASH)),
+    ("c1-core-boot-generic", "store-changed", "after the run db holds something else",
+     lambda r: put(variable(r["core-generic"], "db"), "sha256", OTHER_HASH)),
+    ("c1-core-boot-generic", "no-end-line", "the image never says it is powering off",
+     lambda r: drop(r["core-generic"], phase="end")),
+    ("c1-core-boot-generic", "no-end-line", "the image says it is rebooting",
+     lambda r: rewrite(r["core-generic"], {"phase": "end"}, end="reboot")),
+    ("c1-core-boot-generic", "malformed", "a fact line of the image names one key twice",
+     lambda r: say(r["core-generic"], "REPORT v=1 role=core phase=facts verity=verity:V verity=verity:V")),
 
     ("c2-modules-generic", "no-lockdown", "the kernel is not locked down",
      lambda r: rewrite(r["own-generic"], {"phase": "facts"}, lockdown="none")),
@@ -282,7 +362,7 @@ class Judge(unittest.TestCase):
 
     def test_every_check_holds_on_the_recorded_run(self):
         outcomes = judge.judge(checks.CHECKS, evidence(records()))
-        self.assertEqual(len(outcomes), 14)
+        self.assertEqual(len(outcomes), 15)
         for outcome in outcomes:
             self.assertEqual(list(outcome.problems), [], outcome.check.id)
             self.assertTrue(outcome.ok, outcome.check.id)
@@ -351,7 +431,7 @@ class Judge(unittest.TestCase):
         self.assertEqual(codes("c1-boot-generic", recorded), ["no-run"])
 
     def test_every_break_draws_its_problem(self):
-        self.assertGreaterEqual(len(BREAKS), 80)
+        self.assertGreaterEqual(len(BREAKS), 120)
         for check_id, code, what, how in BREAKS:
             with self.subTest(check=check_id, what=what):
                 self.draws(check_id, code, how)
@@ -367,6 +447,42 @@ class Judge(unittest.TestCase):
         drawn |= {control.must_report for check in checks.CHECKS for control in check.controls}
         self.assertEqual(sorted(in_code - drawn), [])
         self.assertEqual(sorted(drawn - in_code), [])
+
+    def test_the_core_image_is_held_to_what_was_built_and_signed(self):
+        # Recorded: the image's hash of its own command line is the hash of the line the host read
+        # from the signed kernel image, and that line names the /usr the build made.
+        recorded = records()
+        run = recorded["core-generic"]
+        signed = signed_line(recorded)
+        (facts,) = evidence(recorded)["core-generic"].console.where(role="core", phase="facts")
+        self.assertEqual(facts["cmdline"], checks.words(signed)[1])
+        self.assertEqual(signed.split()[0], f"usrhash={run['given']['built']['usrhash']}")
+        self.assertEqual((facts["usrhash"], facts["usr"], facts["verity"]), (run["given"]["built"]["usrhash"], *checks.VERIFIED))
+        self.assertEqual(codes("c1-core-boot-generic", recorded), [])
+        # The host pressed the power button once the image had said everything, and the image
+        # powered itself off: the machine's own ending, and the image's own last line.
+        self.assertGreater(run["pressed"], 0)
+        self.assertLess(run["pressed"], run["seconds"])
+        self.assertEqual(run["ending"], "POWER_OFF")
+        self.assertEqual([record["pressed"] for name, record in recorded.items() if "core" not in name], [None] * 22)
+        # One more word given to the kernel, as a machine's SMBIOS strings can add under Secure
+        # Boot: every other fact stays as it was, and the check reports this one problem.
+        rewrite(run, {"phase": "facts"}, cmdline=checks.words(signed + " systemd.debug_shell=1")[1])
+        self.assertEqual(codes("c1-core-boot-generic", recorded), ["command-line-changed"])
+        # Spaces are not words: the hash is of the words with one space between them.
+        self.assertEqual(checks.words("  a=1   b \n"), ("a=1 b", hashlib.sha256(b"a=1 b").hexdigest()))
+        # Without the host's own read of the kernel image nothing is the signed line.
+        recorded = records()
+        del recorded["core-generic"]["given"]["command_lines"]
+        self.assertEqual(sorted(set(codes("c1-core-boot-generic", recorded))), ["command-line-changed", "usr-hash"])
+        # Under an empty key store the same image runs the same /usr, verified the same way.
+        # dm-verity does not depend on Secure Boot. The signature on the kernel image does, and
+        # with it everything the hash in the command line is worth.
+        (empty,) = evidence(records())["setup-core-generic"].console.where(role="core", phase="facts")
+        for key in ("usr", "verity", "usrhash", "cmdline", "kernel", "id", "version", "variant"):
+            self.assertEqual(empty[key], facts[key], key)
+        self.assertEqual((empty["secureboot"], empty["setupmode"], empty["lockdown"]), ("0", "1", "none"))
+        self.assertEqual((facts["secureboot"], facts["setupmode"], facts["lockdown"]), ("1", "0", "integrity"))
 
     def test_a_third_key_in_the_kernel_is_seen_though_the_hashes_match(self):
         # Recorded: our own store with one more key in MokListRT. PK, KEK and db read as ours alone.

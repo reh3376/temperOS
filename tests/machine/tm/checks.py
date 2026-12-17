@@ -5,6 +5,7 @@ so it does not change. Each check says what it requires and names the problem fo
 that can be wrong, and each control says which of those problems it must draw.
 """
 
+import hashlib
 import re
 
 from .judge import (FIRST, Check, Control, Problem, ended_by_itself, enforcing, guest_hashes, ids, one, stated,
@@ -100,6 +101,67 @@ def refused_by_loader(runs):
         problems.append(Problem("no-refusal", f"{run.scenario}: the firmware did not say the loader came back with Access Denied"))
     witnessed(run, problems, calls=2)
     return problems
+
+
+# The core image, as it is built: criterion 1 on temperOS's own image.
+
+CORE_KERNEL = {"generic": "dynamic", "rt": "rt"}
+VERIFIED = ("/dev/mapper/usr:erofs", "verity:V")
+
+
+def words(command_line):
+    """A command line's words with one space between them, and the hash the image's report gives."""
+    line = " ".join(command_line.split())
+    return line, hashlib.sha256(line.encode()).hexdigest()
+
+
+def core_boots(variant):
+    """The core image boots under our key as the small stand-in does, and what it runs is what was
+    signed: the kernel's command line is the one the signed kernel image carries, and /usr is the
+    dm-verity device whose hash that command line names."""
+    def check(runs):
+        boot, baseline = runs["boot"], runs["baseline"]
+        own = boot.public["own"]
+        files = boot.given.get("files", {})
+        images = [path for path in files if path.startswith("/EFI/Linux/")]
+        problems = stated(boot, {path: "own" for path in [FIRST, *files]})
+        if len(images) != 1:
+            problems.append(Problem("not-as-stated", f"{boot.scenario}: {len(images)} kernel images on the disk, not one"))
+        built = boot.given.get("built", {})
+        signed, signed_hash = words(boot.given.get("command_lines", {}).get(images[0] if images else "", ""))
+        facts = one(boot, problems, role="core", phase="facts")
+        keys = one(boot, problems, role="core", phase="keys")
+        empty = one(baseline, problems, role="core", phase="facts")
+        built_in = one(baseline, problems, role="core", phase="keys")
+        if facts:
+            said = (facts.get("id"), facts.get("version"), facts.get("variant"))
+            if said != (built.get("id"), built.get("version"), variant) or built.get("variant") != variant:
+                problems.append(Problem("wrong-image", f"{boot.scenario}: the image says it is {said}, and the {variant} variant of {built.get('id')} {built.get('version')} was built"))
+            if facts.get("preempt") != CORE_KERNEL[variant]:
+                problems.append(Problem("wrong-kernel", f"{boot.scenario}: the kernel is {facts.get('preempt')}, not the {variant} one"))
+            problems += enforcing(boot.scenario, facts)
+            problems += guest_hashes(boot.scenario, facts, own, own, own)
+            if facts.get("cmdline") != signed_hash:
+                problems.append(Problem("command-line-changed", f"{boot.scenario}: the kernel's command line is not the one the signed kernel image carries: {signed!r}"))
+            if not built.get("usrhash") or f"usrhash={built.get('usrhash')}" not in signed.split() or facts.get("usrhash") != built.get("usrhash"):
+                problems.append(Problem("usr-hash", f"{boot.scenario}: the build made /usr with the hash {built.get('usrhash')}, the signed command line is {signed!r} and the image says {facts.get('usrhash')}"))
+            if (facts.get("usr"), facts.get("verity")) != VERIFIED:
+                problems.append(Problem("usr-not-verified", f"{boot.scenario}: /usr is {facts.get('usr')} and dm-verity says {facts.get('verity')}, not {' and '.join(VERIFIED)}"))
+            if facts.get("failed") != "none":
+                problems.append(Problem("units-failed", f"{boot.scenario}: units failed: {facts.get('failed')}"))
+        if keys:
+            problems += trusted(boot.scenario, keys, own["key_id"])
+        if facts and keys and empty and built_in:
+            # The baseline is the same image with an empty key store: what its kernel holds is built in.
+            if empty.get("setupmode") != "1" or empty.get("kernel") != facts.get("kernel") or empty.get("usrhash") != facts.get("usrhash"):
+                problems.append(Problem("baseline-unsound", f"{baseline.scenario} is not the same image with an empty key store"))
+            more = ids(keys) - ids(built_in)
+            if more != {own["key_id"]}:
+                problems.append(Problem("unexpected-key", f"{boot.scenario}: beyond the keys built into the kernel it holds {sorted(more)}, not ours alone"))
+        problems += store_left(boot, own, own, own)
+        problems += ended_by_itself(boot, "core")
+        return problems
+    return check
 
 
 # Criterion 2: the kernel loads a module signed with the enrolled key and refuses the others.
@@ -367,6 +429,10 @@ CHECKS = (
           refused_by_loader, (("refusal", "kernel-image"),), (
               Control((("refusal", "setup-kernel-image"),), "candidate-ran", "the same disk with an empty key store, where it boots"),
               Control((("refusal", "other-key"),), "no-refusal", "a refusal by the firmware, where the loader never ran"))),
+    Check("c1-core-boot-generic", 1, "The core image with the generic kernel, as it is built and signed with our key, boots with Secure Boot enforcing and the kernel trusting no key from the firmware but ours; the kernel's command line is the signed one, /usr is the dm-verity device whose hash it names, no unit failed, and one press of the power button ends it",
+          core_boots("generic"), (("boot", "core-generic"), ("baseline", "setup-core-generic")), (
+              Control((("boot", "setup-core-generic"),), "setup-mode", "the same image with an empty key store"),
+              Control((("boot", "own-generic"),), "no-report", "a stand-in image, which is not the core image"))),
     Check("c2-modules-generic", 2, "The generic kernel is locked down, loads a module signed with the enrolled key without taint, and refuses an unsigned one and one signed with another key, each because its key was rejected",
           modules, (("boot", "own-generic"),), (
               Control((("boot", "setup-generic"),), "unsigned-module-loaded", "the same files with an empty key store, where every one loads"),)),

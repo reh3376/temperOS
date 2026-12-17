@@ -9,6 +9,7 @@ import shutil
 import subprocess
 import tempfile
 import unittest
+from unittest import mock
 
 from tm import names
 
@@ -47,15 +48,19 @@ exit 0
 """
 
 
-def staged(**fails):
+def staged(core=True, **fails):
     """Runs a copy of the script with a docker that does nothing, and that fails at the stages named.
-    Returns how the script ended and what docker was asked, in order."""
+    Returns how the script ended and what docker was asked, in order. Without `core` the copy's
+    repository holds no definition of the core image."""
     with tempfile.TemporaryDirectory() as folder:
         folder = pathlib.Path(folder)
         home, tools, workflows = folder / "repo/tests/machine", folder / "tools", folder / "repo/.github/workflows"
         for path in (home, tools, workflows):
             path.mkdir(parents=True)
         (workflows / "ci.yml").write_text("name: ci\n")
+        if core:
+            (folder / "repo/os/core").mkdir(parents=True)
+            (folder / "repo/os/core/mkosi.conf").write_text("[Output]\nFormat=disk\n")
         for name in ("run", "workshop.pin"):
             shutil.copyfile(names.HOME / name, home / name)
         for tool in ("dirname", "mkdir", "sed", "date"):
@@ -65,7 +70,7 @@ def staged(**fails):
         told = folder / "told"
         done = subprocess.run([shutil.which("bash"), str(home / "run")], cwd=folder, capture_output=True, text=True, timeout=60,
                               env={"PATH": str(tools), "TOLD": str(told), **{name.upper(): str(code) for name, code in fails.items()}})
-        return done, told.read_text().splitlines()
+        return done, told.read_text().splitlines() if told.exists() else []
 
 
 class Run(unittest.TestCase):
@@ -111,13 +116,45 @@ class Run(unittest.TestCase):
         self.assertIn('\n  docker buildx prune --all --force --filter "$kept_by_the_builder" >/dev/null 2>&1\n', text)
         recipe = (names.HOME / "workshop" / "Dockerfile").read_text()
         steps = [line for line in recipe.split("\n") if line.startswith(("COPY ", "RUN ", "WORKDIR ", "ADD "))]
-        self.assertEqual(len(steps), 5)
+        self.assertEqual(len(steps), 8)
         for step in steps:
             self.assertTrue(any(word in step for word in words[0].split("|")), step)
+        # A step that fetches leaves a second record, which the builder describes by the address
+        # alone. One of the words is in the address too.
+        fetched = re.findall(r"^ADD .*?(https://\S+)", recipe, re.M)
+        self.assertEqual(len(fetched), 1)
+        self.assertTrue(any(word in fetched[0] for word in words[0].split("|")), fetched[0])
         # The script ends with the stages' own result, and nothing after them turns a failure into a pass.
         self.assertTrue(text.endswith('exit "$status"\n'))
         self.assertEqual(text.count("status=0"), 1)
         self.assertNotIn("|| true", text)
+
+    def test_the_workshop_is_built_from_two_folders_and_the_pins(self):
+        # This folder, and the definition of the core image. The definition reaches the build stage
+        # inside the workshop: no container is given a folder of the host.
+        build = [line for line in commands() if line.startswith("docker build ")]
+        self.assertEqual(len(build), 1)
+        self.assertEqual(re.sub(r"\s+", " ", build[0]),
+                         'docker build --no-cache --build-arg "BASE=$image" --build-arg "SNAPSHOT=$snapshot" '
+                         '--build-arg "MKOSI=$mkosi" --build-arg "MKOSI_SHA256=$mkosi_sha256" --build-context "core=$core" '
+                         '--file "$here/workshop/Dockerfile" --tag "$tag" "$here" || problem "the workshop was not built"')
+        self.assertIn("\ncore=$here/../../os/core\n", RUN.read_text())
+        recipe = (names.HOME / "workshop" / "Dockerfile").read_text()
+        self.assertEqual(re.findall(r"^COPY .*$", recipe, re.M),
+                         ["COPY ubuntu.conf workshop/setup.sh /opt/workshop/", "COPY --from=core . /opt/core", "COPY . /opt/test-machine"])
+        # Inside the workshop the code reads the copy the recipe made. From a checkout it reads the
+        # repository's own folder.
+        with mock.patch.object(names, "HOME", names.WORKSHOP_HOME):
+            self.assertEqual((names.WORKSHOP_HOME, names.core()), (pathlib.Path("/opt/test-machine"), pathlib.Path("/opt/core")))
+        with mock.patch.object(names, "HOME", pathlib.Path("/a/checkout/tests/machine")):
+            self.assertEqual(names.core(), pathlib.Path("/a/checkout/os/core"))
+        done, told = staged()
+        self.assertRegex(told[0], r"^build --no-cache --build-arg BASE=ubuntu:\S+ --build-arg SNAPSHOT=\d{8}T\d{6}Z --build-arg MKOSI=[0-9a-f]{40} "
+                                  r"--build-arg MKOSI_SHA256=[0-9a-f]{64} --build-context core=\S+/tests/machine/\.\./\.\./os/core --file ")
+        # A checkout without the definition: the script stops before it asks anything of docker.
+        done, told = staged(core=False)
+        self.assertEqual((done.returncode, told), (1, []))
+        self.assertRegex(done.stderr, r"^PROBLEM the core image's definition is not at \S+/os/core\n$")
 
     def test_the_script_ends_as_its_stages_did_and_removes_the_run_whatever_happened(self):
         cases = (({}, 0, ["build", "boot"]), ({"workshop": 1}, 1, []), ({"build": 3}, 3, ["build"]),

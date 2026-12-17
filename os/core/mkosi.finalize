@@ -1,0 +1,27 @@
+#!/bin/sh
+# Run by mkosi when the image's files are complete and before its partitions are made.
+set -eu
+
+# The name and the version are in os-release and nowhere else, and the build passes them on.
+. "$BUILDROOT/usr/lib/os-release"
+if [ "${IMAGE_ID:-}" != "$ID" ] || [ "${IMAGE_VERSION:-}" != "$VERSION_ID" ]; then
+  echo "the build was given the image id '${IMAGE_ID:-}' and version '${IMAGE_VERSION:-}', and os-release says '$ID' and '$VERSION_ID'" >&2
+  exit 1
+fi
+
+# The kernel variant is one profile, and os-release says which.
+case "${PROFILES:-}" in
+  generic|rt) echo "VARIANT_ID=$PROFILES" >> "$BUILDROOT/usr/lib/os-release" ;;
+  *) echo "the build is given one profile, generic or rt, and was given '${PROFILES:-}'" >&2; exit 1 ;;
+esac
+
+# The first boot reads the partitions the build made from the same files the build read: their
+# type and their size, without what only a build does.
+for definition in "$SRCDIR"/mkosi.repart/*.conf; do
+  grep -E '^(\[Partition\]|Type=|SizeMinBytes=|SizeMaxBytes=)' "$definition" > "$BUILDROOT/usr/lib/repart.d/$(basename "$definition")"
+done
+
+# The built /etc becomes the image's base configuration, inside /usr (the initrd's sysroot-etc.mount).
+rm -rf "$BUILDROOT/usr/share/factory/etc"
+mkdir -p "$BUILDROOT/usr/share/factory"
+cp -a "$BUILDROOT/etc" "$BUILDROOT/usr/share/factory/etc"

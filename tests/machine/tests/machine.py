@@ -1,6 +1,11 @@
 """The driver of the machine: how a run's ending is told, and what a boot is given."""
 
 import pathlib
+import re
+import socket
+import tempfile
+import threading
+import time
 import unittest
 from unittest import mock
 
@@ -14,6 +19,55 @@ OPTIONS = {"-machine", "-accel", "-cpu", "-smp", "-m", "-global", "-drive", "-de
 
 def given(command, option):
     return [command[at + 1] for at, word in enumerate(command) if word == option]
+
+
+class Running:
+    """In place of a helper program that is still running."""
+    returncode = None
+
+    def poll(self):
+        return None
+
+
+def watched(boot, console, later=""):
+    """Runs the driver's watch on a control socket served here, in place of a machine. The console
+    holds `console`, and `later` is added to it a moment after the driver began to listen. The
+    machine powers itself off when its power button is pressed, and does nothing else. Returns
+    what the watch returned and every line the machine was sent."""
+    with tempfile.TemporaryDirectory() as folder:
+        folder = pathlib.Path(folder)
+        (folder / "console").write_text(console)
+        server = socket.socket(socket.AF_UNIX)
+        server.bind(str(folder / "qmp.sock"))
+        server.listen(1)
+        sent = []
+
+        def serve():
+            control, _ = server.accept()
+            with control:
+                control.sendall(b'{"QMP": {"version": {}, "capabilities": []}}\n')
+                pending = b""
+                while data := control.recv(4096):
+                    pending += data
+                    *whole, pending = pending.split(b"\n")
+                    for line in whole:
+                        sent.append(line + b"\n")
+                        if line + b"\n" == machine.LISTEN:
+                            control.sendall(b'{"return": {}}\n')
+                            if later:
+                                time.sleep(0.2)
+                                with open(folder / "console", "a") as more:
+                                    more.write(later)
+                        elif line + b"\n" == machine.PRESS:
+                            control.sendall(b'{"return": {}}\n{"event": "SHUTDOWN", "data": {"guest": true, "reason": "guest-shutdown"}}\n')
+
+        thread = threading.Thread(target=serve, daemon=True)
+        thread.start()
+        try:
+            return machine._watch(boot, folder, Running(), Running(), time.monotonic()), sent
+        finally:
+            server.close()
+            thread.join(5)
 
 
 class Machine(unittest.TestCase):
@@ -67,6 +121,42 @@ class Machine(unittest.TestCase):
         self.assertIn("-no-reboot", machine.command(BOOT, pathlib.Path("/w/run")))
         again = machine.Boot(BOOT.disks[:1], BOOT.keystore, BOOT.tpm, 60, may_reset=True)
         self.assertNotIn("-no-reboot", machine.command(again, pathlib.Path("/w/run")))
+
+    def test_the_power_button_is_pressed_once_when_the_console_first_holds_the_text(self):
+        pressing = machine.Boot(BOOT.disks[:1], BOOT.keystore, BOOT.tpm, 30, button="phase=keys")
+        # The text comes after the driver began to listen: the button is pressed then, and once,
+        # though the console holds the text on every later look. The machine's own power-off ends the run.
+        (ending, resets, detail, pressed), sent = watched(pressing, "the firmware starts\n", later="REPORT v=1 role=core phase=keys ids=none\n")
+        self.assertEqual((ending, resets, detail), (machine.Ending.POWER_OFF, 0, "guest-shutdown"))
+        self.assertEqual(sent, [machine.LISTEN, machine.PRESS])
+        self.assertGreater(pressed, 0)
+        # A console that never holds the text: no press, and the run ends at its limit.
+        waiting = machine.Boot(BOOT.disks[:1], BOOT.keystore, BOOT.tpm, 1.5, button="phase=keys")
+        (ending, _, _, pressed), sent = watched(waiting, "REPORT v=1 role=core phase=facts\n")
+        self.assertEqual((ending, pressed, sent), (machine.Ending.LIMIT, None, [machine.LISTEN]))
+        # A boot that is given no press gets none, whatever its console says.
+        plain = machine.Boot(BOOT.disks[:1], BOOT.keystore, BOOT.tpm, 1.5)
+        (ending, _, _, pressed), sent = watched(plain, "REPORT v=1 role=core phase=keys\n")
+        self.assertEqual((ending, pressed, sent), (machine.Ending.LIMIT, None, [machine.LISTEN]))
+
+    def test_the_host_asks_two_things_of_the_machine_and_no_other(self):
+        # To hear its events, and one press of its power button, which a person at a bench has too.
+        # The machine is never told to quit, reset, stop or change anything.
+        self.assertEqual((machine.LISTEN, machine.PRESS), (b'{"execute":"qmp_capabilities"}\n', b'{"execute":"system_powerdown"}\n'))
+        source = pathlib.Path(machine.__file__).read_text()
+        self.assertEqual(re.findall(r"\.sendall\((\w+)\)", source), ["LISTEN", "PRESS"])
+        self.assertEqual(source.count("sendall"), 2)
+        self.assertEqual(source.count('"execute"'), 2)
+        with tempfile.TemporaryDirectory() as folder:
+            console = pathlib.Path(folder) / "console"
+            boot = machine.Boot(BOOT.disks[:1], BOOT.keystore, BOOT.tpm, 60, button="phase=keys")
+            self.assertFalse(machine.button_is_due(boot, console, None))
+            console.write_text("REPORT v=1 role=core phase=facts\n")
+            self.assertFalse(machine.button_is_due(boot, console, None))
+            console.write_text("REPORT v=1 role=core phase=facts\nREPORT v=1 role=core phase=keys\n")
+            self.assertTrue(machine.button_is_due(boot, console, None))
+            self.assertFalse(machine.button_is_due(boot, console, 12.5))
+            self.assertFalse(machine.button_is_due(BOOT, console, None))
 
     def test_a_boot_with_no_disk_or_three_is_refused(self):
         for disks in ((), BOOT.disks + BOOT.disks[:1]):

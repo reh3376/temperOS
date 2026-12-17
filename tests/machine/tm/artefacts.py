@@ -114,6 +114,27 @@ def signer(program, certificate):
     return "own" if holds.returncode == 0 else "altered"
 
 
+# Parts of a PE file.
+
+def pe_section(program, name):
+    """Where a named section's data lies in a PE file: (offset, length)."""
+    (pe,) = struct.unpack_from("<I", program, 0x3c)
+    count, = struct.unpack_from("<H", program, pe + 6)
+    optional, = struct.unpack_from("<H", program, pe + 20)
+    for index in range(count):
+        at = pe + 24 + optional + 40 * index
+        if program[at:at + 8].rstrip(b"\0") == name.encode():
+            virtual, _, raw, pointer = struct.unpack_from("<IIII", program, at + 8)
+            return pointer, min(virtual, raw)
+    raise RuntimeError(f"no section {name}")
+
+
+def section_text(path, name):
+    program = pathlib.Path(path).read_bytes()
+    at, length = pe_section(program, name)
+    return program[at:at + length].rstrip(b"\0").decode()
+
+
 # The disk.
 
 def partitions(disk):

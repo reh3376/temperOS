@@ -1,5 +1,10 @@
-# The two outside inputs of the test machine: the container image the workshop is built from, by
+# The outside inputs of the test machine: the container image the workshop is built from, by
 # digest, and the date of Ubuntu's archive snapshot that every package comes from. They move
 # together, in a change of their own, and the whole suite is that change's check (ADR-066).
 image=ubuntu:26.04@sha256:a8417def3fc37c2d8cf513fe69ef871d415a45a27847779fae461c5047710edd
 snapshot=20261212T000000Z
+# The mkosi that builds the core image (Spec 50, section 2.3): upstream's source at one commit,
+# which is its release 27.1, and the sha256 of the archive of that commit as GitHub serves it.
+# The stand-in is built with the mkosi of Ubuntu's archive. This pin moves in a change of its own.
+mkosi=ecf7f5702bb2052b7a69cab3fe7d37bc3b9ad77b
+mkosi_sha256=3d38e848f9b1108ec76d873f2c378dfc7d4b536ad89deffe8c97504f7a8dff43

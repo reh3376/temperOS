@@ -1,6 +1,7 @@
 #!/usr/bin/env bash
-# The test machine (ADR-066): builds stand-in images signed with throwaway keys, boots them in a
-# virtual machine with Secure Boot firmware and a software TPM, and judges what they did.
+# The test machine (ADR-066): builds stand-in images and the core image, signs them with throwaway
+# keys, boots them in a virtual machine with Secure Boot firmware and a software TPM, and judges
+# what they did.
 #
 #   tests/machine/run [--require-kvm] [--out FOLDER]
 #
@@ -64,15 +65,22 @@ command -v docker >/dev/null || problem "docker is not found, and the test machi
 workflow=$here/../../.github/workflows/ci.yml
 [ -f "$workflow" ] || problem "the CI workflow is not at $workflow, and the judge's own tests read it"
 
-# The two pins: the workshop's base image by digest, and the date of the archive snapshot.
+core=$here/../../os/core
+[ -f "$core/mkosi.conf" ] || problem "the core image's definition is not at $core"
+
+# The pins: the workshop's base image by digest, the date of the archive snapshot, and the commit
+# of mkosi's source with the hash of its archive.
 image=$(sed -n 's/^image=//p' "$here/workshop.pin")
 snapshot=$(sed -n 's/^snapshot=//p' "$here/workshop.pin")
+mkosi=$(sed -n 's/^mkosi=//p' "$here/workshop.pin")
+mkosi_sha256=$(sed -n 's/^mkosi_sha256=//p' "$here/workshop.pin")
 [ -n "$image" ] && [ -n "$snapshot" ] || problem "workshop.pin does not name an image and a snapshot"
+[ -n "$mkosi" ] && [ -n "$mkosi_sha256" ] || problem "workshop.pin does not name mkosi's commit and its archive's hash"
 
 id=$(date -u +%Y%m%dt%H%M%S)-$$
 tag=temperos-test-machine:$id
 volume=temperos-test-machine-$id
-kept_by_the_builder='description~="/opt/workshop/|/opt/test-machine|stage.py pins"'
+kept_by_the_builder='description~="/opt/workshop/|mkosi/archive/|/opt/core|/opt/test-machine|stage.py pins"'
 
 # Nothing of a run is kept: its containers, its work folder, its workshop and what Docker's
 # builder kept of the workshop's build are removed.
@@ -84,16 +92,18 @@ cleanup() {
   docker volume rm -f "$volume" >/dev/null 2>&1
   docker image rm -f "$tag" >/dev/null 2>&1
   # Docker's builder keeps every step of the workshop's build, about 2 GB a run, though
-  # --no-cache never reads it. Its records are found by the words of the workshop's own steps,
-  # and --all takes those too that an image shared a moment ago.
+  # --no-cache never reads it. Its records are found by the words of the workshop's own steps
+  # and of the archive it fetched, and --all takes those too that an image shared a moment ago.
   docker buildx prune --all --force --filter "$kept_by_the_builder" >/dev/null 2>&1
   exit "$status"
 }
 trap cleanup EXIT
 trap 'exit 130' INT TERM
 
-echo "test machine: the workshop, from $image at the snapshot of $snapshot"
+# The workshop is given two folders and no other: this one, and the core image's definition.
+echo "test machine: the workshop, from $image at the snapshot of $snapshot, with mkosi at $mkosi"
 docker build --no-cache --build-arg "BASE=$image" --build-arg "SNAPSHOT=$snapshot" \
+  --build-arg "MKOSI=$mkosi" --build-arg "MKOSI_SHA256=$mkosi_sha256" --build-context "core=$core" \
   --file "$here/workshop/Dockerfile" --tag "$tag" "$here" \
   || problem "the workshop was not built"
 docker volume create "$volume" >/dev/null
@@ -101,7 +111,8 @@ docker volume create "$volume" >/dev/null
 status=0
 
 # The build stage. mkosi needs the right to mount, and the network for the archive snapshot. The
-# private test keys are made here and deleted here.
+# private test keys are made here and deleted here. The core image is built here too, and like
+# everything else of a run it is removed at the run's end (ADR-069).
 docker run --rm --name "$volume-build" \
   --cap-add SYS_ADMIN --security-opt seccomp=unconfined --security-opt apparmor=unconfined \
   --volume "$volume:/work" "$tag" python3 -I stage.py build /work \

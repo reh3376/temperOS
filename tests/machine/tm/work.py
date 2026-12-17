@@ -31,6 +31,11 @@ class Work:
         return self.root / "standin"
 
     @property
+    def core(self):
+        """The core image: a signed disk for each variant built, and what the build said of it."""
+        return self.root / "core"
+
+    @property
     def runs(self):
         return self.root / "run"
 

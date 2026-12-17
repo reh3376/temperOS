@@ -5,15 +5,17 @@ told, where a private key may be, and that every check and every scenario is use
 import base64
 import contextlib
 import io
+import json
 import os
 import pathlib
 import re
+import shutil
 import tempfile
 import unittest
 from unittest import mock
 
 from tm import build, checks, judge, names, suite
-from tm.scenarios import SCENARIOS
+from tm.scenarios import CORE_SAID_ALL, SCENARIOS
 from tm.work import Work
 
 from .recorded import evidence, records
@@ -145,7 +147,15 @@ class Laws(unittest.TestCase):
             self.assertEqual(len(lines), 6)
             self.assertEqual(lines[-1], "  This is preparation. An exit criterion is met only by a recorded run on the bench (ADR-066).")
             for criterion, line in enumerate(lines[1:5], start=1):
-                self.assertRegex(line, rf"^  exit criterion {criterion}: \d+ of \d+ checks hold, on stand-in images signed with a throwaway key, in a virtual machine {where}$")
+                # A line says which of its checks read the core image. Every other one reads a stand-in.
+                core = [check.id for check in checks.CHECKS if check.criterion == criterion and suite.on_the_core_image(check)]
+                on = f"{len(core)} of them on the core image and the others on stand-in images," if core else "on stand-in images"
+                self.assertRegex(line, rf"^  exit criterion {criterion}: \d+ of \d+ checks hold, {on} signed with a throwaway key, in a virtual machine {where}$")
+        self.assertEqual([check.id for check in checks.CHECKS if suite.on_the_core_image(check)], ["c1-core-boot-generic"])
+        # A check that reads one stand-in beside the core image is not on the core image.
+        mixed = judge.Check("c1-x", 1, "a check", lambda runs: [], (("boot", "core-generic"), ("baseline", "setup-generic")),
+                            (judge.Control((("boot", "reset"),), "reset", "a reset"),))
+        self.assertFalse(suite.on_the_core_image(mixed))
         # It is said after the verdicts of every run, and main has one way out after them.
         source = (HOME / "tm" / "suite.py").read_text()
         self.assertEqual(source.count("for line in shows(outcomes, kvm):"), 1)
@@ -165,16 +175,73 @@ class Laws(unittest.TestCase):
                 self.assertEqual(scenarios[scenario.after].after, "", scenario.name)
                 self.assertIn(scenario.tpm, ("kept", "new"))
             self.assertRegex(scenario.word, r"^[a-z]{0,16}$")
+            # The power button is pressed for the core image and for nothing else: a stand-in is
+            # told its scenario and powers itself off.
+            self.assertEqual(scenario.button, CORE_SAID_ALL if scenario.disk.startswith("core:") else "", scenario.name)
+            self.assertRegex(scenario.disk, r"^(core:generic|standin:(pcr7|default)|[a-z-]+)$")
+
+    def test_the_core_image_gets_a_larger_disk_one_press_and_the_hosts_own_reading(self):
+        # The suite's own step that hands a scenario to the machine, with the tools it starts
+        # replaced: how large the disk is, what the boot is given, and what the judge will read.
+        built = {"usrhash": "ab" * 32, "id": "an-image", "version": "1.2.3", "variant": "generic"}
+        read = {"/EFI/Linux/one.efi": "usrhash=" + "ab" * 32 + " rw"}
+        by_name = {scenario.name: scenario for scenario in SCENARIOS}
+        with tempfile.TemporaryDirectory() as folder:
+            work = Work(pathlib.Path(folder))
+            for part in (work.core, work.small, work.stores, work.runs):
+                part.mkdir()
+            (work.core / "generic.raw").write_bytes(b"the image as it was built")
+            (work.core / "generic.json").write_text(json.dumps(built))
+            (work.small / "generic-own.raw").write_bytes(b"a small image")
+            for store in ("own", "setup"):
+                (work.stores / f"{store}.fd").write_bytes(store.encode())
+            asked = []
+            with mock.patch.object(suite, "copy", shutil.copyfile), mock.patch.object(suite, "signers", lambda work, disk: {}), \
+                 mock.patch.object(suite, "command_lines", lambda disk: asked.append(disk) or read), \
+                 mock.patch.object(suite.machine, "new_tpm", lambda tpm: None):
+                for name, store in (("core-generic", "own"), ("setup-core-generic", "setup")):
+                    run = work.runs / name
+                    run.mkdir()
+                    boot, given = suite.prepare(work, by_name[name], run)
+                    # The image ends where the build ended it. A node's disk is larger, and the
+                    # first boot makes the node's own partition in the room behind the image.
+                    self.assertEqual(suite.CORE_DISK, 12 * 1024 ** 3)
+                    self.assertEqual(boot.disks, (run / "disk.raw",))
+                    self.assertEqual(boot.disks[0].stat().st_size, suite.CORE_DISK)
+                    with open(boot.disks[0], "rb") as disk:
+                        self.assertEqual(disk.read(26), b"the image as it was built\0")
+                    self.assertEqual(boot.keystore.read_bytes(), store.encode())
+                    # One press, when the image has said everything, and nothing told to the image.
+                    self.assertEqual((boot.button, boot.limit, boot.may_reset), (CORE_SAID_ALL, 900, False))
+                    self.assertEqual((given["word"], given["witness"], given["from"]), ("", False, ""))
+                    # The judge reads what the build said it made, and what the host itself read
+                    # from the kernel image on this scenario's own disk.
+                    self.assertEqual((given["built"], given["command_lines"]), (built, read))
+                    self.assertEqual(asked[-1], run / "disk.raw")
+                # A stand-in keeps its size, is not pressed, and carries neither statement.
+                run = work.runs / "own-generic"
+                run.mkdir()
+                boot, given = suite.prepare(work, by_name["own-generic"], run)
+                self.assertEqual((boot.disks[0].read_bytes(), boot.button), (b"a small image", ""))
+                self.assertEqual(sorted(given), ["disk", "files", "from", "store", "tpm", "witness", "word"])
+                self.assertEqual(len(asked), 2)
 
     def test_the_check_ids_are_the_ones_others_store(self):
         self.assertEqual([check.id for check in checks.CHECKS], [
             "c1-boot-generic", "c1-boot-realtime", "c1-refuse-other-key", "c1-refuse-unsigned", "c1-refuse-altered",
-            "c1-refuse-kernel-image", "c2-modules-generic", "c2-modules-realtime", "c3-update-stays",
+            "c1-refuse-kernel-image", "c1-core-boot-generic", "c2-modules-generic", "c2-modules-realtime", "c3-update-stays",
             "c3-revert-by-boot-counting", "c3-revert-by-agent", "c4-disk-bound", "c4-unlock-after-update",
             "c4-locked-after-rotation"])
         for check in checks.CHECKS:
             self.assertEqual(check.id[:2], f"c{check.criterion}")
         self.assertEqual({check.criterion for check in checks.CHECKS}, {1, 2, 3, 4})
+        # Each check keeps its controls: one taken away would leave the check passing as before.
+        self.assertEqual([[control.must_report for control in check.controls] for check in checks.CHECKS], [
+            ["setup-mode", "reset", "platform-ring"], ["setup-mode", "wrong-kernel"], ["candidate-ran", "no-refusal"],
+            ["candidate-ran", "not-as-stated"], ["candidate-ran", "not-as-stated"], ["candidate-ran", "no-refusal"],
+            ["setup-mode", "no-report"], ["unsigned-module-loaded"], ["unsigned-module-loaded"],
+            ["not-marked-good", "reverted-by-agent"], ["no-crash", "marked-good"], ["no-revert", "not-marked-good"],
+            ["not-bound"], ["data-locked"], ["unlocked-after-rotation"]])
 
     def test_an_image_is_told_its_scenario_on_its_own_boot_partition(self):
         # Nothing reaches an image through the firmware's tables or a credential: the bench has no such channel.

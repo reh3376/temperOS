@@ -5,6 +5,7 @@ build stage for the image mkosi made. Everything checked is also printed.
 """
 
 import datetime
+import hashlib
 import json
 import pathlib
 import re
@@ -14,6 +15,8 @@ from . import names
 
 LISTS = pathlib.Path("/var/lib/apt/lists")
 NOT_INDEXES = {"lock", "partial", "auxfiles"}
+# Where the workshop's recipe leaves the archive of mkosi's source that it fetched.
+MKOSI_ARCHIVE = pathlib.Path("/opt/workshop/mkosi.tar.gz")
 
 
 def snapshot_problems(date, now):
@@ -142,6 +145,21 @@ def workshop_problems(snapshot):
     return problems
 
 
+def mkosi_problems(archive, program, pin):
+    """The mkosi that builds the core image is the pinned one. Docker's builder was told the hash
+    and is not taken at its word: the archive it fetched is hashed again here, and the program
+    must stand in the folder that carries the pinned commit in its name."""
+    if not archive.is_file():
+        return [f"the archive of mkosi's source is not at {archive}"]
+    problems = []
+    held = hashlib.sha256(archive.read_bytes()).hexdigest()
+    if held != pin:
+        problems.append(f"the archive of mkosi's source has the sha256 {held}, and workshop.pin says {pin}")
+    if not program.is_file():
+        problems.append(f"no mkosi was unpacked at the pinned commit: {program}")
+    return problems
+
+
 def fetch_problems(log, snapshot):
     """What mkosi's own apt printed: it fetched, from the snapshot only, and no fetch failed.
     mkosi's `apt-get update` ends with success after a failed fetch, so its output is read."""
@@ -173,11 +191,11 @@ def unanswered(output):
     return f"PROBLEM the archive did not answer. Fetches that failed: {len(silent)}. The first: {first}. Run again once it answers"
 
 
-def image_problems(manifest, log, lists, snapshot):
+def image_problems(manifest, log, lists, snapshot, title="the stand-in image"):
     """The image mkosi built: every package in it is the snapshot's, and apt read nothing else.
 
     `manifest` is mkosi's JSON manifest, `log` its output and `lists` the names of the index
-    files its apt kept."""
+    files its apt kept. `title` names the image where its packages are printed."""
     problems = lists_problems(lists, snapshot) + fetch_problems(log, snapshot)
     packages = {}
     for package in json.loads(manifest)["packages"]:
@@ -186,7 +204,7 @@ def image_problems(manifest, log, lists, snapshot):
     if len(packages) < 50:
         problems.append(f"the image's manifest lists only {len(packages)} packages")
     problems += held_to_snapshot(packages, snapshot)
-    show("the stand-in image", packages)
+    show(title, packages)
     return problems
 
 
@@ -196,10 +214,17 @@ def main(arguments):
         print(f"PROBLEM the workshop was built for {snapshot}, and workshop.pin says {names.PINS['snapshot']}")
         return 1
     problems = workshop_problems(snapshot)
+    mkosi = mkosi_problems(MKOSI_ARCHIVE, names.mkosi(), names.PINS["mkosi_sha256"])
+    if not mkosi:
+        said = subprocess.run([names.mkosi(), "--version"], capture_output=True, text=True)
+        print(f"the core image's mkosi, upstream's commit {names.PINS['mkosi']}: {(said.stdout + said.stderr).strip()}")
+        if said.returncode != 0:
+            mkosi.append(f"the pinned mkosi does not start: it ended with {said.returncode}")
+    problems += mkosi
     for problem in problems:
         print(f"PROBLEM {problem}")
     if problems:
-        print(f"the workshop is not held to the snapshot of {snapshot}: {len(problems)} problems")
+        print(f"the workshop is not held to its pins: {len(problems)} problems")
         return 1
-    print(f"the workshop is held to the snapshot of {snapshot}")
+    print(f"the workshop is held to the snapshot of {snapshot}, and its mkosi to the pinned commit")
     return 0

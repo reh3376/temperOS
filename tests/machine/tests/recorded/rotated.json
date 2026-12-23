@@ -3,7 +3,8 @@
  "ending": "POWER_OFF",
  "detail": "guest-shutdown",
  "resets": 0,
- "seconds": 68.2,
+ "seconds": 75.6,
+ "pressed": null,
  "given": {
   "disk": "standin:pcr7",
   "store": "rotated",
@@ -40,12 +41,12 @@
    {
     "name": "KEK",
     "guid": "8be4df61-93ca-11d2-aa0d-00e098032b8c",
-    "sha256": "1955fae9bb934795fb1d3bb355f07e3ed473fd9babb0f70cebf9e6606a55fe18"
+    "sha256": "b4cc989462b25e359b2688612d2a28563e3fafd23ba1428fb3a910c238c2bab7"
    },
    {
     "name": "PK",
     "guid": "8be4df61-93ca-11d2-aa0d-00e098032b8c",
-    "sha256": "1955fae9bb934795fb1d3bb355f07e3ed473fd9babb0f70cebf9e6606a55fe18"
+    "sha256": "b4cc989462b25e359b2688612d2a28563e3fafd23ba1428fb3a910c238c2bab7"
    },
    {
     "name": "SecureBootEnable",
@@ -55,7 +56,7 @@
    {
     "name": "db",
     "guid": "d719b2cb-3d3a-4596-a3bc-dad00e67656f",
-    "sha256": "bf3faf06a17e0dc5f841b7aed47913415bfe37bc1f8e65da3f5fe04e032149a6"
+    "sha256": "7077e9788dbf7daf9ef000e9c01bc9387b732cfdef6e70e1aefb75f4a14c13ee"
    },
    {
     "name": "dbx",
@@ -180,7 +181,7 @@
    {
     "name": "LoaderSystemToken",
     "guid": "4a67b082-0a4c-41cf-b6c7-440b29bb8c4f",
-    "sha256": "1e387d800992a528ada8a78381645a237525ac5169bc9df502fd75b53c667711"
+    "sha256": "9f0c21643d4dafb7e9ce5c965db9ee098d35bf08bfe2ce8356eb9501b311591e"
    }
   ],
   "boot_files": [
@@ -223,7 +224,7 @@
       "type": "pbkdf2",
       "hash": "sha512",
       "iterations": 1000,
-      "salt": "KnQ53y6gZyZIUzA0fuNJo6k90bD61wsSqrZdeHeGFPo="
+      "salt": "3VteZKxQS4Q6HgXCelR+aYzh3OjJc1904LOR5/l9Y8g="
      }
     }
    },
@@ -233,13 +234,13 @@
      "keyslots": [
       "0"
      ],
-     "tpm2-blob": "AJ4AIEHpkw+nxOSgKoLHugnj4yEbau5aeQlJYuhV0AZgX4DJABC3VTVvGulE7ubGAEGLEXWf+rOwsrNsXPYAQx8BgjWxP21VDxXoCE2ekH2xuynTZI7lyT4AqH8qJfzJ4CTEKbTMY181+FnBwIFLaX/qYQc+3rknVuJwN99hxPG+827BgEPSZZLFKwBhJyWIANYDP2tEK7c2tvK6sK8bKABOAAgACwAABBIAICqSffuw+9OgDLK8k81JVu6hHq77nKN0/8/NfW+c1sqjABAAIG38uyJNghzCgG3+PKslBn2z8/AmXepux6Wj38rUjqKM",
+     "tpm2-blob": "AJ4AIMHJzfmYXu442CWkenNsVNlUroU/ByQXIxPDKhFSlUE3ABCEfOy+hFuPz2avkP2sXMIi12BaO50dzUUw3OihbFHTBJWaADXsBcaDGlII2Mn8UkXfU6I5l3ZCvaPCQG9zzEE870DY79A6SF5NrBjFui0GNZeGTYiutQUrDh//2GmsPYUE/oTxBtW9Y8PvOnbExRA8g3BoHJRSmacxrwBOAAgACwAABBIAIJ/BvkpP/nn2zTAEl1yjh+Cq6RQNSQaeI0WI8h5K5OO0ABAAIDxpv6Guua0HNzn+q/fBHdn/YrdiCnUYgMfsQr8EmLhZ",
      "tpm2-pcrs": [
       7
      ],
      "tpm2-pcr-bank": "sha256",
-     "tpm2-policy-hash": "2a927dfbb0fbd3a00cb2bc93cd4956eea11eaefb9ca374ffcfcd7d6f9cd6caa3",
-     "tpm2_srk": "gQAAAQAiAAs7/nnXXfIp8c2DMG9DugZC0h/PwuSURfoFsbDSQzWp6wAAAAEAWgAjAAsAAwRyAAAABgCAAEMAEAADABAAIOz4I6ZN+93W+ezdaTcmVGG7WhSXB2Fpz17d73CId33CACBazMqV8aDnVSbEFnGzUqJKrZEZXC8ik7rSw5IicJ51TQ=="
+     "tpm2-policy-hash": "9fc1be4a4ffe79f6cd3004975ca387e0aae9140d49069e234588f21e4ae4e3b4",
+     "tpm2_srk": "gQAAAQAiAAuNQ9HbDqo+1oXW9sdoFt8yJ+SgvlpoTZs+boMcLIvaaAAAAAEAWgAjAAsAAwRyAAAABgCAAEMAEAADABAAIOsz/MelOlchjgYxr5duSWkCpggkmAV52eCRI5t/XlxkACA+PThKXc8j8+5M+4QN8RS+2K1Q2xTWR7efDllOcavPIA=="
     }
    },
    "segments": {
@@ -262,9 +263,9 @@
       "0"
      ],
      "hash": "sha256",
-     "iterations": 25761,
-     "salt": "XVxVvxPtg6m4y0gP+YkrkrLOGlVtiHoNIrK/NEHlL3c=",
-     "digest": "iy/QyK/SBN4pDWqrJfKhuyU5s8gf0HD3UQQzzwbUcNY="
+     "iterations": 8274,
+     "salt": "COrk2Pzl9+zpH4Hy1UX9tAHSMDXSVQSkr0gbHt64aPM=",
+     "digest": "qKa+thlh92dlaSXFiqgzard6BZ2laDtxhMogyYp8aXE="
     }
    },
    "config": {
@@ -275,13 +276,13 @@
  },
  "public": {
   "own": {
-   "key_id": "d33e46c51ed27e77be2d2708587035d446624a9d",
-   "list_hash": "1955fae9bb934795fb1d3bb355f07e3ed473fd9babb0f70cebf9e6606a55fe18"
+   "key_id": "3c779306ba59284640a2cf733c967aa6739c9d62",
+   "list_hash": "b4cc989462b25e359b2688612d2a28563e3fafd23ba1428fb3a910c238c2bab7"
   },
   "second": {
-   "key_id": "e9c69499fd6b82533b7dcd5b312a6e61978f562c",
-   "list_hash": "bf3faf06a17e0dc5f841b7aed47913415bfe37bc1f8e65da3f5fe04e032149a6"
+   "key_id": "f9e2946538bbdd49b22f36818c606d2a005333c6",
+   "list_hash": "7077e9788dbf7daf9ef000e9c01bc9387b732cfdef6e70e1aefb75f4a14c13ee"
   }
  },
- "console": "\u001b[2J\u001b[001;001H\u001b[=3h\u001b[2J\u001b[001;001H\u001b[2J\u001b[001;001H\u001b[8;042;160t\u001b[2J\u001b[001;001H\u001b[2J\u001b[001;001H\u001b[8;056;240t\u001b[2J\u001b[001;001HBdsDxe: loading Boot0002 \"UEFI Misc Device\" from PciRoot(0x0)/Pci(0x10,0x0)\r\nBdsDxe: starting Boot0002 \"UEFI Misc Device\" from PciRoot(0x0)/Pci(0x10,0x0)\r\n\u001bP+q6E616D65\u001b\\[    6.654616] systemd[1]: Failed to find module 'autofs4'\r\n\u001b[6n\u001b[32766;32766H\u001b[6n\u001b[!p\u001b]104\u001b\\\u001b[0m\u001b[?7h\u001b[1G\u001b[0J\u001b]3008;start=376c9730466d46048829842bff89f175;user=root;hostname=standin;machineid=53183abba9014120af20860a1096d5b9;bootid=5143ef567d8c47d6a9731d7f0df0b485;pid=1;pidfdid=1;comm=systemd;type=boot\u001b\\[\u001b[0;1;38:5:185mUNSUPP\u001b[0m] Starting of \u001b[0;1;39mproc-sys-fs-binfmt_mis\u2026\u001b[0mSystem Automount Point unsupported.\r\r\n\u001bP+q6E616D65\u001b\\\u001b[6n\u001b[32766;32766H\u001b[6n\u001b[!p\u001b]104\u001b\\\u001b[0m\u001b[?7h\u001b[1G\u001b[0J\u001b]3008;start=783900ae0acd400c9a2daa023b9ea938;user=root;hostname=standin;machineid=50b51e8c03e94bdb81d5b21d26166498;bootid=5143ef567d8c47d6a9731d7f0df0b485;pid=1;pidfdid=1;comm=systemd;type=boot\u001b\\[\u001b[0;1;31mFAILED\u001b[0m] Failed to start \u001b[0;1;39msystemd-cryptsetup\u2026vice\u001b[0m - Cryptography Setup for data.\r\r\n[\u001b[0;1;38:5:185mDEPEND\u001b[0m] Dependency failed for \u001b[0;1;39mdev-mapper-data.device\u001b[0m - /dev/mapper/data.\r\r\n[\u001b[0;1;38:5:185mDEPEND\u001b[0m] Dependency failed for \u001b[0;1;39mdata.mount\u001b[0m - /data.\r\r\n[\u001b[0;1;38:5:185mDEPEND\u001b[0m] Dependency failed for \u001b[0;1;39msystemd-fsck\u2026\u001b[0me System Check on /dev/mapper/data.\r\r\n[\u001b[0;1;31mFAILED\u001b[0m] Failed to start \u001b[0;1;39msystemd-pcrlock-ma\u2026licy.service\u001b[0m - Make TPM PCR Policy.\r\r\nREPORT v=1 role=standin phase=facts scenario=none version=3 boot=none secureboot=1 setupmode=0 tpm=2 pcr7=C833F36486014AD0 data=locked entry=standin_3.efi bootcount=none blessed=clean entries=standin-7.0.0-48-generic.efi,standin_3.efi rejected=none failed=systemd-cryptsetup@data.service,systemd-pcrlock-make-policy.service up=40.12\r\nREPORT v=1 role=standin phase=keys version=3 boot=none platform=1 machine=0 secondary=1 builtin=5 mok=none ids=100437bb6de6e469b581e61cd66bce3ef4ed53af,14df34d1a87cf37625abec039ef2bf521249b969,242ade75ac4a15e50d50c84b0d45ff3eae707a03,365188c1d374d6b07c3c8f240f8ef722433d6a8b,4627603d2357a2a3f81006370894c221175893e9,4cf046892d6fd3c9a5b03f98d845f90851dc6a8c,61482aa2830d0ab2ad5af10b7250da9033ddcef0,61c038651aabdcf94bd0ac7ff06c7248db18c600,88f752e560a1e0737e31163a466ad7b70a850c19,a23db256491c2af7fc869785ac46390e41808e9c,a8d54bbb3825cfb94fa13c9f8a594a195c107b8d,c0746fd6c5da3ae827864651ad66ae47fe24b3e8,c1d57b8f6b743f23ee41f4f7ee292f06eecadfb9,d541cef61dc7e793b7eb7e899970a2eef0b5dc8c,e9c69499fd6b82533b7dcd5b312a6e61978f562c\r\nREPORT v=1 role=standin phase=log unit=cryptsetup text=TPM_policy_does_not_match_current_system_state._Either_system_has_been_tampered_with_or_policy_out-of-date:_Operation_not_permitted\r\nREPORT v=1 role=standin phase=log unit=cryptsetup text=No_passphrase_or_recovery_key_registered.\r\nREPORT v=1 role=standin phase=log unit=cryptsetup text=systemd-cryptsetup_data.service:_Main_process_exited,_code_exited,_status_1_FAILURE\r\nREPORT v=1 role=standin phase=log unit=cryptsetup text=systemd-cryptsetup_data.service:_Failed_with_result__exit-code_.\r\n\u001b[!p\u001b]104\u001b\\\u001b[0m\u001b[?7h\u001b[1G\u001b[0J\u001b[6n\u001b[32766;32766H\u001b[6nREPORT v=1 role=standin phase=log unit=cryptsetup text=Failed_to_start_systemd-cryptsetup_data.service_-_Cryptography_Setup_for_data.\r\nREPORT v=1 role=standin phase=log unit=cryptsetup text=systemd-cryptsetup_data.service:_Consumed_1.112s_CPU_time_over_1.860s_wall_clock_time,_3.1M_memory_peak.\r\n\u001b[!p\u001b]104\u001b\\\u001b[0m\u001b[?7h\u001b[1G\u001b[0J\u001b[6n\u001b[32766;32766H\u001b[6n\u001b]3008;start=2d836a7129e4481e8fbc7a119b0f2ce2;user=root;hostname=standin;machineid=50b51e8c03e94bdb81d5b21d26166498;bootid=5143ef567d8c47d6a9731d7f0df0b485;pid=378;pidfdid=140;comm=(agetty);servicename=serial-getty@ttyS0.service;invocationid=222d363c0d214ddaa58a2a8200610862;type=service\u001b\\\u001bP+q6E616D65\u001b\\REPORT v=1 role=standin phase=agent version=3 boot=none health=pass agent=kept entry=standin_3.efi blessed=clean entries=standin-7.0.0-48-generic.efi,standin_3.efi rejected=none up=43.19\r\nREPORT v=1 role=standin phase=step version=3 boot=none step=end:data-not-mounted entries=standin-7.0.0-48-generic.efi,standin_3.efi rejected=none\r\n\u001b[!p\u001b]104\u001b\\\u001b[0m\u001b[?7h\u001b[1G\u001b[0J\u001b[6n\u001b[32766;32766H\u001b[6n\u001b]3008;end=2d836\u001b]3008;end=783900ae0acd400c9a2daa023b9ea938\u001b\\[   45.520995] reboot: Power down\r\n"
+ "console": "\u001b[2J\u001b[001;001H\u001b[=3h\u001b[2J\u001b[001;001H\u001b[2J\u001b[001;001H\u001b[8;042;160t\u001b[2J\u001b[001;001H\u001b[2J\u001b[001;001H\u001b[8;056;240t\u001b[2J\u001b[001;001HBdsDxe: loading Boot0002 \"UEFI Misc Device\" from PciRoot(0x0)/Pci(0x10,0x0)\r\nBdsDxe: starting Boot0002 \"UEFI Misc Device\" from PciRoot(0x0)/Pci(0x10,0x0)\r\n\u001bP+q6E616D65\u001b\\[    7.006371] systemd[1]: Failed to find module 'autofs4'\r\n\u001b[6n\u001b[32766;32766H\u001b[6n\u001b[!p\u001b]104\u001b\\\u001b[0m\u001b[?7h\u001b[1G\u001b[0J\u001b]3008;start=8ca2ebd232844c37a5d794ccc3c1bbbf;user=root;hostname=standin;machineid=74d6aa0a3b2b4f60851815a7ff623d5b;bootid=87dd650be1e541bc8743e5bbb61371e4;pid=1;pidfdid=1;comm=systemd;type=boot\u001b\\[\u001b[0;1;38:5:185mUNSUPP\u001b[0m] Starting of \u001b[0;1;39mproc-sys-fs-binfmt_mis\u2026\u001b[0mSystem Automount Point unsupported.\r\r\n\u001bP+q6E616D65\u001b\\\u001b[6n\u001b[32766;32766H\u001b[6n\u001b[!p\u001b]104\u001b\\\u001b[0m\u001b[?7h\u001b[1G\u001b[0J\u001b]3008;start=8cca02662cab485b9e67e6178d23a804;user=root;hostname=standin;machineid=ef37b4bae0b445ba8b62e59718104659;bootid=87dd650be1e541bc8743e5bbb61371e4;pid=1;pidfdid=1;comm=systemd;type=boot\u001b\\[\u001b[0;1;31mFAILED\u001b[0m] Failed to start \u001b[0;1;39msystemd-cryptsetup\u2026vice\u001b[0m - Cryptography Setup for data.\r\r\n[\u001b[0;1;38:5:185mDEPEND\u001b[0m] Dependency failed for \u001b[0;1;39mdev-mapper-data.device\u001b[0m - /dev/mapper/data.\r\r\n[\u001b[0;1;38:5:185mDEPEND\u001b[0m] Dependency failed for \u001b[0;1;39mdata.mount\u001b[0m - /data.\r\r\n[\u001b[0;1;38:5:185mDEPEND\u001b[0m] Dependency failed for \u001b[0;1;39msystemd-fsck\u2026\u001b[0me System Check on /dev/mapper/data.\r\r\n[\u001b[0;1;31mFAILED\u001b[0m] Failed to start \u001b[0;1;39msystemd-pcrlock-ma\u2026licy.service\u001b[0m - Make TPM PCR Policy.\r\r\nREPORT v=1 role=standin phase=facts scenario=none version=3 boot=none secureboot=1 setupmode=0 tpm=2 pcr7=49A7EB99632A900B data=locked entry=standin_3.efi bootcount=none blessed=clean entries=standin-7.0.0-48-generic.efi,standin_3.efi rejected=none failed=systemd-cryptsetup@data.service,systemd-pcrlock-make-policy.service up=48.03\r\nREPORT v=1 role=standin phase=keys version=3 boot=none platform=1 machine=0 secondary=1 builtin=5 mok=none ids=100437bb6de6e469b581e61cd66bce3ef4ed53af,14df34d1a87cf37625abec039ef2bf521249b969,242ade75ac4a15e50d50c84b0d45ff3eae707a03,365188c1d374d6b07c3c8f240f8ef722433d6a8b,4627603d2357a2a3f81006370894c221175893e9,4cf046892d6fd3c9a5b03f98d845f90851dc6a8c,61482aa2830d0ab2ad5af10b7250da9033ddcef0,61c038651aabdcf94bd0ac7ff06c7248db18c600,88f752e560a1e0737e31163a466ad7b70a850c19,a23db256491c2af7fc869785ac46390e41808e9c,a8d54bbb3825cfb94fa13c9f8a594a195c107b8d,c0746fd6c5da3ae827864651ad66ae47fe24b3e8,c1d57b8f6b743f23ee41f4f7ee292f06eecadfb9,d541cef61dc7e793b7eb7e899970a2eef0b5dc8c,f9e2946538bbdd49b22f36818c606d2a005333c6\r\nREPORT v=1 role=standin phase=log unit=cryptsetup text=TPM_policy_does_not_match_current_system_state._Either_system_has_been_tampered_with_or_policy_out-of-date:_Operation_not_permitted\r\nREPORT v=1 role=standin phase=log unit=cryptsetup text=No_passphrase_or_recovery_key_registered.\r\nREPORT v=1 role=standin phase=log unit=cryptsetup text=systemd-cryptsetup_data.service:_Main_process_exited,_code_exited,_status_1_FAILURE\r\nREPORT v=1 role=standin phase=log unit=cryptsetup text=systemd-cryptsetup_data.service:_Failed_with_result__exit-code_.\r\nREPORT v=1 role=standin phase=log unit=cryptsetup text=Failed_to_start_systemd-cryptsetup_data.service_-_Cryptography_Setup_for_data.\r\nREPORT v=1 role=standin phase=log unit=cryptsetup text=systemd-cryptsetup_data.service:_Consumed_1.085s_CPU_time_over_1.860s_wall_clock_time,_3M_memory_peak.\r\nREPORT v=1 role=standin phase=agent version=3 boot=none health=pass agent=kept entry=standin_3.efi blessed=clean entries=standin-7.0.0-48-generic.efi,standin_3.efi rejected=none up=50.36\r\nREPORT v=1 role=standin phase=step version=3 boot=none step=end:data-not-mounted entries=standin-7.0.0-48-generic.efi,standin_3.efi rejected=none\r\n\u001b[!p\u001b]104\u001b\\\u001b[0m\u001b[?7h\u001b[1G\u001b[0J\u001b[6n\u001b[32766;32766H\u001b[6n\u001b]3008;end=8cca02662cab485b9e67e6178d23a804\u001b\\[   53.967760] reboot: Power down\r\n"
 }

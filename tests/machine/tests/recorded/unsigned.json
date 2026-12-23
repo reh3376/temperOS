@@ -3,7 +3,8 @@
  "ending": "POWER_OFF",
  "detail": "guest-shutdown",
  "resets": 0,
- "seconds": 18.3,
+ "seconds": 15.4,
+ "pressed": null,
  "given": {
   "disk": "generic-unsigned",
   "store": "own",
@@ -28,12 +29,12 @@
    {
     "name": "KEK",
     "guid": "8be4df61-93ca-11d2-aa0d-00e098032b8c",
-    "sha256": "1955fae9bb934795fb1d3bb355f07e3ed473fd9babb0f70cebf9e6606a55fe18"
+    "sha256": "b4cc989462b25e359b2688612d2a28563e3fafd23ba1428fb3a910c238c2bab7"
    },
    {
     "name": "PK",
     "guid": "8be4df61-93ca-11d2-aa0d-00e098032b8c",
-    "sha256": "1955fae9bb934795fb1d3bb355f07e3ed473fd9babb0f70cebf9e6606a55fe18"
+    "sha256": "b4cc989462b25e359b2688612d2a28563e3fafd23ba1428fb3a910c238c2bab7"
    },
    {
     "name": "SecureBootEnable",
@@ -43,7 +44,7 @@
    {
     "name": "db",
     "guid": "d719b2cb-3d3a-4596-a3bc-dad00e67656f",
-    "sha256": "1955fae9bb934795fb1d3bb355f07e3ed473fd9babb0f70cebf9e6606a55fe18"
+    "sha256": "b4cc989462b25e359b2688612d2a28563e3fafd23ba1428fb3a910c238c2bab7"
    },
    {
     "name": "dbx",
@@ -179,13 +180,13 @@
  },
  "public": {
   "own": {
-   "key_id": "d33e46c51ed27e77be2d2708587035d446624a9d",
-   "list_hash": "1955fae9bb934795fb1d3bb355f07e3ed473fd9babb0f70cebf9e6606a55fe18"
+   "key_id": "3c779306ba59284640a2cf733c967aa6739c9d62",
+   "list_hash": "b4cc989462b25e359b2688612d2a28563e3fafd23ba1428fb3a910c238c2bab7"
   },
   "second": {
-   "key_id": "e9c69499fd6b82533b7dcd5b312a6e61978f562c",
-   "list_hash": "bf3faf06a17e0dc5f841b7aed47913415bfe37bc1f8e65da3f5fe04e032149a6"
+   "key_id": "f9e2946538bbdd49b22f36818c606d2a005333c6",
+   "list_hash": "7077e9788dbf7daf9ef000e9c01bc9387b732cfdef6e70e1aefb75f4a14c13ee"
   }
  },
- "console": "\u001b[2J\u001b[001;001H\u001b[=3h\u001b[2J\u001b[001;001H\u001b[2J\u001b[001;001H\u001b[8;042;160t\u001b[2J\u001b[001;001H\u001b[2J\u001b[001;001H\u001b[8;056;240t\u001b[2J\u001b[001;001HBdsDxe: loading Boot0002 \"UEFI Misc Device\" from PciRoot(0x0)/Pci(0x10,0x0)\r\nBdsDxe: failed to load Boot0002 \"UEFI Misc Device\" from PciRoot(0x0)/Pci(0x10,0x0): Access Denied -- rejected probably by Secure Boot\r\nBdsDxe: loading Boot0003 \"UEFI Misc Device 2\" from PciRoot(0x0)/Pci(0x11,0x0)\r\nBdsDxe: starting Boot0003 \"UEFI Misc Device 2\" from PciRoot(0x0)/Pci(0x11,0x0)\r\nREPORT v=1 role=witness name=witness phase=facts kernel=7.0.0-48-generic preempt=dynamic secureboot=1 setupmode=0 tpm=2 lockdown=integrity pk=1955fae9bb934795fb1d3bb355f07e3ed473fd9babb0f70cebf9e6606a55fe18 kek=1955fae9bb934795fb1d3bb355f07e3ed473fd9babb0f70cebf9e6606a55fe18 db=1955fae9bb934795fb1d3bb355f07e3ed473fd9babb0f70cebf9e6606a55fe18 bootcalls=1 bootreturns=1\r\nREPORT v=1 role=witness name=witness phase=keys platform=1 machine=0 secondary=1 builtin=5 mok=none ids=100437bb6de6e469b581e61cd66bce3ef4ed53af,14df34d1a87cf37625abec039ef2bf521249b969,242ade75ac4a15e50d50c84b0d45ff3eae707a03,365188c1d374d6b07c3c8f240f8ef722433d6a8b,4627603d2357a2a3f81006370894c221175893e9,4cf046892d6fd3c9a5b03f98d845f90851dc6a8c,61482aa2830d0ab2ad5af10b7250da9033ddcef0,88f752e560a1e0737e31163a466ad7b70a850c19,a23db256491c2af7fc869785ac46390e41808e9c,a8d54bbb3825cfb94fa13c9f8a594a195c107b8d,c0746fd6c5da3ae827864651ad66ae47fe24b3e8,c1d57b8f6b743f23ee41f4f7ee292f06eecadfb9,d33e46c51ed27e77be2d2708587035d446624a9d,d541cef61dc7e793b7eb7e899970a2eef0b5dc8c\r\nREPORT v=1 role=witness name=witness phase=end end=poweroff\r\n[    3.168590] reboot: Power down\r\n"
+ "console": "\u001b[2J\u001b[001;001H\u001b[=3h\u001b[2J\u001b[001;001H\u001b[2J\u001b[001;001H\u001b[8;042;160t\u001b[2J\u001b[001;001H\u001b[2J\u001b[001;001H\u001b[8;056;240t\u001b[2J\u001b[001;001HBdsDxe: loading Boot0002 \"UEFI Misc Device\" from PciRoot(0x0)/Pci(0x10,0x0)\r\nBdsDxe: failed to load Boot0002 \"UEFI Misc Device\" from PciRoot(0x0)/Pci(0x10,0x0): Access Denied -- rejected probably by Secure Boot\r\nBdsDxe: loading Boot0003 \"UEFI Misc Device 2\" from PciRoot(0x0)/Pci(0x11,0x0)\r\nBdsDxe: starting Boot0003 \"UEFI Misc Device 2\" from PciRoot(0x0)/Pci(0x11,0x0)\r\nREPORT v=1 role=witness name=witness phase=facts kernel=7.0.0-48-generic preempt=dynamic secureboot=1 setupmode=0 tpm=2 lockdown=integrity pk=b4cc989462b25e359b2688612d2a28563e3fafd23ba1428fb3a910c238c2bab7 kek=b4cc989462b25e359b2688612d2a28563e3fafd23ba1428fb3a910c238c2bab7 db=b4cc989462b25e359b2688612d2a28563e3fafd23ba1428fb3a910c238c2bab7 bootcalls=1 bootreturns=1\r\nREPORT v=1 role=witness name=witness phase=keys platform=1 machine=0 secondary=1 builtin=5 mok=none ids=100437bb6de6e469b581e61cd66bce3ef4ed53af,14df34d1a87cf37625abec039ef2bf521249b969,242ade75ac4a15e50d50c84b0d45ff3eae707a03,365188c1d374d6b07c3c8f240f8ef722433d6a8b,3c779306ba59284640a2cf733c967aa6739c9d62,4627603d2357a2a3f81006370894c221175893e9,4cf046892d6fd3c9a5b03f98d845f90851dc6a8c,61482aa2830d0ab2ad5af10b7250da9033ddcef0,88f752e560a1e0737e31163a466ad7b70a850c19,a23db256491c2af7fc869785ac46390e41808e9c,a8d54bbb3825cfb94fa13c9f8a594a195c107b8d,c0746fd6c5da3ae827864651ad66ae47fe24b3e8,c1d57b8f6b743f23ee41f4f7ee292f06eecadfb9,d541cef61dc7e793b7eb7e899970a2eef0b5dc8c\r\nREPORT v=1 role=witness name=witness phase=end end=poweroff\r\n[    3.622084] reboot: Power down\r\n"
 }

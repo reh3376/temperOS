@@ -4,15 +4,18 @@ It runs in a container that has the network and the one capability mkosi needs. 
 runs in another, with neither, and with no key: what a rotation boots was signed here, ahead
 (ADR-066, "Where it runs" and "Keys").
 
-Two stand-ins are built. Neither is temperOS.
+Two stand-ins are built, and neither is temperOS. The third image is.
 
 - The small images are Ubuntu's two kernels with busybox and `small/init`. They carry criteria 1
   and 2: booting under our own key, refusals, and module signatures.
 - The full stand-in is built with mkosi from `standin/`: systemd, systemd-boot, a unified kernel
   image and a data partition bound to the TPM. It carries criteria 3 and 4.
+- The core image is built from the repository's `os/core/` with upstream's mkosi at the commit
+  of `workshop.pin`, as that folder's README says, and signed here with the run's key.
 """
 
 import base64
+import datetime
 import hashlib
 import json
 import pathlib
@@ -92,27 +95,6 @@ def files_holding(root, marks):
                     break
                 tail = window[-longest:]
     return found
-
-
-# Parts of a PE file, read with nothing but the standard library.
-
-def pe_section(program, name):
-    """Where a named section's data lies in a PE file: (offset, length)."""
-    (pe,) = struct.unpack_from("<I", program, 0x3c)
-    count, = struct.unpack_from("<H", program, pe + 6)
-    optional, = struct.unpack_from("<H", program, pe + 20)
-    for index in range(count):
-        at = pe + 24 + optional + 40 * index
-        if program[at:at + 8].rstrip(b"\0") == name.encode():
-            virtual, _, raw, pointer = struct.unpack_from("<IIII", program, at + 8)
-            return pointer, min(virtual, raw)
-    raise RuntimeError(f"no section {name}")
-
-
-def section_text(path, name):
-    program = pathlib.Path(path).read_bytes()
-    at, length = pe_section(program, name)
-    return program[at:at + length].rstrip(b"\0").decode()
 
 
 # Small pieces shared by both stand-ins.
@@ -223,7 +205,7 @@ def small_images(work):
     # Signed with our key, then changed: one letter of the name in its os-release section.
     altered = image("generic-altered", "generic", "candidate", own)
     program = bytearray(altered.read_bytes())
-    at, length = pe_section(program, ".osrel")
+    at, length = artefacts.pe_section(program, ".osrel")
     letter = program.index(OS_NAME, at, at + length)
     program[letter] ^= 0x20
     altered.write_bytes(program)
@@ -276,6 +258,15 @@ def mkosi(definition, binding, log):
     return text
 
 
+def snapshot_sources(definition, snapshot):
+    """Gives a definition its apt sources: the snapshot and nothing else."""
+    # mkosi reads its apt sources under this one name. Under any other it adds Ubuntu's live archive.
+    sources = definition / "mkosi.sandbox/etc/apt/sources.list.d/mkosi.sources"
+    sources.parent.mkdir(parents=True, exist_ok=True)
+    sources.write_text(f"Types: deb\nURIs: {names.archive_url(snapshot)}\nSuites: {names.UBUNTU['ARCHIVE_SUITES']}\n"
+                       f"Components: {names.UBUNTU['ARCHIVE_COMPONENTS']}\nSigned-By: {names.UBUNTU['ARCHIVE_KEYRING']}\n")
+
+
 def sign_boot_partition(disk, key, certificate, scratch):
     """Signs every EFI program under /EFI on a disk's boot partition, in place. Returns them:
     {path: the signed file}."""
@@ -301,11 +292,7 @@ def standin(work):
     definition = work.standin / "def"
     # The links under multi-user.target.wants are what enables the stand-in's units: keep them links.
     shutil.copytree(names.HOME / "standin", definition, symlinks=True)
-    # mkosi reads its apt sources under this one name. Under any other it adds Ubuntu's live archive.
-    sources = definition / "mkosi.sandbox/etc/apt/sources.list.d/mkosi.sources"
-    sources.parent.mkdir(parents=True, exist_ok=True)
-    sources.write_text(f"Types: deb\nURIs: {names.archive_url(snapshot)}\nSuites: {names.UBUNTU['ARCHIVE_SUITES']}\n"
-                       f"Components: {names.UBUNTU['ARCHIVE_COMPONENTS']}\nSigned-By: {names.UBUNTU['ARCHIVE_KEYRING']}\n")
+    snapshot_sources(definition, snapshot)
     own = (work.keys / "own.key", work.public / "own.crt")
     second = (work.keys / "second.key", work.public / "second.crt")
     scratch = work.standin / "scratch"
@@ -322,8 +309,8 @@ def standin(work):
 
     # The updates: the same kernel and initrd under a new version, each with its own command line.
     first = out / "standin_1.efi"
-    command_line, uname = section_text(first, ".cmdline"), section_text(first, ".uname")
-    base_release = section_text(first, ".osrel")
+    command_line, uname = artefacts.section_text(first, ".cmdline"), artefacts.section_text(first, ".uname")
+    base_release = artefacts.section_text(first, ".osrel")
     updates = {"standin_2-crash": (2, "standin.boot=crash panic=5"),
                "standin_2-unhealthy": (2, "standin.health=fail"),
                "standin_3": (3, "")}
@@ -369,6 +356,81 @@ def standin(work):
     say(f"full stand-in: two disks, {len(updates)} updates, {len(list(rotated.iterdir()))} boot files signed ahead for the rotation")
 
 
+# The core image.
+
+CORE_VARIANTS = ("generic",)
+
+
+def core_command(release, variant, snapshot, packages):
+    """mkosi's command line for one variant of the core image, as os/core/README.md gives it. The
+    name and the version are the definition's own, and every file's time is the snapshot's date,
+    so the same inputs give the same image."""
+    when = datetime.datetime.strptime(snapshot, "%Y%m%dT%H%M%SZ").replace(tzinfo=datetime.timezone.utc)
+    return [names.mkosi(), "--force", f"--profile={variant}", f"--image-id={release['ID']}",
+            f"--image-version={release['VERSION_ID']}", f"--source-date-epoch={int(when.timestamp())}",
+            f"--package-cache-directory={packages}",
+            # Not to build faster: every build starts from a new folder. With it mkosi keeps the
+            # index files its apt read, and they are held to the snapshot below.
+            "--incremental=yes", "--cache-directory=cache", "build"]
+
+
+# What can be in the definition's folder and is never the definition: the folders a build in
+# place leaves there, a developer's own settings, which mkosi reads when it finds them, and a file
+# manager's notes. The definition's .dockerignore keeps the same names out of the workshop.
+LEFT_BY_HAND = ("out", "pkgcache", "cache", "mkosi.local", "mkosi.local.conf")
+LEFT_ANYWHERE = (".DS_Store",)
+
+
+def not_the_definition(top):
+    """For shutil.copytree: the names above. The first five are left out of the definition's own
+    folder only, because a folder of that name deeper in it is the image's."""
+    def aside(folder, entries):
+        here = LEFT_BY_HAND if pathlib.Path(folder) == pathlib.Path(top) else ()
+        return {entry for entry in entries if entry in here or entry in LEFT_ANYWHERE}
+    return aside
+
+
+def core(work):
+    """Builds each variant of the core image from a copy of its definition, holds what went into
+    it to the snapshot, and signs its boot files with the run's key."""
+    snapshot = names.PINS["snapshot"]
+    if not names.mkosi().exists():
+        raise RuntimeError(f"the workshop holds no mkosi at the commit of workshop.pin: {names.mkosi()}")
+    work.core.mkdir()
+    scratch, packages = work.core / "scratch", work.core / "packages"
+    scratch.mkdir()
+    packages.mkdir()
+    own = (work.keys / "own.key", work.public / "own.crt")
+    release = names.assignments(names.core() / "mkosi.extra/usr/lib/os-release")
+    name = f"{release['ID']}_{release['VERSION_ID']}"
+    for variant in CORE_VARIANTS:
+        definition = work.core / f"def-{variant}"
+        shutil.copytree(names.core(), definition, symlinks=True, ignore=not_the_definition(names.core()))
+        snapshot_sources(definition, snapshot)
+        began = time.monotonic()
+        log = run(*core_command(release, variant, snapshot, packages), cwd=definition,
+                  log=work.core / f"mkosi-{variant}.log")
+        say(f"mkosi built the core image ({variant}) in {time.monotonic() - began:.0f} s")
+        out = definition / "out"
+        lists = {path.name for path in definition.glob("cache/*/lib/apt/lists/*")}
+        problems = pins.image_problems((out / f"{name}.manifest").read_text(), log, lists, snapshot,
+                                       f"the core image ({variant})")
+        if problems:
+            raise RuntimeError(noted(f"the core image ({variant}) is not held to the snapshot:\n" + "\n".join(problems), log))
+        disk = work.core / f"{variant}.raw"
+        run("cp", "--sparse=always", out / f"{name}.raw", disk)
+        sign_boot_partition(disk, *own, scratch)
+        # What the build says of the image, for the judge: the dm-verity hash of its /usr.
+        (work.core / f"{variant}.json").write_text(json.dumps(
+            {"usrhash": (out / f"{name}.roothash").read_text().strip(), "id": release["ID"],
+             "version": release["VERSION_ID"], "variant": variant}) + "\n")
+        shutil.copyfile(work.core / f"mkosi-{variant}.log", work.out / f"mkosi-core-{variant}.log")
+        shutil.rmtree(definition)
+        say(f"the core image ({variant}) is held to the snapshot of {snapshot}, and its boot files are signed")
+    shutil.rmtree(scratch)
+    shutil.rmtree(packages)
+
+
 def main(folder):
     work = Work(pathlib.Path(folder))
     began = time.monotonic()
@@ -386,6 +448,7 @@ def main(folder):
         small_images(work)
         key_stores(work)
         standin(work)
+        core(work)
     except (RuntimeError, subprocess.CalledProcessError, OSError) as error:
         say(f"PROBLEM the build stage failed: {error}")
         return 1

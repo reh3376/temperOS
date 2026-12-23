@@ -36,7 +36,7 @@ IEC 62443-4-1 sets 47 requirements for a secure development lifecycle, in eight 
 
 | Id | What it asks, in short | What is on file | What is missing |
 |---|---|---|---|
-| SVV-2 | Each mitigation of the threat model is tested | The reader's [threat model](../../agents/c14n/THREAT-MODEL.md), section 6, names the tests that hold each threat, and a test fails when a named test is not one the test binary runs. The test machine's [threat model](../../tests/machine/THREAT-MODEL.md) does the same, with a test of its own. No test shows that a named test can fail for the reason the model gives | Seven open gaps in the reader's model and six in the test machine's, where nothing is tested |
+| SVV-2 | Each mitigation of the threat model is tested | The reader's [threat model](../../agents/c14n/THREAT-MODEL.md), section 6, names the tests that hold each threat, and a test fails when a named test is not one the test binary runs. The test machine's [threat model](../../tests/machine/THREAT-MODEL.md) does the same, with a test of its own. No test shows that a named test can fail for the reason the model gives | Seven open gaps in the reader's model and eight in the test machine's, where nothing is tested |
 | SVV-3 | Testing for vulnerabilities, fuzzing included | Two fuzz runs and a measurement of time and memory, made once by hand, in the reader's [threat model](../../agents/c14n/THREAT-MODEL.md), section 10 | Nothing repeats them. The fuzz target is not in the repository (gap G-01) |
 
 ## Practice 6: management of security-related issues

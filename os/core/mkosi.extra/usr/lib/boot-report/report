@@ -1,0 +1,54 @@
+#!/bin/sh
+# Says what this boot sees, as fact lines in the journal and on the console (ADR-066):
+#   REPORT v=1 role=core phase=facts key=value ...      and the same for phase=keys and phase=end
+# A value holds no space. The script writes no file, changes nothing and judges nothing: the test
+# machine reads these lines from outside the machine, and the bench will read the same ones.
+EV=/sys/firmware/efi/efivars
+G=8be4df61-93ca-11d2-aa0d-00e098032b8c   # the firmware's global variables
+D=d719b2cb-3d3a-4596-a3bc-dad00e67656f   # the image security database
+say() { echo "REPORT v=1 role=core $*"; }
+byte() { if [ -e "$EV/$1-$G" ]; then od -An -tu1 "$EV/$1-$G" | awk '{print $5; exit}'; else echo absent; fi; }
+sum() { if [ -e "$EV/$1" ]; then tail -c +5 "$EV/$1" | sha256sum | cut -c1-64; else echo absent; fi; }
+# How many keys the kernel holds on one of its key rings.
+ring() {
+  n=$(awk -v r="$1:" '$8 == "keyring" && $9 == r { print $10; exit }' /proc/keys)
+  case $n in empty) echo 0;; "") echo absent;; *) echo "$n";; esac
+}
+word() { tr ' ' '\n' < /proc/cmdline | sed -n "s/^$1=//p" | tail -1; }
+# The command line the kernel was given, its words with one space between them, as a hash: whoever
+# holds the signed kernel image can tell whether anything was added to what it carries.
+line() { tr -s ' \t\n' ' ' < /proc/cmdline | sed 's/^ //; s/ $//' | tr -d '\n' | sha256sum | cut -c1-64; }
+kind() { k=$(findmnt -n -o FSTYPE "$1" 2>/dev/null); echo "${k:-none}"; }
+
+if [ "$1" = end ]; then
+  # Run when the unit is stopped. Which target is on its way says how the machine is ending.
+  jobs=$(systemctl list-jobs --no-legend 2>/dev/null)
+  case "$jobs" in *poweroff.target*) say "phase=end end=poweroff";; *reboot.target*) say "phase=end end=reboot";; *) say "phase=end end=other";; esac
+  exit 0
+fi
+
+. /usr/lib/os-release
+case "$(uname -v)" in *PREEMPT_RT*) P=rt;; *PREEMPT_DYNAMIC*) P=dynamic;; *) P=other;; esac
+# The firmware writes in the TPM's event log each boot option it starts and each one that comes back.
+LOG=/sys/kernel/security/tpm0/binary_bios_measurements
+calls=$(grep -a -o "Calling EFI Application from Boot Option" $LOG 2>/dev/null | wc -l)
+returns=$(grep -a -o "Returning from EFI Application from Boot Option" $LOG 2>/dev/null | wc -l)
+lockdown=$(sed 's/.*\[\(.*\)\].*/\1/' /sys/kernel/security/lockdown 2>/dev/null)
+# /usr: the device it is mounted from, the hash its command line names, and what dm-verity says
+# of that device ("V" is verified, "C" is corruption found).
+usr=$(findmnt -n -o SOURCE /usr 2>/dev/null)
+hash=$(word usrhash)
+verity=$(dmsetup status usr 2>/dev/null | awk '{print $3 ":" $4}')
+failed=$(systemctl --failed --plain --no-legend 2>/dev/null | awk '{print $1}' | tr '\n' ',' | sed 's/,$//')
+say "phase=facts id=${ID:-none} variant=${VARIANT_ID:-none} version=${IMAGE_VERSION:-none} kernel=$(uname -r) preempt=$P" \
+    "secureboot=$(byte SecureBoot) setupmode=$(byte SetupMode) tpm=$(cat /sys/class/tpm/tpm0/tpm_version_major 2>/dev/null || echo none)" \
+    "lockdown=${lockdown:-unreadable} pk=$(sum PK-$G) kek=$(sum KEK-$G) db=$(sum db-$D) bootcalls=$calls bootreturns=$returns" \
+    "cmdline=$(line) usr=${usr:-none}:$(kind /usr) usrhash=${hash:-none} verity=${verity:-none} root=$(kind /) etc=$(kind /etc)" \
+    "failed=${failed:-none} up=$(cut -d' ' -f1 /proc/uptime)"
+
+# What the kernel trusts: the key rings a module's signature is held to, and every key's id.
+ids=$(grep ' asymmetri ' /proc/keys | grep -o '[0-9a-f]\{40\}' | sort -u | tr '\n' ',' | sed 's/,$//')
+mok=$(ls $EV 2>/dev/null | sed -n 's/^\(Mok[A-Za-z0-9]*\)-.*/\1/p' | sort -u | tr '\n' ',' | sed 's/,$//')
+say "phase=keys platform=$(ring .platform) machine=$(ring .machine) secondary=$(ring .secondary_trusted_keys)" \
+    "builtin=$(ring .builtin_trusted_keys) mok=${mok:-none} ids=${ids:-none}"
+exit 0

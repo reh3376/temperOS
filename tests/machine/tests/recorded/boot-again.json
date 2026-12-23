@@ -3,7 +3,8 @@
  "ending": "POWER_OFF",
  "detail": "guest-shutdown",
  "resets": 0,
- "seconds": 67.1,
+ "seconds": 79.6,
+ "pressed": null,
  "given": {
   "disk": "standin:pcr7",
   "store": "own",
@@ -40,12 +41,12 @@
    {
     "name": "KEK",
     "guid": "8be4df61-93ca-11d2-aa0d-00e098032b8c",
-    "sha256": "1955fae9bb934795fb1d3bb355f07e3ed473fd9babb0f70cebf9e6606a55fe18"
+    "sha256": "b4cc989462b25e359b2688612d2a28563e3fafd23ba1428fb3a910c238c2bab7"
    },
    {
     "name": "PK",
     "guid": "8be4df61-93ca-11d2-aa0d-00e098032b8c",
-    "sha256": "1955fae9bb934795fb1d3bb355f07e3ed473fd9babb0f70cebf9e6606a55fe18"
+    "sha256": "b4cc989462b25e359b2688612d2a28563e3fafd23ba1428fb3a910c238c2bab7"
    },
    {
     "name": "SecureBootEnable",
@@ -55,7 +56,7 @@
    {
     "name": "db",
     "guid": "d719b2cb-3d3a-4596-a3bc-dad00e67656f",
-    "sha256": "1955fae9bb934795fb1d3bb355f07e3ed473fd9babb0f70cebf9e6606a55fe18"
+    "sha256": "b4cc989462b25e359b2688612d2a28563e3fafd23ba1428fb3a910c238c2bab7"
    },
    {
     "name": "dbx",
@@ -155,7 +156,7 @@
    {
     "name": "LoaderSystemToken",
     "guid": "4a67b082-0a4c-41cf-b6c7-440b29bb8c4f",
-    "sha256": "951818a6c99a50f4b863bac61e353e95d62a2e338b98db388d0111a355f53c5e"
+    "sha256": "0653095b1142156eeedb14c9d1e83734a1eeb5d33b6e64db538b883f3437c4c3"
    },
    {
     "name": "MTC",
@@ -223,7 +224,7 @@
       "type": "pbkdf2",
       "hash": "sha512",
       "iterations": 1000,
-      "salt": "KnQ53y6gZyZIUzA0fuNJo6k90bD61wsSqrZdeHeGFPo="
+      "salt": "3VteZKxQS4Q6HgXCelR+aYzh3OjJc1904LOR5/l9Y8g="
      }
     }
    },
@@ -233,13 +234,13 @@
      "keyslots": [
       "0"
      ],
-     "tpm2-blob": "AJ4AIEHpkw+nxOSgKoLHugnj4yEbau5aeQlJYuhV0AZgX4DJABC3VTVvGulE7ubGAEGLEXWf+rOwsrNsXPYAQx8BgjWxP21VDxXoCE2ekH2xuynTZI7lyT4AqH8qJfzJ4CTEKbTMY181+FnBwIFLaX/qYQc+3rknVuJwN99hxPG+827BgEPSZZLFKwBhJyWIANYDP2tEK7c2tvK6sK8bKABOAAgACwAABBIAICqSffuw+9OgDLK8k81JVu6hHq77nKN0/8/NfW+c1sqjABAAIG38uyJNghzCgG3+PKslBn2z8/AmXepux6Wj38rUjqKM",
+     "tpm2-blob": "AJ4AIMHJzfmYXu442CWkenNsVNlUroU/ByQXIxPDKhFSlUE3ABCEfOy+hFuPz2avkP2sXMIi12BaO50dzUUw3OihbFHTBJWaADXsBcaDGlII2Mn8UkXfU6I5l3ZCvaPCQG9zzEE870DY79A6SF5NrBjFui0GNZeGTYiutQUrDh//2GmsPYUE/oTxBtW9Y8PvOnbExRA8g3BoHJRSmacxrwBOAAgACwAABBIAIJ/BvkpP/nn2zTAEl1yjh+Cq6RQNSQaeI0WI8h5K5OO0ABAAIDxpv6Guua0HNzn+q/fBHdn/YrdiCnUYgMfsQr8EmLhZ",
      "tpm2-pcrs": [
       7
      ],
      "tpm2-pcr-bank": "sha256",
-     "tpm2-policy-hash": "2a927dfbb0fbd3a00cb2bc93cd4956eea11eaefb9ca374ffcfcd7d6f9cd6caa3",
-     "tpm2_srk": "gQAAAQAiAAs7/nnXXfIp8c2DMG9DugZC0h/PwuSURfoFsbDSQzWp6wAAAAEAWgAjAAsAAwRyAAAABgCAAEMAEAADABAAIOz4I6ZN+93W+ezdaTcmVGG7WhSXB2Fpz17d73CId33CACBazMqV8aDnVSbEFnGzUqJKrZEZXC8ik7rSw5IicJ51TQ=="
+     "tpm2-policy-hash": "9fc1be4a4ffe79f6cd3004975ca387e0aae9140d49069e234588f21e4ae4e3b4",
+     "tpm2_srk": "gQAAAQAiAAuNQ9HbDqo+1oXW9sdoFt8yJ+SgvlpoTZs+boMcLIvaaAAAAAEAWgAjAAsAAwRyAAAABgCAAEMAEAADABAAIOsz/MelOlchjgYxr5duSWkCpggkmAV52eCRI5t/XlxkACA+PThKXc8j8+5M+4QN8RS+2K1Q2xTWR7efDllOcavPIA=="
     }
    },
    "segments": {
@@ -262,9 +263,9 @@
       "0"
      ],
      "hash": "sha256",
-     "iterations": 25761,
-     "salt": "XVxVvxPtg6m4y0gP+YkrkrLOGlVtiHoNIrK/NEHlL3c=",
-     "digest": "iy/QyK/SBN4pDWqrJfKhuyU5s8gf0HD3UQQzzwbUcNY="
+     "iterations": 8274,
+     "salt": "COrk2Pzl9+zpH4Hy1UX9tAHSMDXSVQSkr0gbHt64aPM=",
+     "digest": "qKa+thlh92dlaSXFiqgzard6BZ2laDtxhMogyYp8aXE="
     }
    },
    "config": {
@@ -275,13 +276,13 @@
  },
  "public": {
   "own": {
-   "key_id": "d33e46c51ed27e77be2d2708587035d446624a9d",
-   "list_hash": "1955fae9bb934795fb1d3bb355f07e3ed473fd9babb0f70cebf9e6606a55fe18"
+   "key_id": "3c779306ba59284640a2cf733c967aa6739c9d62",
+   "list_hash": "b4cc989462b25e359b2688612d2a28563e3fafd23ba1428fb3a910c238c2bab7"
   },
   "second": {
-   "key_id": "e9c69499fd6b82533b7dcd5b312a6e61978f562c",
-   "list_hash": "bf3faf06a17e0dc5f841b7aed47913415bfe37bc1f8e65da3f5fe04e032149a6"
+   "key_id": "f9e2946538bbdd49b22f36818c606d2a005333c6",
+   "list_hash": "7077e9788dbf7daf9ef000e9c01bc9387b732cfdef6e70e1aefb75f4a14c13ee"
   }
  },
- "console": "\u001b[2J\u001b[001;001H\u001b[=3h\u001b[2J\u001b[001;001H\u001b[2J\u001b[001;001H\u001b[8;042;160t\u001b[2J\u001b[001;001H\u001b[2J\u001b[001;001H\u001b[8;056;240t\u001b[2J\u001b[001;001HBdsDxe: loading Boot0002 \"UEFI Misc Device\" from PciRoot(0x0)/Pci(0x10,0x0)\r\nBdsDxe: starting Boot0002 \"UEFI Misc Device\" from PciRoot(0x0)/Pci(0x10,0x0)\r\n\u001bP+q6E616D65\u001b\\[    6.792678] systemd[1]: Failed to find module 'autofs4'\r\n\u001b[6n\u001b[32766;32766H\u001b[6n\u001b[!p\u001b]104\u001b\\\u001b[0m\u001b[?7h\u001b[1G\u001b[0J\u001b]3008;start=5d2a132fc22e447986af2f1cfb28fe98;user=root;hostname=standin;machineid=38a813e46b7f4619b2a09ad7c3b21f4f;bootid=b09e7654145d452791dcd72015f9e4f7;pid=1;pidfdid=1;comm=systemd;type=boot\u001b\\[\u001b[0;1;38:5:185mUNSUPP\u001b[0m] Starting of \u001b[0;1;39mproc-sys-fs-binfmt_mis\u2026\u001b[0mSystem Automount Point unsupported.\r\r\n\u001bP+q6E616D65\u001b\\\u001b[6n\u001b[32766;32766H\u001b[6n\u001b[!p\u001b]104\u001b\\\u001b[0m\u001b[?7h\u001b[1G\u001b[0J\u001b]3008;start=98763275995f4bbab16ff6d6b4972078;user=root;hostname=standin;machineid=50b51e8c03e94bdb81d5b21d26166498;bootid=b09e7654145d452791dcd72015f9e4f7;pid=1;pidfdid=1;comm=systemd;type=boot\u001b\\\u001b[!p\u001b]104\u001b\\\u001b[0m\u001b[?7h\u001b[1G\u001b[0J\u001b[6n\u001b[32766;32766H\u001b[6n\u001b[!p\u001b]104\u001b\\\u001b[0m\u001b[?7h\u001b[1G\u001b[0J\u001b[6n\u001b[32766;32766H\u001b[6n\u001b]3008;start=ff79806fce9740b8b40f49a148d7796b;user=root;hostname=standin;machineid=50b51e8c03e94bdb81d5b21d26166498;bootid=b09e7654145d452791dcd72015f9e4f7;pid=364;pidfdid=12365;comm=(agetty);servicename=serial-getty@ttyS0.service;invocationid=596d4e0a8e5e463c878393431879c1c2;type=service\u001b\\\u001bP+q6E616D65\u001b\\\r\r\nUbuntu 26.04.1 LTS standin ttyS0\r\n\r\nstandin login: REPORT v=1 role=standin phase=facts scenario=none version=3 boot=3 secureboot=1 setupmode=0 tpm=2 pcr7=A607882F01B721AE data=mounted entry=standin_3.efi bootcount=none blessed=clean entries=standin-7.0.0-48-generic.efi,standin_3.efi rejected=none failed=none up=40.07\r\nREPORT v=1 role=standin phase=keys version=3 boot=3 platform=1 machine=0 secondary=1 builtin=5 mok=none ids=100437bb6de6e469b581e61cd66bce3ef4ed53af,14df34d1a87cf37625abec039ef2bf521249b969,242ade75ac4a15e50d50c84b0d45ff3eae707a03,365188c1d374d6b07c3c8f240f8ef722433d6a8b,4627603d2357a2a3f81006370894c221175893e9,4cf046892d6fd3c9a5b03f98d845f90851dc6a8c,61482aa2830d0ab2ad5af10b7250da9033ddcef0,61c038651aabdcf94bd0ac7ff06c7248db18c600,88f752e560a1e0737e31163a466ad7b70a850c19,a23db256491c2af7fc869785ac46390e41808e9c,a8d54bbb3825cfb94fa13c9f8a594a195c107b8d,c0746fd6c5da3ae827864651ad66ae47fe24b3e8,c1d57b8f6b743f23ee41f4f7ee292f06eecadfb9,d33e46c51ed27e77be2d2708587035d446624a9d,d541cef61dc7e793b7eb7e899970a2eef0b5dc8c\r\nREPORT v=1 role=standin phase=agent version=3 boot=3 health=pass agent=kept entry=standin_3.efi blessed=clean entries=standin-7.0.0-48-generic.efi,standin_3.efi rejected=none up=42.34\r\nREPORT v=1 role=standin phase=step version=3 boot=3 step=end:report-only entries=standin-7.0.0-48-generic.efi,standin_3.efi rejected=none\r\n\u001b[!p\u001b]104\u001b\\\u001b[0m\u001b[?7h\u001b[1G\u001b[0J\u001b[6n\u001b[32766;32766H\u001b[6n\u001b]3008;end=ff798\u001b]3008;end=98763275995f4bbab16ff6d6b4972078\u001b\\[   44.687461] reboot: Power down\r\n"
+ "console": "\u001b[2J\u001b[001;001H\u001b[=3h\u001b[2J\u001b[001;001H\u001b[2J\u001b[001;001H\u001b[8;042;160t\u001b[2J\u001b[001;001H\u001b[2J\u001b[001;001H\u001b[8;056;240t\u001b[2J\u001b[001;001HBdsDxe: loading Boot0002 \"UEFI Misc Device\" from PciRoot(0x0)/Pci(0x10,0x0)\r\nBdsDxe: starting Boot0002 \"UEFI Misc Device\" from PciRoot(0x0)/Pci(0x10,0x0)\r\n\u001bP+q6E616D65\u001b\\[    7.018067] systemd[1]: Failed to find module 'autofs4'\r\n\u001b[6n\u001b[32766;32766H\u001b[6n\u001b[!p\u001b]104\u001b\\\u001b[0m\u001b[?7h\u001b[1G\u001b[0J\u001b]3008;start=f4eb852bc0314f4c94f7bd57b0b26b25;user=root;hostname=standin;machineid=c4bb6adaf3734ac7a0344162af1f338c;bootid=efafd23be8c0414abcb77fb3dc60c677;pid=1;pidfdid=1;comm=systemd;type=boot\u001b\\[\u001b[0;1;38:5:185mUNSUPP\u001b[0m] Starting of \u001b[0;1;39mproc-sys-fs-binfmt_mis\u2026\u001b[0mSystem Automount Point unsupported.\r\r\n\u001bP+q6E616D65\u001b\\\u001b[6n\u001b[32766;32766H\u001b[6n\u001b[!p\u001b]104\u001b\\\u001b[0m\u001b[?7h\u001b[1G\u001b[0J\u001b]3008;start=cb33aa41b6b642048a9d78da0aac3cd2;user=root;hostname=standin;machineid=ef37b4bae0b445ba8b62e59718104659;bootid=efafd23be8c0414abcb77fb3dc60c677;pid=1;pidfdid=1;comm=systemd;type=boot\u001b\\REPORT v=1 role=standin phase=facts scenario=none version=3 boot=3 secureboot=1 setupmode=0 tpm=2 pcr7=CCAEDBF15FF330C9 data=mounted entry=standin_3.efi bootcount=none blessed=clean entries=standin-7.0.0-48-generic.efi,standin_3.efi rejected=none failed=none up=50.25\r\nREPORT v=1 role=standin phase=keys version=3 boot=3 platform=1 machine=0 secondary=1 builtin=5 mok=none ids=100437bb6de6e469b581e61cd66bce3ef4ed53af,14df34d1a87cf37625abec039ef2bf521249b969,242ade75ac4a15e50d50c84b0d45ff3eae707a03,365188c1d374d6b07c3c8f240f8ef722433d6a8b,3c779306ba59284640a2cf733c967aa6739c9d62,4627603d2357a2a3f81006370894c221175893e9,4cf046892d6fd3c9a5b03f98d845f90851dc6a8c,61482aa2830d0ab2ad5af10b7250da9033ddcef0,61c038651aabdcf94bd0ac7ff06c7248db18c600,88f752e560a1e0737e31163a466ad7b70a850c19,a23db256491c2af7fc869785ac46390e41808e9c,a8d54bbb3825cfb94fa13c9f8a594a195c107b8d,c0746fd6c5da3ae827864651ad66ae47fe24b3e8,c1d57b8f6b743f23ee41f4f7ee292f06eecadfb9,d541cef61dc7e793b7eb7e899970a2eef0b5dc8c\r\nREPORT v=1 role=standin phase=agent version=3 boot=3 health=pass agent=kept entry=standin_3.efi blessed=clean entries=standin-7.0.0-48-generic.efi,standin_3.efi rejected=none up=52.19\r\n\u001b[!p\u001b]104\u001b\\\u001b[0m\u001b[?7h\u001b[1G\u001b[0J\u001b[6n\u001b[32766;32766H\u001b[6n\u001b[!p\u001b]104\u001b\\\u001b[0m\u001b[?7h\u001b[1G\u001b[0J\u001b[6n\u001b[32766;32766H\u001b[6n\u001b]3008;start=a25ef058a078432888cc91e2670b2a4f;user=root;hostname=standin;machineid=ef37b4bae0b445ba8b62e59718104659;bootid=efafd23be8c0414abcb77fb3dc60c677;pid=370;pidfdid=4218;comm=(agetty);servicename=serial-getty@ttyS0.service;invocationid=56db14b5024f4e30a58770982a38a882;type=service\u001b\\\u001bP+q6E616D65\u001b\\REPORT v=1 role=standin phase=step version=3 boot=3 step=end:report-only entries=standin-7.0.0-48-generic.efi,standin_3.efi rejected=none\r\n\u001b[!p\u001b]104\u001b\\\u001b[0m\u001b[?7h\u001b[1G\u001b[0J\u001b[6n\u001b[32766;32766H\u001b[6n\u001b]3008;end=cb33aa41b6b642048a9d78da0aac3cd2\u001b\\[   57.949589] reboot: Power down\r\n"
 }

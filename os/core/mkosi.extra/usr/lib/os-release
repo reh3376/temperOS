@@ -1,0 +1,5 @@
+NAME="temperOS"
+ID=temperos
+PRETTY_NAME="temperOS (development build)"
+VERSION_ID=0.0.1
+SYSEXT_LEVEL=1

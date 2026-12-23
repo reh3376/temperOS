@@ -1,6 +1,7 @@
 """The pins: every input from outside is named by date or digest and checked after use."""
 
 import datetime
+import hashlib
 import os
 import pathlib
 import re
@@ -57,11 +58,37 @@ SAID = "PROBLEM the archive did not answer. Fetches that failed: {}. The first: 
 
 class Pins(unittest.TestCase):
     def test_the_pin_file_names_the_base_image_by_digest_and_one_snapshot_date(self):
-        self.assertEqual(sorted(names.PINS), ["image", "snapshot"])
+        self.assertEqual(sorted(names.PINS), ["image", "mkosi", "mkosi_sha256", "snapshot"])
         self.assertRegex(names.PINS["image"], r"^ubuntu:26\.04@sha256:[0-9a-f]{64}$")
         now = datetime.datetime.now(datetime.timezone.utc).replace(tzinfo=None)
         self.assertEqual(pins.snapshot_problems(names.PINS["snapshot"], now), [])
         self.assertEqual(names.archive_url(SNAPSHOT), URL + "/")
+
+    def test_mkosi_is_pinned_to_a_commit_and_its_archive_to_a_hash(self):
+        self.assertRegex(names.PINS["mkosi"], r"^[0-9a-f]{40}$")
+        self.assertRegex(names.PINS["mkosi_sha256"], r"^[0-9a-f]{64}$")
+        self.assertEqual(names.mkosi(), pathlib.Path(f"/opt/mkosi-{names.PINS['mkosi']}/bin/mkosi"))
+        # The recipe fetches one thing that apt does not: the archive of that commit, held to that
+        # hash by Docker's builder. The script hands both pins to the recipe.
+        recipe = (names.HOME / "workshop" / "Dockerfile").read_text()
+        fetched = [line for line in recipe.split("\n") if "://" in line and not line.startswith("#")]
+        self.assertEqual(fetched, ["ADD --checksum=sha256:${MKOSI_SHA256} https://github.com/systemd/mkosi/archive/${MKOSI}.tar.gz /opt/workshop/mkosi.tar.gz"])
+        self.assertIn('\nRUN tar -xzf /opt/workshop/mkosi.tar.gz -C /opt && test -x "/opt/mkosi-${MKOSI}/bin/mkosi"\n', recipe)
+        script = (names.HOME / "run").read_text()
+        self.assertIn('--build-arg "MKOSI=$mkosi" --build-arg "MKOSI_SHA256=$mkosi_sha256" ', script)
+        # The builder is not taken at its word: the pins stage hashes the archive again.
+        with tempfile.TemporaryDirectory() as folder:
+            archive, program = pathlib.Path(folder) / "mkosi.tar.gz", pathlib.Path(folder) / "mkosi"
+            self.assertEqual(len(pins.mkosi_problems(archive, program, "0" * 64)), 1)
+            archive.write_bytes(b"the archive")
+            program.write_text("#!/bin/sh\n")
+            pin = hashlib.sha256(b"the archive").hexdigest()
+            self.assertEqual(pins.mkosi_problems(archive, program, pin), [])
+            self.assertRegex(pins.mkosi_problems(archive, program, "0" * 64)[0], "has the sha256 " + pin)
+            program.unlink()
+            self.assertRegex(pins.mkosi_problems(archive, program, pin)[0], "no mkosi was unpacked at the pinned commit")
+        source = (names.HOME / "tm" / "pins.py").read_text()
+        self.assertEqual(source.count('mkosi_problems(MKOSI_ARCHIVE, names.mkosi(), names.PINS["mkosi_sha256"])'), 1)
 
     def test_a_snapshot_date_is_written_one_way_and_lies_in_the_past(self):
         now = datetime.datetime(2026, 12, 13, 12, 0, 0)
@@ -169,7 +196,8 @@ class Pins(unittest.TestCase):
         # The same line follows the pins' own problems: mkosi's apt-get update ends with success after a failed fetch.
         self.assertEqual(build.noted("not held", several).splitlines(), ["not held", SAID.format(7, "503 Service Unavailable")])
         self.assertEqual(build.noted("not held", FETCHED), "not held")
-        self.assertEqual(len(re.findall(r"RuntimeError\(noted\(", (names.HOME / "tm" / "build.py").read_text())), 2)
+        # The stand-in, the core image, and a tool that failed.
+        self.assertEqual(len(re.findall(r"RuntimeError\(noted\(", (names.HOME / "tm" / "build.py").read_text())), 3)
 
     def test_the_guests_kernel_packages_are_found_on_either_architecture(self):
         # On an arm64 machine x86-64 is a foreign architecture and apt writes ":amd64" after each

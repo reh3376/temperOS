@@ -4,7 +4,7 @@ temperOS is a Linux distribution for manufacturing, built on Ubuntu 26.04 LTS ar
 
 ## Status
 
-This repository holds the design baseline (version 0.3, 2026-12-13) and its first code: the Rust reader of Forge's canonical form in [agents/c14n/](agents/c14n/), and the test machine in [tests/machine/](tests/machine/), which boots stand-in images in a virtual machine to prepare the bench proofs. No release is promised yet. Phase 0, Part B of the [roadmap](docs/temperOS-design-package/90-roadmap.md) is the current work: to prove the boot chain, the update path and the layer approach on a bench, and to write the first contracts. Part A closed on 2026-12-15 ([ADR-068](docs/temperOS-design-package/adr/ADR-068-questions-to-canonical-not-sent.md)).
+This repository holds the design baseline (version 0.3, 2026-12-13) and its first code: the Rust reader of Forge's canonical form in [agents/c14n/](agents/c14n/), the definition of the core image in [os/core/](os/core/), and the test machine in [tests/machine/](tests/machine/), which builds that image and stand-in images and boots them in a virtual machine to prepare the bench proofs. No release is promised yet. Phase 0, Part B of the [roadmap](docs/temperOS-design-package/90-roadmap.md) is the current work: to prove the boot chain, the update path and the layer approach on a bench, and to write the first contracts. Part A closed on 2026-12-15 ([ADR-068](docs/temperOS-design-package/adr/ADR-068-questions-to-canonical-not-sent.md)).
 
 ## What temperOS is
 
@@ -45,12 +45,13 @@ This repository holds the design baseline (version 0.3, 2026-12-13) and its firs
 |---|---|
 | [agents/](agents/README.md) | The four core agents, in Rust |
 | [contracts/](contracts/README.md) | FxTS contracts and their conformance suites |
-| [image/](image/README.md) | mkosi definitions for the core image |
+| [os/core/](os/core/README.md) | The mkosi definition of the core image |
+| [image/](image/README.md) | Left from the first skeleton. The core image's definition is in `os/core/` |
 | [layers/](layers/README.md) | Signed sysext role and platform layers |
 | [tests/](tests/README.md) | Tests that span components, including power-cut and partition tests |
 | [docs/](docs/temperOS-design-package/README.md) | The design package, and the security process documents in [docs/security/](docs/security/) |
 
-Apart from `docs/`, the reader in `agents/c14n/` and the Forge pin in `contracts/`, every directory is a placeholder until Phase 0, Part B work begins.
+Apart from `docs/`, the reader in `agents/c14n/`, the Forge pin in `contracts/`, the core image's definition in `os/core/` and the test machine in `tests/machine/`, every directory of this table is a placeholder.
 
 ## License
 

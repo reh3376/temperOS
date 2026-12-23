@@ -3,7 +3,8 @@
  "ending": "POWER_OFF",
  "detail": "guest-shutdown",
  "resets": 0,
- "seconds": 64.7,
+ "seconds": 98.8,
+ "pressed": null,
  "given": {
   "disk": "standin:default",
   "store": "own",
@@ -36,12 +37,12 @@
    {
     "name": "KEK",
     "guid": "8be4df61-93ca-11d2-aa0d-00e098032b8c",
-    "sha256": "1955fae9bb934795fb1d3bb355f07e3ed473fd9babb0f70cebf9e6606a55fe18"
+    "sha256": "b4cc989462b25e359b2688612d2a28563e3fafd23ba1428fb3a910c238c2bab7"
    },
    {
     "name": "PK",
     "guid": "8be4df61-93ca-11d2-aa0d-00e098032b8c",
-    "sha256": "1955fae9bb934795fb1d3bb355f07e3ed473fd9babb0f70cebf9e6606a55fe18"
+    "sha256": "b4cc989462b25e359b2688612d2a28563e3fafd23ba1428fb3a910c238c2bab7"
    },
    {
     "name": "SecureBootEnable",
@@ -51,7 +52,7 @@
    {
     "name": "db",
     "guid": "d719b2cb-3d3a-4596-a3bc-dad00e67656f",
-    "sha256": "1955fae9bb934795fb1d3bb355f07e3ed473fd9babb0f70cebf9e6606a55fe18"
+    "sha256": "b4cc989462b25e359b2688612d2a28563e3fafd23ba1428fb3a910c238c2bab7"
    },
    {
     "name": "dbx",
@@ -176,7 +177,7 @@
    {
     "name": "LoaderSystemToken",
     "guid": "4a67b082-0a4c-41cf-b6c7-440b29bb8c4f",
-    "sha256": "3cb42afe1f8687c81ea6b446638fde042853dac42dbf7dfde998eb63df6d8878"
+    "sha256": "1d0c34000680f5e29efadf8ed8b212638cee02680d4c6c3a495c267d7dcaa6b6"
    }
   ],
   "boot_files": [
@@ -215,7 +216,7 @@
       "type": "pbkdf2",
       "hash": "sha512",
       "iterations": 1000,
-      "salt": "SoUcKragN2GO9W4fBfdkFbYZVDKl4FJ8WpJiYR02Y6c="
+      "salt": "msL/db9LArou4iZJF0yQSvbh3Yl1d02kJd6Fm76cYLY="
      }
     }
    },
@@ -225,10 +226,10 @@
      "keyslots": [
       "0"
      ],
-     "tpm2-blob": "AJ4AIP4i10jUSRVogr0IYKvxv/P0sma9KftNKtMmMft3bGwqABA0qxmgbJUnDqEsVsVewpr9pNSfKhjicEwxplWbUtoPUkhilKNRJUKz/089Gz3YA6Lf/NvOHtedL7I0/KAdn0Am4SbF1Kt9Ly5muwt939pVjgH94RDJesWTmEXyyNJFDQG5UhLXgepzN6hRkldnzVFcMHr1c2Gq8OrVcgBOAAgACwAABBIAIAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAABAAIDkMMjJH6dAmZbVajsYOLY7S+Vdqop+qJvDtz1FZhhHn",
+     "tpm2-blob": "AJ4AIGmZLkAdn2eahyXcS9kifDNytrSHYCTAvCVmQXK4uhVQABBDJdT1ix4anMABI2L7k/78Pg/CD6GfWn8VVWH738QugbD8JjaphFk6QMLyYgDMTqTU7JhbsXG+YyT97/obwlhDqBfLpOq3P+9NsmTl+47RFCNhoiOzDJcgjzQHvfRVCKRgTP02hRK7Xb/ogLKupynkiTWFjf7+Icp9KQBOAAgACwAABBIAIAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAABAAIML/brZI0Gbq0OaoAb4Sdt8OfIR3CBNpFd70Ih+RPpsx",
      "tpm2-pcrs": [],
      "tpm2-policy-hash": "0000000000000000000000000000000000000000000000000000000000000000",
-     "tpm2_srk": "gQAAAQAiAAuFZ1Wtjdb2/nw0hG61SpOa9qrcmFrsX1n/6DtXCtx+JAAAAAEAWgAjAAsAAwRyAAAABgCAAEMAEAADABAAIFiAS12LKykU8JgSKFP3eSrtlQhzUJf2xqJa32DCKfn9ACBnZKYsk6bCFXjX/bksBx+XDes9lv79FRPMPBT36H2f0w=="
+     "tpm2_srk": "gQAAAQAiAAtT5JIFMJEyGeEs0MNnVTmYZlv45QqYBGshIdJY54SkJQAAAAEAWgAjAAsAAwRyAAAABgCAAEMAEAADABAAIMcHloUX3rrM6TMzxqHYonUApPgAiNH8L6WIqOb9njaoACCvswXMHsMEvwHjf5s7OGX99GjE/3hilrRgifV2K5U1pw=="
     }
    },
    "segments": {
@@ -251,9 +252,9 @@
       "0"
      ],
      "hash": "sha256",
-     "iterations": 19907,
-     "salt": "x16Hv+UVebBR1QL4/xHgq4o09S1D7tA6uaPajv+ZfTE=",
-     "digest": "p+KV8V9gxxHfBygMSl8NzmKZ6uStcYcaYQhIh9dqRGo="
+     "iterations": 6243,
+     "salt": "J8TVHSzBRuaWDs92WcU/4enL2zWTgRPVxslNX0mkT6M=",
+     "digest": "rR50yk+wpm/GE9SMCMAmOV74sVLiW0P0ibRWgjDOEzc="
     }
    },
    "config": {
@@ -264,13 +265,13 @@
  },
  "public": {
   "own": {
-   "key_id": "d33e46c51ed27e77be2d2708587035d446624a9d",
-   "list_hash": "1955fae9bb934795fb1d3bb355f07e3ed473fd9babb0f70cebf9e6606a55fe18"
+   "key_id": "3c779306ba59284640a2cf733c967aa6739c9d62",
+   "list_hash": "b4cc989462b25e359b2688612d2a28563e3fafd23ba1428fb3a910c238c2bab7"
   },
   "second": {
-   "key_id": "e9c69499fd6b82533b7dcd5b312a6e61978f562c",
-   "list_hash": "bf3faf06a17e0dc5f841b7aed47913415bfe37bc1f8e65da3f5fe04e032149a6"
+   "key_id": "f9e2946538bbdd49b22f36818c606d2a005333c6",
+   "list_hash": "7077e9788dbf7daf9ef000e9c01bc9387b732cfdef6e70e1aefb75f4a14c13ee"
   }
  },
- "console": "\u001b[2J\u001b[001;001H\u001b[=3h\u001b[2J\u001b[001;001H\u001b[2J\u001b[001;001H\u001b[8;042;160t\u001b[2J\u001b[001;001H\u001b[2J\u001b[001;001H\u001b[8;056;240t\u001b[2J\u001b[001;001HBdsDxe: loading Boot0002 \"UEFI Misc Device\" from PciRoot(0x0)/Pci(0x10,0x0)\r\nBdsDxe: starting Boot0002 \"UEFI Misc Device\" from PciRoot(0x0)/Pci(0x10,0x0)\r\n\u001bP+q6E616D65\u001b\\[    6.857906] systemd[1]: Failed to find module 'autofs4'\r\n\u001b[6n\u001b[32766;32766H\u001b[6n\u001b[!p\u001b]104\u001b\\\u001b[0m\u001b[?7h\u001b[1G\u001b[0J\u001b]3008;start=b189eabae84840328e87e3da55b0b51f;user=root;hostname=standin;machineid=39bb6edfbc444b6588c3cb2703008173;bootid=1d64a737652f4fda8fc6e6d92ab7cf9d;pid=1;pidfdid=1;comm=systemd;type=boot\u001b\\[\u001b[0;1;38:5:185mUNSUPP\u001b[0m] Starting of \u001b[0;1;39mproc-sys-fs-binfmt_mis\u2026\u001b[0mSystem Automount Point unsupported.\r\r\n\u001bP+q6E616D65\u001b\\\u001b[6n\u001b[32766;32766H\u001b[6n\u001b[!p\u001b]104\u001b\\\u001b[0m\u001b[?7h\u001b[1G\u001b[0J\u001b]3008;start=f8da8030d4ec402c9d94082c2dbfc46d;user=root;hostname=standin;machineid=e990eba84ad14165b29d0205458e8ca9;bootid=1d64a737652f4fda8fc6e6d92ab7cf9d;pid=1;pidfdid=1;comm=systemd;type=boot\u001b\\[   19.852463] systemd[1]: Failed to preset all unit: Unit /run/systemd/generator/data.mount is transient or generated\r\n[   19.852561] systemd[1]: Failed to preset all unit: Unit /run/systemd/generator/systemd-cryptsetup@data.service is transient or generated\r\n[   19.852596] systemd[1]: Failed to preset all unit: Unit /usr/lib/systemd/system/cryptdisks-early.service is masked\r\n[   19.852609] systemd[1]: Failed to preset all unit: Unit /usr/lib/systemd/system/cryptdisks.service is masked\r\n[   19.852622] systemd[1]: Failed to preset all unit: Unit /usr/lib/systemd/system/hwclock.service is masked\r\n[   19.852634] systemd[1]: Failed to preset all unit: Unit /usr/lib/systemd/system/x11-common.service is masked\r\n[   19.852646] systemd[1]: Failed to preset all unit: Unit /run/systemd/generator.late/boot.automount is transient or generated\r\n[   19.852658] systemd[1]: Failed to preset all unit: Unit /run/systemd/generator.late/boot.mount is transient or generated\r\n[   19.852670] systemd[1]: Failed to preset all unit: Unit /run/systemd/generator.late/-.mount is transient or generated\r\n\u001b[!p\u001b]104\u001b\\\u001b[0m\u001b[?7h\u001b[1G\u001b[0J\u001b[6n\u001b[32766;32766H\u001b[6n\u001b[!p\u001b]104\u001b\\\u001b[0m\u001b[?7h\u001b[1G\u001b[0J\u001b[6n\u001b[32766;32766H\u001b[6n\u001b]3008;start=233e6ad82779459985d908e1c4502a47;user=root;hostname=standin;machineid=e990eba84ad14165b29d0205458e8ca9;bootid=1d64a737652f4fda8fc6e6d92ab7cf9d;pid=372;pidfdid=8277;comm=(systemd-firstboot);servicename=systemd-firstboot.service;invocationid=322b4bf41bb84ad3a25be61be70af085;type=service\u001b\\REPORT v=1 role=standin phase=facts scenario=none version=1 boot=1 secureboot=1 setupmode=0 tpm=2 pcr7=A607882F01B721AE data=mounted entry=standin-7.0.0-48-generic.efi bootcount=none blessed=clean entries=standin-7.0.0-48-generic.efi rejected=none failed=none up=39.69\r\nREPORT v=1 role=standin phase=keys version=1 boot=1 platform=1 machine=0 secondary=1 builtin=5 mok=none ids=100437bb6de6e469b581e61cd66bce3ef4ed53af,14df34d1a87cf37625abec039ef2bf521249b969,242ade75ac4a15e50d50c84b0d45ff3eae707a03,365188c1d374d6b07c3c8f240f8ef722433d6a8b,4627603d2357a2a3f81006370894c221175893e9,4cf046892d6fd3c9a5b03f98d845f90851dc6a8c,61482aa2830d0ab2ad5af10b7250da9033ddcef0,61c038651aabdcf94bd0ac7ff06c7248db18c600,88f752e560a1e0737e31163a466ad7b70a850c19,a23db256491c2af7fc869785ac46390e41808e9c,a8d54bbb3825cfb94fa13c9f8a594a195c107b8d,c0746fd6c5da3ae827864651ad66ae47fe24b3e8,c1d57b8f6b743f23ee41f4f7ee292f06eecadfb9,d33e46c51ed27e77be2d2708587035d446624a9d,d541cef61dc7e793b7eb7e899970a2eef0b5dc8c\r\nREPORT v=1 role=standin phase=agent version=1 boot=1 health=pass agent=kept entry=standin-7.0.0-48-generic.efi blessed=clean entries=standin-7.0.0-48-generic.efi rejected=none up=40.71\r\nREPORT v=1 role=standin phase=step version=1 boot=1 step=end:report-only entries=standin-7.0.0-48-generic.efi rejected=none\r\n\u001b[!p\u001b]104\u001b\\\u001b[0m\u001b[?7h\u001b[1G\u001b[0J\u001b[6n\u001b[32766;32766H\u001b[6n\u001b]3008;end=fce6e04bdb1941c5bbe4cf8a1db37f51\u001b\\\u001b[!p\u001b]104\u001b\\\u001b[0m\u001b[?7h\u001b[1G\u001b[0J\u001b[6n\u001b[32766;32766H\u001b[6n\u001b]3008;end=233e6ad82779459985d908e1c4502a47\u001b\\\u001b]3008;end=f8da8030d4ec402c9d94082c2dbfc46d\u001b\\[   43.054730] reboot: Power down\r\n"
+ "console": "\u001b[2J\u001b[001;001H\u001b[=3h\u001b[2J\u001b[001;001H\u001b[2J\u001b[001;001H\u001b[8;042;160t\u001b[2J\u001b[001;001H\u001b[2J\u001b[001;001H\u001b[8;056;240t\u001b[2J\u001b[001;001HBdsDxe: loading Boot0002 \"UEFI Misc Device\" from PciRoot(0x0)/Pci(0x10,0x0)\r\nBdsDxe: starting Boot0002 \"UEFI Misc Device\" from PciRoot(0x0)/Pci(0x10,0x0)\r\n\u001bP+q6E616D65\u001b\\[    7.037608] systemd[1]: Failed to find module 'autofs4'\r\n\u001b[6n\u001b[32766;32766H\u001b[6n\u001b[!p\u001b]104\u001b\\\u001b[0m\u001b[?7h\u001b[1G\u001b[0J\u001b]3008;start=420e4e67d7de4ad8b31131257709de9f;user=root;hostname=standin;machineid=43203518db32456ea6e14bdae1a6eb95;bootid=37dbb2b6a79f4a5e9ec37330cbbe8667;pid=1;pidfdid=1;comm=systemd;type=boot\u001b\\[\u001b[0;1;38:5:185mUNSUPP\u001b[0m] Starting of \u001b[0;1;39mproc-sys-fs-binfmt_mis\u2026\u001b[0mSystem Automount Point unsupported.\r\r\n\u001bP+q6E616D65\u001b\\\u001b[6n\u001b[32766;32766H\u001b[6n\u001b[!p\u001b]104\u001b\\\u001b[0m\u001b[?7h\u001b[1G\u001b[0J\u001b]3008;start=740fe50c8bf24f30883f2de13baf920f;user=root;hostname=standin;machineid=88f80ea59bfe4f198046dc5ce99d0d6f;bootid=37dbb2b6a79f4a5e9ec37330cbbe8667;pid=1;pidfdid=1;comm=systemd;type=boot\u001b\\[   33.807783] systemd[1]: Failed to preset all unit: Unit /run/systemd/generator/data.mount is transient or generated\r\n[   33.807950] systemd[1]: Failed to preset all unit: Unit /run/systemd/generator/systemd-cryptsetup@data.service is transient or generated\r\n[   33.807992] systemd[1]: Failed to preset all unit: Unit /usr/lib/systemd/system/cryptdisks-early.service is masked\r\n[   33.808007] systemd[1]: Failed to preset all unit: Unit /usr/lib/systemd/system/cryptdisks.service is masked\r\n[   33.808020] systemd[1]: Failed to preset all unit: Unit /usr/lib/systemd/system/hwclock.service is masked\r\n[   33.808033] systemd[1]: Failed to preset all unit: Unit /usr/lib/systemd/system/x11-common.service is masked\r\n[   33.808047] systemd[1]: Failed to preset all unit: Unit /run/systemd/generator.late/boot.automount is transient or generated\r\n[   33.808060] systemd[1]: Failed to preset all unit: Unit /run/systemd/generator.late/boot.mount is transient or generated\r\n[   33.808073] systemd[1]: Failed to preset all unit: Unit /run/systemd/generator.late/-.mount is transient or generated\r\n\u001b[!p\u001b]104\u001b\\\u001b[0m\u001b[?7h\u001b[1G\u001b[0J\u001b[6n\u001b[32766;32766H\u001b[6n\u001b[!p\u001b]104\u001b\\\u001b[0m\u001b[?7h\u001b[1G\u001b[0J\u001b[6n\u001b[32766;32766H\u001b[6n\u001b]3008;start=24c521b10a76418f82547f7a2b331d74;user=root;hostname=standin;machineid=88f80ea59bfe4f198046dc5ce99d0d6f;bootid=37dbb2b6a79f4a5e9ec37330cbbe8667;pid=373;pidfdid=8330;comm=(systemd-firstboot);servicename=systemd-firstboot.service;invocationid=dc8f0bf01247462686a55f78841a02e1;type=service\u001b\\REPORT v=1 role=standin phase=facts scenario=none version=1 boot=1 secureboot=1 setupmode=0 tpm=2 pcr7=CCAEDBF15FF330C9 data=mounted entry=standin-7.0.0-48-generic.efi bootcount=none blessed=clean entries=standin-7.0.0-48-generic.efi rejected=none failed=none up=72.07\r\nREPORT v=1 role=standin phase=keys version=1 boot=1 platform=1 machine=0 secondary=1 builtin=5 mok=none ids=100437bb6de6e469b581e61cd66bce3ef4ed53af,14df34d1a87cf37625abec039ef2bf521249b969,242ade75ac4a15e50d50c84b0d45ff3eae707a03,365188c1d374d6b07c3c8f240f8ef722433d6a8b,3c779306ba59284640a2cf733c967aa6739c9d62,4627603d2357a2a3f81006370894c221175893e9,4cf046892d6fd3c9a5b03f98d845f90851dc6a8c,61482aa2830d0ab2ad5af10b7250da9033ddcef0,61c038651aabdcf94bd0ac7ff06c7248db18c600,88f752e560a1e0737e31163a466ad7b70a850c19,a23db256491c2af7fc869785ac46390e41808e9c,a8d54bbb3825cfb94fa13c9f8a594a195c107b8d,c0746fd6c5da3ae827864651ad66ae47fe24b3e8,c1d57b8f6b743f23ee41f4f7ee292f06eecadfb9,d541cef61dc7e793b7eb7e899970a2eef0b5dc8c\r\nREPORT v=1 role=standin phase=agent version=1 boot=1 health=pass agent=kept entry=standin-7.0.0-48-generic.efi blessed=clean entries=standin-7.0.0-48-generic.efi rejected=none up=73.72\r\nREPORT v=1 role=standin phase=step version=1 boot=1 step=end:report-only entries=standin-7.0.0-48-generic.efi rejected=none\r\n\u001b[!p\u001b]104\u001b\\\u001b[0m\u001b[?7h\u001b[1G\u001b[0J\u001b[6n\u001b[32766;32766H\u001b[6n\u001b[!p\u001b]104\u001b\\\u001b[0m\u001b[?7h\u001b[1G\u001b[0J\u001b[6n\u001b[32766;32766H\u001b[6n\u001b]3008;end=24c521b10a76418f82547f7a2b331d74\u001b\\\u001b]3008;end=740fe50c8bf24f30883f2de13baf920f\u001b\\[   77.558504] reboot: Power down\r\n"
 }

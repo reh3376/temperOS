@@ -1,0 +1,4 @@
+# What runs is named here. A unit that is not named is not enabled: without the last line systemd
+# enables every unit that can be, because the image starts with no /etc of its own.
+enable boot-report.service
+disable *
